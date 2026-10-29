@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>cBlock</title>
+        <style>
+            :root {
+                color-scheme: dark;
+                --bar: #30323f;
+                --bg: #1b1c21;
+            }
+
+            body {
+                width: 280px;
+                margin: 0;
+                background: var(--bg);
+                color: #e8e8ec;
+                font:
+                    14px system-ui,
+                    sans-serif;
+            }
+
+            #host {
+                padding: 14px 12px;
+                background: var(--bar);
+                font-size: 18px;
+                font-weight: 600;
+                text-align: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            main {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                padding: 28px 0 0;
+            }
+
+            #on {
+                width: 128px;
+                height: 128px;
+                padding: 0;
+                border: 0;
+                background: none;
+                cursor: pointer;
+            }
+
+            #on:disabled {
+                opacity: 0.4;
+                cursor: default;
+            }
+
+            #on img {
+                width: 100%;
+                height: 100%;
+            }
+
+            #status {
+                font-size: 18px;
+                opacity: 0.8;
+            }
+
+            #modes {
+                display: flex;
+                align-self: stretch;
+                gap: 1px;
+                margin: 16px 0 0;
+                padding: 0;
+                border: 0;
+            }
+
+            #modes button {
+                flex: 1;
+                padding: 12px 0;
+                border: 0;
+                border-radius: 0;
+                background: var(--bar);
+                color: inherit;
+                font: inherit;
+                font-size: 18px;
+                cursor: pointer;
+            }
+
+            #modes button[aria-pressed="true"] {
+                background: #5a5f7a;
+                font-weight: 600;
+            }
+
+            #modes:disabled button {
+                opacity: 0.4;
+                cursor: default;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="host"></div>
+
+        <main>
+            <button id="on" type="button" aria-label="Hide Chinese on this site">
+                <img id="kiji" alt="" />
+            </button>
+            <div id="status"></div>
+            <fieldset id="modes">
+                <button type="button" data-mode="hide">Hide</button>
+                <button type="button" data-mode="blur">Blur</button>
+                <button type="button" data-mode="empty">Empty</button>
+            </fieldset>
+        </main>
+
+        <script src="shared.js"></script>
+        <script src="popup.js"></script>
+    </body>
+</html>

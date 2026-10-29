@@ -1,0 +1,45 @@
+{
+    "$schema": "https://www.schemastore.org/webextension.json",
+    "manifest_version": 3,
+    "name": "cBlock",
+    "version": "2026.10.31",
+    "description": "Hide Simplified or Traditional Chinese content on any site.",
+    "icons": {
+        "16": "icons/icon-16.png",
+        "32": "icons/icon-32.png",
+        "48": "icons/icon-48.png",
+        "64": "icons/icon-64.png",
+        "96": "icons/icon-96.png",
+        "128": "icons/icon-128.png"
+    },
+    "action": {
+        "default_title": "cBlock",
+        "default_icon": {
+            "16": "icons/icon-16.png",
+            "32": "icons/icon-32.png",
+            "64": "icons/icon-64.png"
+        },
+        "default_popup": "popup.html"
+    },
+    "permissions": ["storage", "activeTab", "contextMenus", "clipboardWrite"],
+    "background": {
+        "scripts": ["background.js"]
+    },
+    "content_scripts": [
+        {
+            "matches": ["http://*/*", "https://*/*"],
+            "js": ["shared.js", "text.js", "content.js"],
+            "run_at": "document_start"
+        }
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "cblock@cblock",
+            "strict_min_version": "142.0",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        },
+        "gecko_android": {}
+    }
+}

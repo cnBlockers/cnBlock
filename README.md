@@ -1,0 +1,27 @@
+# cBlock
+
+[日本語](README.ja.md)
+
+A browser extension that hides Chinese elements.
+
+More specifically, it hides text that has kanji (`Unified_Ideograph`) outside JIS X 0208, JIS X
+0212 and Shift_JIS, or Chinese-leaning words, or many rare kanji. Text with kana is kept, unless
+a kana-free part of it has two such kanji. This is a guess from characters and words, so some
+Japanese text, such as names with rare kanji, can be hidden by mistake.
+
+## Permissions
+
+- `storage`: store the per-site switch and mode.
+- `activeTab`: let the popup find the current tab and its site.
+- `contextMenus` `clipboardWrite`: "Copy Unblocked Text" for debugging only.
+
+## Development
+
+```sh
+pnpm install
+pnpm run # List all scripts
+```
+
+## License
+
+Copyright (c) 2026 The cBlock Authors. All rights reserved.
