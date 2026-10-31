@@ -2,8 +2,8 @@
     "$schema": "https://www.schemastore.org/webextension.json",
     "manifest_version": 3,
     "name": "cBlock",
-    "version": "2026.10.31",
-    "description": "Hide Simplified or Traditional Chinese content on any site.",
+    "version": "2026.11.2",
+    "description": "Hides Chinese-language text on any site, and products from China-based brands and sellers.",
     "icons": {
         "16": "icons/icon-16.png",
         "32": "icons/icon-32.png",
@@ -29,6 +29,15 @@
         {
             "matches": ["http://*/*", "https://*/*"],
             "js": ["shared.js", "text.js", "content.js"],
+            "run_at": "document_start"
+        },
+        {
+            "matches": [
+                "https://www.amazon.co.jp/*",
+                "https://www.amazon.com/*",
+                "https://www.amazon.co.uk/*"
+            ],
+            "js": ["brands.js", "sites/amazon.js"],
             "run_at": "document_start"
         }
     ],

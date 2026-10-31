@@ -9,6 +9,9 @@ More specifically, it hides text that has kanji (`Unified_Ideograph`) outside JI
 a kana-free part of it has two such kanji. This is a guess from characters and words, so some
 Japanese text, such as names with rare kanji, can be hidden by mistake.
 
+On supported shopping sites, it also hides products from China-based brands and from sellers
+whose registered address or phone number is in China or Hong Kong.
+
 ## Permissions
 
 - `storage`: store the per-site switch and mode.

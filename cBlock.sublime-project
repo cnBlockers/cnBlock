@@ -1,8 +1,7 @@
 {
     "folders": [
         {
-            "path": ".",
-            "folder_exclude_patterns": [".firefox-profile", "web-ext-artifacts"],
+            "path": "."
         },
     ],
     "build_systems": [

@@ -89,3 +89,34 @@ function isChinese(t, lang = "") {
     if (KANA.test(t)) return t.split(KANA).some((run) => hasChineseOnly(run, 2))
     return hasChineseOnly(t) || ZH_WORDS.test(t) || hasManyRare(t)
 }
+
+// Pinyin finals; ü is written u when marks are dropped, or v as in "lv"
+const FINALS =
+    "iang|iong|uang|ang|eng|ing|ong|iao|ian|uai|uan|ai|ao|an|ei|en|ia|ie|in|iu|ou|ua|ue|ui|un|uo|ve|a|e|i|o|u|v"
+
+// A word of pinyin syllables; one without an initial comes only first, like "ou" in "ouyang"
+const PINYIN_WORD = new RegExp(
+    `^(?:ang|eng|ai|ao|an|ei|en|er|ou|a|e|o)?(?:(?:[zcs]h|[bpmfdtnlgkhjqxrzcsyw])(?:${FINALS}))*$`,
+)
+
+// A word of Hepburn romaji syllables, like "shingo" or "matsuyama"
+const ROMAJI_WORD =
+    /^(?:[kgnhbpmr]?[aieo]|[kgnbpmr]?u|[kgnhbpmr]y[auo]|[sz][aueo]|[td][aeo]|(?:sh|ch|j)[aiuo]|tsu|fu|y[auo]|w[ao]|n|m(?=[bpm])|([kstp])(?=\1)|t(?=ch))+$/
+
+/**
+ * True if a Latin-letter person name reads as Chinese pinyin, like "YUNJING LING", and
+ * not as Japanese romaji.
+ * @param {string} name
+ */
+function isPinyinName(name) {
+    // Full-width letters and tone marks become plain letters
+    const plain = name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().trim()
+    if (!/^[a-z][a-z\s.,'’-]*$/.test(plain)) return false
+
+    const words = plain.split(/[^a-z]+/).filter(Boolean)
+    return (
+        words.length >= 2 &&
+        words.every((w) => PINYIN_WORD.test(w)) &&
+        !words.every((w) => ROMAJI_WORD.test(w))
+    )
+}

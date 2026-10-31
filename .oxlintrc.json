@@ -2,7 +2,7 @@
     "$schema": "./node_modules/oxlint/configuration_schema.json",
     "overrides": [
         {
-            "files": ["src/shared.js", "src/text.js"],
+            "files": ["src/shared.js", "src/text.js", "src/brands.js"],
             "rules": { "no-unused-vars": "off" }
         }
     ]

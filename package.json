@@ -3,7 +3,8 @@
     "private": true,
     "description": "Hide Chinese elements on any site.",
     "scripts": {
-        "dev": "web-ext run -s src --firefox-profile ./.firefox-profile --profile-create-if-missing --keep-profile-changes",
+        "dev": "pnpm dev:plain",
+        "dev:plain": "web-ext run -s src --firefox-profile ./.firefox-profile --profile-create-if-missing --keep-profile-changes",
         "dev:chrome": "node scripts/chrome.mjs --watch web-ext run -s dist/chrome -t chromium --chromium-binary /Applications/Chromium.app/Contents/MacOS/Chromium --chromium-profile ./.chromium-profile --profile-create-if-missing --keep-profile-changes",
         "prep:chrome": "node scripts/chrome.mjs",
         "build": "web-ext build -s src",
