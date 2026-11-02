@@ -16,7 +16,8 @@
 
 - `storage`: サイトごとのオン/オフと表示モードを保存します。
 - `activeTab`: ポップアップが現在のタブとそのサイトを調べられるようにします。
-- `contextMenus` `clipboardWrite`: デバッグ専用の「Copy Unblocked Text」に使います。
+- `contextMenus`: ツールバーアイコンのメニュー「Highlight Blocked」「Show Badge Count」に使います。
+- `clipboardWrite`（開発時のみ）: デバッグ用の「Copy Unblocked Text」に使います。
 
 ## 開発
 

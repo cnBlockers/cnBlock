@@ -1,28 +1,32 @@
 ;(() => {
     const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)
 
-    api.runtime.onInstalled.addListener((details) => {
-        // DEBUG only: Toolbar icon context menu (desktop only)
-        api.contextMenus?.create({
-            id: "copy",
-            title: "Copy Unblocked Text",
-            contexts: ["action"],
-        })
+    api.runtime.onInstalled.addListener(async (details) => {
+        // Check items follow the saved flags, so an update keeps the user's choice
+        const flags = await api.storage.local.get(["debug", "badge"])
+
+        // DEBUG only: Toolbar icon context menu (desktop only); release builds lack the copy
+        if (api.runtime.getManifest().permissions?.includes("clipboardWrite")) {
+            api.contextMenus?.create({
+                id: "copy",
+                title: "Copy Unblocked Text",
+                contexts: ["action"],
+            })
+        }
         api.contextMenus?.create({
             id: "debug",
             type: "checkbox",
-            checked: false,
+            checked: Boolean(flags.debug),
             title: "Highlight Blocked",
             contexts: ["action"],
         })
         api.contextMenus?.create({
             id: "badge",
             type: "checkbox",
-            checked: true,
+            checked: Boolean(flags.badge ?? true),
             title: "Show Badge Count",
             contexts: ["action"],
         })
-        api.storage.local.set({ debug: false, badge: true })
 
         // DEBUG only: hard reload tabs to run the content script
         if (Reflect.get(details, "temporary")) {

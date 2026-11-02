@@ -16,7 +16,8 @@ whose registered address or phone number is in China or Hong Kong.
 
 - `storage`: store the per-site switch and mode.
 - `activeTab`: let the popup find the current tab and its site.
-- `contextMenus` `clipboardWrite`: "Copy Unblocked Text" for debugging only.
+- `contextMenus`: the toolbar icon's menu items "Highlight Blocked" and "Show Badge Count".
+- `clipboardWrite` (dev runs only): "Copy Unblocked Text" for debugging.
 
 ## Development
 
