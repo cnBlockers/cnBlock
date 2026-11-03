@@ -92,7 +92,7 @@ async function chrome() {
     const api = "https://chromewebstore.googleapis.com"
     const item = `publishers/${secret("cws_publisher")}/items/${secret("cws_item")}`
 
-    const zip = await readFile(`web-ext-artifacts/chrome/cblock-${version}.zip`)
+    const zip = await readFile(`web-ext-artifacts/cblock-chrome-${version}.zip`)
     const upload = await fetch(`${api}/upload/v2/${item}:upload`, {
         method: "POST",
         headers,

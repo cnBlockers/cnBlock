@@ -16,9 +16,14 @@
             "shell_cmd": "pnpm dev:chrome",
         },
         {
-            "name": "cblock: build",
+            "name": "cblock: build:chrome",
             "working_dir": "$project_path",
-            "shell_cmd": "pnpm build",
+            "shell_cmd": "pnpm build:chrome",
+        },
+        {
+            "name": "cblock: build:firefox",
+            "working_dir": "$project_path",
+            "shell_cmd": "pnpm build:firefox",
         },
         {
             "name": "cblock: format",
