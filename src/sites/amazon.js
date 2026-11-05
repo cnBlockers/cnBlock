@@ -177,6 +177,12 @@
             if (bad.has(card) || knownBlocked(id)) hide(card)
         }
 
+        // A search widget (ad banner, carousel) whose cards are all hidden is empty
+        for (const widget of document.querySelectorAll(".s-main-slot > [data-cel-widget]")) {
+            const cards = [...widget.querySelectorAll(CARD)]
+            if (cards.length && cards.every((c) => c.closest("[data-hs]"))) hide(widget)
+        }
+
         for (const item of document.querySelectorAll(FACETS)) {
             const [kind, id = ""] = item.id.split("/")
             if (kind === "p_6" ? knownBlocked(id) : isBrand(item.textContent ?? "")) hide(item)

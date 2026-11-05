@@ -42,24 +42,25 @@ const rule = site?.unit
 let seen = new WeakSet()
 
 const style = document.createElement("style")
+// The :root prefix beats a page rule like ".card { display: flex !important }"
 // Hidden table cells only go blank, so the table keeps its layout
 style.textContent = /*css*/ `
-[data-hs=hide] {
+:root [data-hs=hide] {
     display: none !important
 }
-td[data-hs=hide], th[data-hs=hide] {
+:root td[data-hs=hide], :root th[data-hs=hide] {
     display: table-cell !important;
     visibility: hidden !important;
 }
-[data-hs=empty] {
+:root [data-hs=empty] {
     visibility: hidden !important;
 }
-[data-hs=blur] {
+:root [data-hs=blur] {
     filter: blur(11px) !important;
     opacity: 0.75 !important;
     user-select: none !important;
 }
-[data-hs=outline] {
+:root [data-hs=outline] {
     outline: 2px dashed red !important;
     outline-offset: -2px !important;
 }`
