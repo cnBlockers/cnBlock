@@ -1,5 +1,6 @@
-import { spawnSync } from "node:child_process"
+import { spawn, spawnSync } from "node:child_process"
 import { cp, readFile, rm, writeFile } from "node:fs/promises"
+import { createInterface } from "node:readline"
 import { setTimeout as sleep } from "node:timers/promises"
 
 // Submits the current version to the Chrome Web Store or AMO, or signs a dev xpi.
@@ -115,17 +116,33 @@ async function chrome() {
     console.log("Submitted:", result.state, result.warningInfo ?? "")
 }
 
-/** Runs `web-ext sign` with the AMO keys and exits with its code. */
-function sign(/** @type {string[]} */ args) {
+/**
+ * Runs `web-ext sign` with the AMO keys and exits with its code.
+ * With `showUrl`, it also prints the signed xpi's URL, which only the verbose log has.
+ */
+function sign(/** @type {string[]} */ args, showUrl = false) {
     const env = {
         ...process.env,
         WEB_EXT_API_KEY: secret("amo_api_key"),
         WEB_EXT_API_SECRET: secret("amo_secret"),
     }
     const bin = "node_modules/.bin/web-ext"
-    const { status, error } = spawnSync(bin, ["sign", ...args], { stdio: "inherit", env })
-    if (error) console.error(error)
-    process.exit(status ?? 1)
+    const flags = showUrl ? ["--verbose"] : []
+    const child = spawn(bin, ["sign", ...flags, ...args], {
+        stdio: ["inherit", "pipe", "pipe"],
+        env,
+    })
+
+    // Show the URL and the normal lines; drop the debug lines that verbose adds
+    const show = (/** @type {string} */ line) => {
+        const url = /GETing URL: (\S+\/downloads\/file\/\S+)/.exec(line)?.[1]
+        if (url) console.log("Signed xpi URL:", url)
+        else if (!showUrl || !/\]\[(debug|trace)\]/.test(line)) console.log(line)
+    }
+    for (const out of [child.stdout, child.stderr]) createInterface({ input: out }).on("line", show)
+
+    child.on("error", console.error)
+    child.on("close", (code) => process.exit(code ?? 1))
 }
 
 /** Submits the Firefox build to the listed channel, without waiting. */
@@ -149,7 +166,7 @@ async function xpi() {
     await writeFile(`${dir}/manifest.json`, JSON.stringify(dev, null, 2))
     console.log("Signing", dev.version, "from", dir)
 
-    sign(["-s", dir, "--channel", "unlisted", "-a", "web-ext-artifacts/signed"])
+    sign(["-s", dir, "--channel", "unlisted", "-a", "web-ext-artifacts/signed"], true)
 }
 
 await { chrome, firefox, xpi }[target]()
