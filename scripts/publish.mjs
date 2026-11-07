@@ -1,7 +1,7 @@
-import { spawn, spawnSync } from "node:child_process"
+import { spawnSync } from "node:child_process"
 import { cp, readFile, rm, writeFile } from "node:fs/promises"
-import { createInterface } from "node:readline"
 import { setTimeout as sleep } from "node:timers/promises"
+import webExt from "web-ext"
 
 // Submits the current version to the Chrome Web Store or AMO, or signs a dev xpi.
 // Idea from gorhill/publish-extension (MIT): secrets in the Keychain, a confirm prompt.
@@ -116,38 +116,24 @@ async function chrome() {
     console.log("Submitted:", result.state, result.warningInfo ?? "")
 }
 
-/**
- * Runs `web-ext sign` with the AMO keys and exits with its code.
- * With `showUrl`, it also prints the signed xpi's URL, which only the verbose log has.
- */
-function sign(/** @type {string[]} */ args, showUrl = false) {
-    const env = {
-        ...process.env,
-        WEB_EXT_API_KEY: secret("amo_api_key"),
-        WEB_EXT_API_SECRET: secret("amo_secret"),
+/** Runs web-ext's sign with the AMO keys. Exits with 1 and the message on failure. */
+async function sign(/** @type {Record<string, unknown>} */ params) {
+    try {
+        await webExt.cmd.sign({
+            apiKey: secret("amo_api_key"),
+            apiSecret: secret("amo_secret"),
+            artifactsDir: "web-ext-artifacts",
+            ...params,
+        })
+    } catch (error) {
+        console.error(error instanceof Error ? error.message : error)
+        process.exit(1)
     }
-    const bin = "node_modules/.bin/web-ext"
-    const flags = showUrl ? ["--verbose"] : []
-    const child = spawn(bin, ["sign", ...flags, ...args], {
-        stdio: ["inherit", "pipe", "pipe"],
-        env,
-    })
-
-    // Show the URL and the normal lines; drop the debug lines that verbose adds
-    const show = (/** @type {string} */ line) => {
-        const url = /GETing URL: (\S+\/downloads\/file\/\S+)/.exec(line)?.[1]
-        if (url) console.log("Signed xpi URL:", url)
-        else if (!showUrl || !/\]\[(debug|trace)\]/.test(line)) console.log(line)
-    }
-    for (const out of [child.stdout, child.stderr]) createInterface({ input: out }).on("line", show)
-
-    child.on("error", console.error)
-    child.on("close", (code) => process.exit(code ?? 1))
 }
 
 /** Submits the Firefox build to the listed channel, without waiting. */
-function firefox() {
-    sign(["-s", "dist/firefox", "--channel", "listed", "--approval-timeout", "0"])
+async function firefox() {
+    await sign({ sourceDir: "dist/firefox", channel: "listed", approvalTimeout: 0 })
 }
 
 /** Signs a copy of the Firefox build as a separate unlisted add-on, off the listing. */
@@ -166,7 +152,11 @@ async function xpi() {
     await writeFile(`${dir}/manifest.json`, JSON.stringify(dev, null, 2))
     console.log("Signing", dev.version, "from", dir)
 
-    sign(["-s", dir, "--channel", "unlisted", "-a", "web-ext-artifacts/signed"], true)
+    await sign({
+        sourceDir: dir,
+        channel: "unlisted",
+        artifactsDir: "web-ext-artifacts/signed",
+    })
 }
 
 await { chrome, firefox, xpi }[target]()
