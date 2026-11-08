@@ -1,0 +1,59 @@
+{
+    "extDescription": {
+        "message": "あらゆるサイトで中国語のテキストと、中国に拠点を置くブランドや販売元の商品を非表示にします。"
+    },
+    "menuCopy": {
+        "message": "ブロックされていないテキストをコピー"
+    },
+    "menuHighlight": {
+        "message": "ブロックした項目を強調表示"
+    },
+    "menuBadge": {
+        "message": "バッジ数を表示"
+    },
+    "modeHide": {
+        "message": "非表示"
+    },
+    "modeBlur": {
+        "message": "ぼかし"
+    },
+    "modeEmpty": {
+        "message": "空白"
+    },
+    "tipHide": {
+        "message": "ブロックした項目を非表示にする"
+    },
+    "tipBlur": {
+        "message": "ブロックした項目をぼかす"
+    },
+    "tipEmpty": {
+        "message": "ブロックした項目を空白にする"
+    },
+    "tipReset": {
+        "message": "このサイトをデフォルトに戻す"
+    },
+    "tipDefault": {
+        "message": "すべてのサイトのデフォルト"
+    },
+    "tipSetDefault": {
+        "message": "“$MODE$”をすべてのサイトのデフォルトにする",
+        "placeholders": {
+            "mode": { "content": "$1", "example": "非表示" }
+        }
+    },
+    "tipTurnOn": {
+        "message": "このサイトでオンにする"
+    },
+    "tipTurnOff": {
+        "message": "このサイトでオフにする"
+    },
+    "statusUnavailable": {
+        "message": "このページでは利用できません"
+    },
+    "statusOn": {
+        "message": "cBlockはオンです"
+    },
+    "statusOff": {
+        "message": "cBlockはオフです"
+    }
+}

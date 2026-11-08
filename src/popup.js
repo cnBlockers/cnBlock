@@ -10,10 +10,15 @@
     const key = url && /^https?:$/.test(url.protocol) ? url.hostname.replace(/^www\./, "") : null
     const settings = await loadSettings()
 
-    const TIPS = {
-        hide: "Hide blocked items",
-        blur: "Blur blocked items",
-        empty: "Show blank space",
+    /** Localized text for a key in `_locales`. */
+    const t = (/** @type {string} */ key, /** @type {string} */ sub = "") =>
+        api.i18n.getMessage(key, sub)
+    const cap = (/** @type {string} */ s) => s[0].toUpperCase() + s.slice(1)
+
+    document.documentElement.lang = api.i18n.getUILanguage()
+    for (const b of modes.querySelectorAll("button")) {
+        if (!b.dataset.mode) continue
+        b.textContent = t(`mode${cap(/** @type {string} */ (b.dataset.mode))}`)
     }
 
     function render() {
@@ -29,20 +34,16 @@
             b.ariaPressed = String(pressed)
             b.classList.toggle("soft", !def && !own)
             if (def) {
-                const name = def[0].toUpperCase() + def.slice(1)
-                b.title = pressed ? "Default for all sites" : `Use ${name} as default for all sites`
-            } else if (pressed && own) b.title = "Reset this site to default"
-            else b.title = TIPS[/** @type {keyof typeof TIPS} */ (mode)]
+                b.title = pressed ? t("tipDefault") : t("tipSetDefault", t(`mode${cap(def)}`))
+                b.ariaLabel = b.title
+            } else if (pressed && own) b.title = t("tipReset")
+            else b.title = t(`tip${cap(/** @type {string} */ (mode))}`)
         }
         on.disabled = !key
         on.ariaPressed = String(hiding)
-        on.title = on.ariaLabel = `Turn ${hiding ? "off" : "on"} for this site`
+        on.title = on.ariaLabel = t(hiding ? "tipTurnOff" : "tipTurnOn")
         kiji.src = `icons/popup-${hiding ? "on" : "off"}.svg`
-        status.textContent = !key
-            ? "Not available on this page"
-            : hiding
-              ? "cBlock is on"
-              : "cBlock is off"
+        status.textContent = t(!key ? "statusUnavailable" : hiding ? "statusOn" : "statusOff")
     }
 
     on.addEventListener("click", () => {

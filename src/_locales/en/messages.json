@@ -1,0 +1,77 @@
+{
+    "extDescription": {
+        "message": "Hides Chinese-language text on any site, and products from China-based brands and sellers.",
+        "description": "Extension description in the store and the add-on manager."
+    },
+    "menuCopy": {
+        "message": "Copy Unblocked Text",
+        "description": "Toolbar icon menu item, dev builds only: copy the visible Han text as JSON."
+    },
+    "menuHighlight": {
+        "message": "Highlight Blocked",
+        "description": "Toolbar icon menu check item: outline hidden items instead of hiding them."
+    },
+    "menuBadge": {
+        "message": "Show Badge Count",
+        "description": "Toolbar icon menu check item: show the number of hidden items on the icon."
+    },
+    "modeHide": {
+        "message": "Hide",
+        "description": "Popup button: hide blocked items."
+    },
+    "modeBlur": {
+        "message": "Blur",
+        "description": "Popup button: blur blocked items."
+    },
+    "modeEmpty": {
+        "message": "Empty",
+        "description": "Popup button: leave blank space where blocked items were."
+    },
+    "tipHide": {
+        "message": "Hide blocked items",
+        "description": "Tooltip of the Hide button."
+    },
+    "tipBlur": {
+        "message": "Blur blocked items",
+        "description": "Tooltip of the Blur button."
+    },
+    "tipEmpty": {
+        "message": "Show blank space",
+        "description": "Tooltip of the Empty button."
+    },
+    "tipReset": {
+        "message": "Reset this site to default",
+        "description": "Tooltip of the pressed mode button when this site has its own mode."
+    },
+    "tipDefault": {
+        "message": "Default for all sites",
+        "description": "Tooltip of the thin bar above the mode that is the global default."
+    },
+    "tipSetDefault": {
+        "message": "Use $MODE$ as default for all sites",
+        "description": "Tooltip of the thin bar above a mode button. $MODE$ is the mode name.",
+        "placeholders": {
+            "mode": { "content": "$1", "example": "Hide" }
+        }
+    },
+    "tipTurnOn": {
+        "message": "Turn on for this site",
+        "description": "Tooltip of the power button while cBlock is off here."
+    },
+    "tipTurnOff": {
+        "message": "Turn off for this site",
+        "description": "Tooltip of the power button while cBlock is on here."
+    },
+    "statusUnavailable": {
+        "message": "Not available on this page",
+        "description": "Popup status on pages cBlock cannot run on, like browser pages."
+    },
+    "statusOn": {
+        "message": "cBlock is on",
+        "description": "Popup status when hiding is on for this site."
+    },
+    "statusOff": {
+        "message": "cBlock is off",
+        "description": "Popup status when hiding is off for this site."
+    }
+}

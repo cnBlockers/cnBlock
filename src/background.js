@@ -9,7 +9,7 @@
         if (api.runtime.getManifest().permissions?.includes("clipboardWrite")) {
             api.contextMenus?.create({
                 id: "copy",
-                title: "Copy Unblocked Text",
+                title: api.i18n.getMessage("menuCopy"),
                 contexts: ["action"],
             })
         }
@@ -17,14 +17,14 @@
             id: "debug",
             type: "checkbox",
             checked: Boolean(flags.debug),
-            title: "Highlight Blocked",
+            title: api.i18n.getMessage("menuHighlight"),
             contexts: ["action"],
         })
         api.contextMenus?.create({
             id: "badge",
             type: "checkbox",
             checked: Boolean(flags.badge ?? true),
-            title: "Show Badge Count",
+            title: api.i18n.getMessage("menuBadge"),
             contexts: ["action"],
         })
 
