@@ -1,5 +1,5 @@
 /** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
-/** @typedef {{ sites: Record<string, boolean>, modes: Record<string, Mode> }} Settings */
+/** @typedef {{ sites: Record<string, boolean>, modes: Record<string, Mode>, mode: Mode }} Settings */
 
 const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)
 
@@ -12,7 +12,7 @@ function withParents(host) {
 }
 
 /** @type {Settings} */
-const DEFAULTS = { sites: {}, modes: {} }
+const DEFAULTS = { sites: {}, modes: {}, mode: "hide" }
 
 /** Loads saved settings, filled with defaults. */
 async function loadSettings() {
@@ -33,12 +33,21 @@ function siteOn(settings, host) {
 }
 
 /**
- * How to treat Chinese on a host; the nearest saved entry wins, hide if none.
+ * The host or parent domain that holds the saved mode for a host, if any.
+ * @param {Settings} settings
+ * @param {string} host
+ */
+function modeHost(settings, host) {
+    return withParents(host).find((h) => Object.hasOwn(settings.modes, h))
+}
+
+/**
+ * How to treat Chinese on a host; the nearest saved entry wins, the default mode if none.
  * @param {Settings} settings
  * @param {string} host
  * @returns {Mode}
  */
 function siteMode(settings, host) {
-    const hit = withParents(host).find((h) => Object.hasOwn(settings.modes, h))
-    return hit === undefined ? "hide" : settings.modes[hit]
+    const hit = modeHost(settings, host)
+    return hit === undefined ? settings.mode : settings.modes[hit]
 }

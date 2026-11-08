@@ -40,12 +40,26 @@
             }
 
             #on {
+                transition:
+                    transform 0.1s,
+                    opacity 0.1s;
                 width: 128px;
                 height: 128px;
                 padding: 0;
                 border: 0;
                 background: none;
                 cursor: pointer;
+            }
+
+            #on:enabled:hover {
+                transform: translateY(-2px);
+                opacity: 0.85;
+            }
+
+            #on:focus-visible,
+            #modes button:focus-visible {
+                outline: 2px solid #8a90b0;
+                outline-offset: -2px;
             }
 
             #on:disabled {
@@ -72,8 +86,14 @@
                 border: 0;
             }
 
-            #modes button {
+            .mode {
+                display: flex;
                 flex: 1;
+                flex-direction: column;
+                gap: 1px;
+            }
+
+            #modes button {
                 padding: 12px 0;
                 border: 0;
                 border-radius: 0;
@@ -84,9 +104,30 @@
                 cursor: pointer;
             }
 
+            #modes button.bar {
+                padding: 0;
+                height: 10px;
+            }
+
+            #modes button:enabled:hover {
+                background: #3d4052;
+            }
+
             #modes button[aria-pressed="true"] {
                 background: #5a5f7a;
                 font-weight: 600;
+            }
+
+            #modes button[aria-pressed="true"].soft {
+                background: #43465c;
+            }
+
+            #modes button[aria-pressed="true"]:enabled:hover {
+                background: #6a708e;
+            }
+
+            #modes button[aria-pressed="true"].soft:enabled:hover {
+                background: #50546d;
             }
 
             #modes:disabled button {
@@ -99,14 +140,38 @@
         <div id="host"></div>
 
         <main>
-            <button id="on" type="button" aria-label="Hide Chinese on this site">
+            <button id="on" type="button">
                 <img id="kiji" alt="" />
             </button>
             <div id="status"></div>
             <fieldset id="modes">
-                <button type="button" data-mode="hide">Hide</button>
-                <button type="button" data-mode="blur">Blur</button>
-                <button type="button" data-mode="empty">Empty</button>
+                <div class="mode">
+                    <button
+                        type="button"
+                        class="bar"
+                        data-default="hide"
+                        aria-label="Use Hide on all sites by default"
+                    ></button>
+                    <button type="button" data-mode="hide">Hide</button>
+                </div>
+                <div class="mode">
+                    <button
+                        type="button"
+                        class="bar"
+                        data-default="blur"
+                        aria-label="Use Blur on all sites by default"
+                    ></button>
+                    <button type="button" data-mode="blur">Blur</button>
+                </div>
+                <div class="mode">
+                    <button
+                        type="button"
+                        class="bar"
+                        data-default="empty"
+                        aria-label="Use Empty on all sites by default"
+                    ></button>
+                    <button type="button" data-mode="empty">Empty</button>
+                </div>
             </fieldset>
         </main>
 

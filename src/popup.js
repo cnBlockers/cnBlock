@@ -10,15 +10,33 @@
     const key = url && /^https?:$/.test(url.protocol) ? url.hostname.replace(/^www\./, "") : null
     const settings = await loadSettings()
 
+    const TIPS = {
+        hide: "Hide blocked items",
+        blur: "Blur blocked items",
+        empty: "Show blank space",
+    }
+
     function render() {
         const hiding = key !== null && siteOn(settings, key)
         host.textContent = key ?? "cBlock"
         modes.disabled = !key
+        const own = key !== null && modeHost(settings, key) !== undefined
         for (const b of modes.querySelectorAll("button")) {
-            b.ariaPressed = String(key !== null && b.dataset.mode === siteMode(settings, key))
+            const { mode, default: def } = b.dataset
+            const pressed = def
+                ? def === settings.mode
+                : key !== null && mode === siteMode(settings, key)
+            b.ariaPressed = String(pressed)
+            b.classList.toggle("soft", !def && !own)
+            if (def) {
+                const name = def[0].toUpperCase() + def.slice(1)
+                b.title = pressed ? "Default for all sites" : `Use ${name} as default for all sites`
+            } else if (pressed && own) b.title = "Reset this site to default"
+            else b.title = TIPS[/** @type {keyof typeof TIPS} */ (mode)]
         }
         on.disabled = !key
         on.ariaPressed = String(hiding)
+        on.title = on.ariaLabel = `Turn ${hiding ? "off" : "on"} for this site`
         kiji.src = `icons/popup-${hiding ? "on" : "off"}.svg`
         status.textContent = !key
             ? "Not available on this page"
@@ -35,9 +53,14 @@
     })
 
     modes.addEventListener("click", (e) => {
-        const mode = /** @type {HTMLElement} */ (e.target).dataset?.mode
-        if (!key || !mode) return
-        settings.modes[key] = /** @type {Mode} */ (mode)
+        const { mode, default: def } = /** @type {HTMLElement} */ (e.target).dataset
+        if (def) settings.mode = /** @type {Mode} */ (def)
+        else if (key && mode) {
+            // Clicking the site's own mode again drops it, so the default applies
+            const saved = modeHost(settings, key)
+            if (saved !== undefined && mode === settings.modes[saved]) delete settings.modes[saved]
+            else settings.modes[key] = /** @type {Mode} */ (mode)
+        } else return
         api.storage.local.set({ settings })
         render()
     })
