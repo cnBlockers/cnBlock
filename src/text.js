@@ -90,6 +90,45 @@ function isChinese(t, lang = "") {
     return hasChineseOnly(t) || ZH_WORDS.test(t) || hasManyRare(t)
 }
 
+// Big5 trail bytes
+const BIG5_TRAIL = [...range(0x40, 0x7e), ...range(0xa1, 0xfe)]
+
+/** @type {{ simplified: Set<string>, traditional: Set<string> } | undefined} */
+let __scriptCache
+
+/**
+ * Han chars only one script uses: Simplified ones are in GB2312 but not in Big5 or Japanese,
+ * Traditional ones are in common Big5 but not in GB2312.
+ */
+function scriptHan() {
+    if (__scriptCache) return __scriptCache
+    const gb = new Set(hanOf("gbk", range(0xb0, 0xf7), range(0xa1, 0xfe)))
+    const big5 = new Set(hanOf("big5", range(0xa4, 0xf9), BIG5_TRAIL))
+    const common = hanOf("big5", range(0xa4, 0xc5), BIG5_TRAIL)
+    return (__scriptCache = {
+        simplified: new Set([...gb].filter((c) => !big5.has(c) && !japaneseHan().has(c))),
+        traditional: new Set(common.filter((c) => !gb.has(c))),
+    })
+}
+
+const HANT = /^zh[-_](hant|tw|hk|mo)\b/i
+const HANS = /^zh[-_](hans|cn|sg)\b/i
+
+/**
+ * True if Chinese text is Traditional: a Traditional lang, or a Traditional-only char and
+ * no Simplified-only one. Text with neither counts as Simplified.
+ * @param {string} t
+ * @param {string} [lang]
+ */
+function isTraditional(t, lang = "") {
+    if (HANT.test(lang)) return true
+    if (HANS.test(lang)) return false
+
+    const { simplified, traditional } = scriptHan()
+    const chars = [...new Set(t)]
+    return chars.some((c) => traditional.has(c)) && !chars.some((c) => simplified.has(c))
+}
+
 // Pinyin finals; ü is written u when marks are dropped, or v as in "lv"
 const FINALS =
     "iang|iong|uang|ang|eng|ing|ong|iao|ian|uai|uan|ai|ao|an|ei|en|ia|ie|in|iu|ou|ua|ue|ui|un|uo|ve|a|e|i|o|u|v"

@@ -9,6 +9,11 @@ More specifically, it hides text that has kanji (`Unified_Ideograph`) outside JI
 a kana-free part of it has two such kanji. This is a guess from characters and words, so some
 Japanese text, such as names with rare kanji, can be hidden by mistake.
 
+The Options page can show Traditional Chinese and hide only Simplified. A char only one script
+uses (Simplified: in GB2312 but not in Big5 or Japanese; Traditional: in common Big5 but not in
+GB2312) tells them apart; text with signs of both, or none, counts as Simplified. Traditional
+text from Hong Kong, Macau and some sites in China shows too.
+
 On supported shopping sites, it also hides products from China-based brands and from sellers
 whose registered address or phone number is in China or Hong Kong.
 

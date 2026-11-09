@@ -65,6 +65,12 @@
                 border: 0;
             }
 
+            .note {
+                margin: 8px 0 0 24px;
+                font-size: 13px;
+                opacity: 0.7;
+            }
+
             form {
                 display: flex;
                 flex-direction: column;
@@ -153,6 +159,14 @@
                         <span data-i18n="modeEmpty"></span>
                     </label>
                 </fieldset>
+            </section>
+
+            <section>
+                <label>
+                    <input id="traditional" type="checkbox" />
+                    <span data-i18n="optTraditional"></span>
+                </label>
+                <p class="note" data-i18n="optTraditionalNote"></p>
             </section>
 
             <section>

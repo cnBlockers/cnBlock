@@ -1,6 +1,7 @@
 ;(async () => {
     const on = /** @type {HTMLInputElement} */ (document.getElementById("on"))
     const mode = /** @type {HTMLFieldSetElement} */ (document.getElementById("mode"))
+    const traditional = /** @type {HTMLInputElement} */ (document.getElementById("traditional"))
     const form = /** @type {HTMLFormElement} */ (document.getElementById("off"))
     const box = /** @type {HTMLTextAreaElement} */ (form.querySelector("textarea"))
     const status = /** @type {HTMLOutputElement} */ (form.querySelector("output"))
@@ -21,6 +22,7 @@
     function render() {
         on.checked = settings.on
         for (const r of mode.querySelectorAll("input")) r.checked = r.value === settings.mode
+        traditional.checked = settings.traditional
 
         // Edits not saved yet stay, since the default value only fills a box not edited
         box.defaultValue = offSites().join("\n")
@@ -96,6 +98,11 @@
 
         mode.addEventListener("change", (e) => {
             settings.mode = /** @type {Mode} */ (/** @type {HTMLInputElement} */ (e.target).value)
+            save()
+        })
+
+        traditional.addEventListener("change", () => {
+            settings.traditional = traditional.checked
             save()
         })
 

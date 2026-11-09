@@ -218,7 +218,7 @@ function scanGeneric(root) {
         if (text.length > MAX) return
         const full = `${text} ${attrsIn(b, text)}`
         const lang = b.closest("[lang]")?.getAttribute("lang") ?? ""
-        if (!isChinese(full, lang) && !site?.mark?.test(text)) return
+        if (!blocked(full, lang) && !site?.mark?.test(text)) return
         hits.push(unitOf(b))
     }
 
@@ -253,17 +253,34 @@ function scan(root) {
 // Defaults until storage answers, so pages never flash content that should hide
 let settings = DEFAULTS
 
-/** Scan again if hiding was switched on or off; relabel hidden items if the mode changed. */
+// The settings the last scan hid by, besides the mode
+let basis = ""
+
+/**
+ * Whether text is Chinese that the settings hide.
+ * @param {string} t
+ * @param {string} lang
+ */
+function blocked(t, lang) {
+    return isChinese(t, lang) && !(settings.traditional && isTraditional(t, lang))
+}
+
+/**
+ * Scan again if hiding was switched on or off or what to hide changed;
+ * relabel hidden items if the mode changed.
+ */
 function apply() {
     const on = siteOn(settings, key)
     const was = mode
+    const by = JSON.stringify([settings.traditional])
     mode = debug ? "outline" : siteMode(settings, key)
-    if (on === active) {
+    if (on === active && by === basis) {
         if (mode !== was) document.querySelectorAll("[data-hs]").forEach(hide)
         report()
         return
     }
     active = on
+    basis = by
 
     document.querySelectorAll("[data-hs]").forEach(show)
     seen = new WeakSet()

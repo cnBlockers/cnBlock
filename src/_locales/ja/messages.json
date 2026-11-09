@@ -74,6 +74,12 @@
     "optMode": {
         "message": "デフォルトの表示方法"
     },
+    "optTraditional": {
+        "message": "繁体字の中国語を表示"
+    },
+    "optTraditionalNote": {
+        "message": "簡体字だけを非表示にします。香港・マカオや一部の中国のサイトの繁体字も表示されます。"
+    },
     "optOffSites": {
         "message": "オフにするサイト"
     },

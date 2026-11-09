@@ -98,6 +98,14 @@
         "message": "Default mode",
         "description": "Options heading: how blocked items look on sites without a mode of their own."
     },
+    "optTraditional": {
+        "message": "Show Traditional Chinese",
+        "description": "Options check box: let Traditional Chinese text show, and hide only Simplified."
+    },
+    "optTraditionalNote": {
+        "message": "Hides only Simplified. Traditional text from Hong Kong, Macau and some sites in China also shows.",
+        "description": "Note under the Show Traditional Chinese check box."
+    },
     "optOffSites": {
         "message": "Sites to turn off",
         "description": "Options heading of the list of sites where cBlock is off."

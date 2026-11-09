@@ -1,11 +1,13 @@
 /** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
 /**
- * Saved settings: on for all sites, per-site on/off and modes, and the default mode.
+ * Saved settings: on for all sites, per-site on/off and modes, the default mode, and whether
+ * Traditional Chinese shows.
  * @typedef {{
  *     on: boolean,
  *     sites: Record<string, boolean>,
  *     modes: Record<string, Mode>,
  *     mode: Mode,
+ *     traditional: boolean,
  * }} Settings
  */
 
@@ -20,7 +22,7 @@ function withParents(host) {
 }
 
 /** @type {Settings} */
-const DEFAULTS = { on: true, sites: {}, modes: {}, mode: "hide" }
+const DEFAULTS = { on: true, sites: {}, modes: {}, mode: "hide", traditional: false }
 
 /** Loads saved settings, filled with defaults. */
 async function loadSettings() {
