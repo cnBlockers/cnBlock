@@ -1,7 +1,41 @@
+// The Chrome service worker loads the shared scripts itself; Firefox lists them in the manifest
+Reflect.get(globalThis, "importScripts")?.("shared.js", "domains.js")
+
 ;(() => {
     const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)
 
+    const TYPES = /** @type {chrome.declarativeNetRequest.ResourceType[]} */ ([
+        "main_frame",
+        "sub_frame",
+    ])
+
+    /** Block pages of blocked sites; the list can change with each version. */
+    async function syncRules() {
+        /** @type {chrome.declarativeNetRequest.Rule[]} */
+        const rules = [
+            {
+                id: 1,
+                action: { type: "block" },
+                condition: { requestDomains: [...BLOCKED_DOMAINS], resourceTypes: TYPES },
+            },
+            {
+                id: 2,
+                action: { type: "block" },
+                condition: {
+                    regexFilter: String.raw`^https?://[^/?#]*\.cn([:/?#]|$)`,
+                    resourceTypes: TYPES,
+                },
+            },
+        ]
+
+        await api.declarativeNetRequest
+            .updateDynamicRules({ removeRuleIds: [1, 2], addRules: rules })
+            .catch((e) => console.error("[cBlock] rules failed:", e, rules))
+    }
+
     api.runtime.onInstalled.addListener(async (details) => {
+        syncRules()
+
         // Check items follow the saved flags, so an update keeps the user's choice
         const flags = await api.storage.local.get(["debug", "badge"])
 

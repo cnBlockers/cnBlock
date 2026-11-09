@@ -12,11 +12,15 @@ Japanese text, such as names with rare kanji, can be hidden by mistake.
 On supported shopping sites, it also hides products from China-based brands and from sellers
 whose registered address or phone number is in China or Hong Kong.
 
+It also blocks pages of China-linked sites (every `.cn` host and about 100 named sites) and
+hides links to them.
+
 ## Permissions
 
 - `storage`: store the per-site switch and mode.
 - `activeTab`: let the popup find the current tab and its site.
 - `contextMenus`: the toolbar icon's menu items "Highlight Blocked" and "Show Badge Count".
+- `declarativeNetRequest`: block access to listed sites.
 - `clipboardWrite` (dev runs only): "Copy Unblocked Text" for debugging.
 
 ## Development

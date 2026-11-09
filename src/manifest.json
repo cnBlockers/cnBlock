@@ -22,14 +22,20 @@
         },
         "default_popup": "popup.html"
     },
-    "permissions": ["storage", "activeTab", "contextMenus", "clipboardWrite"],
+    "permissions": [
+        "storage",
+        "activeTab",
+        "contextMenus",
+        "declarativeNetRequest",
+        "clipboardWrite"
+    ],
     "background": {
-        "scripts": ["background.js"]
+        "scripts": ["shared.js", "domains.js", "background.js"]
     },
     "content_scripts": [
         {
             "matches": ["http://*/*", "https://*/*"],
-            "js": ["shared.js", "text.js", "content.js"],
+            "js": ["shared.js", "text.js", "domains.js", "content.js"],
             "run_at": "document_start"
         },
         {

@@ -177,6 +177,24 @@ function unitOf(b) {
 // Text the scan never reads: already hidden, editable or code.
 const SKIP = "[data-hs],input,textarea,[contenteditable],script,style,code,pre"
 
+/**
+ * The unit to hide for a link: its rule unit or card, else the link with the wrappers
+ * around it that hold nothing else.
+ * @param {Element} a
+ */
+function linkUnit(a) {
+    const unit = rule ? a.closest(rule) : cardOf(a)
+    if (unit) return unit
+
+    let e = a
+    for (let p = e.parentElement; p && p !== document.body; p = e.parentElement) {
+        const alone = p.querySelectorAll("a[href]").length === 1
+        if (!alone || textOf(p).trim() !== textOf(e).trim()) break
+        e = p
+    }
+    return e
+}
+
 /** @param {Element} root */
 function scanGeneric(root) {
     // Blocks already checked in this pass, since text is often split by tags like <em>
@@ -202,6 +220,12 @@ function scanGeneric(root) {
         const lang = b.closest("[lang]")?.getAttribute("lang") ?? ""
         if (!isChinese(full, lang) && !site?.mark?.test(text)) return
         hits.push(unitOf(b))
+    }
+
+    // Links to blocked sites, other than the page's own
+    for (const a of [root, ...root.querySelectorAll("a[href]")]) {
+        if (!(a instanceof HTMLAnchorElement) || a.hostname === location.hostname) continue
+        if (isBlockedHost(a.hostname) && !a.closest("[data-hs]")) hits.push(linkUnit(a))
     }
 
     for (const e of [root, ...root.querySelectorAll(ATTR_SEL)]) {

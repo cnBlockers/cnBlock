@@ -19,7 +19,7 @@ async function build() {
     }
     if (target === "chrome") {
         delete manifest.browser_specific_settings
-        manifest.background = { service_worker: manifest.background.scripts[0] }
+        manifest.background = { service_worker: "background.js" }
     }
 
     await cp("src", out, { recursive: true })
