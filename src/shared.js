@@ -1,5 +1,13 @@
 /** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
-/** @typedef {{ sites: Record<string, boolean>, modes: Record<string, Mode>, mode: Mode }} Settings */
+/**
+ * Saved settings: on for all sites, per-site on/off and modes, and the default mode.
+ * @typedef {{
+ *     on: boolean,
+ *     sites: Record<string, boolean>,
+ *     modes: Record<string, Mode>,
+ *     mode: Mode,
+ * }} Settings
+ */
 
 const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)
 
@@ -12,24 +20,34 @@ function withParents(host) {
 }
 
 /** @type {Settings} */
-const DEFAULTS = { sites: {}, modes: {}, mode: "hide" }
+const DEFAULTS = { on: true, sites: {}, modes: {}, mode: "hide" }
 
 /** Loads saved settings, filled with defaults. */
 async function loadSettings() {
     const { settings } = /** @type {{ settings?: Partial<Settings> }} */ (
         await api.storage.local.get("settings")
     )
-    return { ...DEFAULTS, ...settings }
+    return { ...structuredClone(DEFAULTS), ...settings }
 }
 
 /**
- * Whether hiding is on for a host; the nearest saved entry wins, on if none.
+ * Whether hiding is on for a host: off on all sites when switched off, else the nearest
+ * saved entry wins, on if none.
  * @param {Settings} settings
  * @param {string} host
  */
 function siteOn(settings, host) {
     const hit = withParents(host).find((h) => Object.hasOwn(settings.sites, h))
-    return hit === undefined || settings.sites[hit]
+    return settings.on && (hit === undefined || settings.sites[hit])
+}
+
+/**
+ * The site key of a URL, its host without "www.", or null for pages that are not web pages.
+ * @param {string} [href]
+ */
+function siteOf(href = "") {
+    const url = URL.parse(href)
+    return url && /^https?:$/.test(url.protocol) ? url.hostname.replace(/^www\./, "") : null
 }
 
 /**

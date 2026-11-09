@@ -17,7 +17,7 @@ hides links to them.
 
 ## Permissions
 
-- `storage`: store the per-site switch and mode.
+- `storage`: store the settings: the per-site switch and mode, and the Options page.
 - `activeTab`: let the popup find the current tab and its site.
 - `contextMenus`: the toolbar icon's menu items "Highlight Blocked" and "Show Badge Count".
 - `declarativeNetRequest`: block access to listed sites.

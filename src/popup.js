@@ -4,10 +4,10 @@
     const kiji = /** @type {HTMLImageElement} */ (document.getElementById("kiji"))
     const modes = /** @type {HTMLFieldSetElement} */ (document.getElementById("modes"))
     const status = /** @type {HTMLDivElement} */ (document.getElementById("status"))
+    const options = /** @type {HTMLButtonElement} */ (document.getElementById("options"))
 
     const [tab] = await api.tabs.query({ active: true, currentWindow: true })
-    const url = URL.parse(tab?.url ?? "")
-    const key = url && /^https?:$/.test(url.protocol) ? url.hostname.replace(/^www\./, "") : null
+    const key = siteOf(tab?.url)
     const settings = await loadSettings()
 
     /** Localized text for a key in `_locales`. */
@@ -20,6 +20,7 @@
         if (!b.dataset.mode) continue
         b.textContent = t(`mode${cap(/** @type {string} */ (b.dataset.mode))}`)
     }
+    options.textContent = t("options")
 
     function render() {
         const hiding = key !== null && siteOn(settings, key)
@@ -41,16 +42,26 @@
         }
         on.disabled = !key
         on.ariaPressed = String(hiding)
-        on.title = on.ariaLabel = t(hiding ? "tipTurnOff" : "tipTurnOn")
+        on.title = on.ariaLabel = t(
+            !settings.on ? "tipTurnOnAll" : hiding ? "tipTurnOff" : "tipTurnOn",
+        )
         kiji.src = `icons/popup-${hiding ? "on" : "off"}.svg`
-        status.textContent = t(!key ? "statusUnavailable" : hiding ? "statusOn" : "statusOff")
+        const state = !key ? "Unavailable" : !settings.on ? "AllOff" : hiding ? "On" : "Off"
+        status.textContent = t(`status${state}`)
     }
 
+    // While off on all sites, the button turns cBlock back on everywhere
     on.addEventListener("click", () => {
         if (!key) return
-        settings.sites[key] = !siteOn(settings, key)
+        if (!settings.on) settings.on = true
+        else settings.sites[key] = !siteOn(settings, key)
         api.storage.local.set({ settings })
         render()
+    })
+
+    options.addEventListener("click", () => {
+        api.runtime.openOptionsPage()
+        window.close()
     })
 
     modes.addEventListener("click", (e) => {

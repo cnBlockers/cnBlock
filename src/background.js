@@ -9,8 +9,10 @@ Reflect.get(globalThis, "importScripts")?.("shared.js", "domains.js")
         "sub_frame",
     ])
 
-    /** Block pages of blocked sites; the list can change with each version. */
+    /** Block pages of blocked sites; none while cBlock is off on all sites. */
     async function syncRules() {
+        const { on } = await loadSettings()
+
         /** @type {chrome.declarativeNetRequest.Rule[]} */
         const rules = [
             {
@@ -27,11 +29,16 @@ Reflect.get(globalThis, "importScripts")?.("shared.js", "domains.js")
                 },
             },
         ]
+        const live = on ? rules : []
 
         await api.declarativeNetRequest
-            .updateDynamicRules({ removeRuleIds: [1, 2], addRules: rules })
-            .catch((e) => console.error("[cBlock] rules failed:", e, rules))
+            .updateDynamicRules({ removeRuleIds: [1, 2], addRules: live })
+            .catch((e) => console.error("[cBlock] rules failed:", e, live))
     }
+
+    api.storage.onChanged.addListener((changes, area) => {
+        if (area === "local" && changes.settings) syncRules()
+    })
 
     api.runtime.onInstalled.addListener(async (details) => {
         syncRules()

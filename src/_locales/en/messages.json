@@ -73,5 +73,52 @@
     "statusOff": {
         "message": "cBlock is off",
         "description": "Popup status when hiding is off for this site."
+    },
+    "statusAllOff": {
+        "message": "cBlock is off on all sites",
+        "description": "Popup status when cBlock is switched off for all sites in Options."
+    },
+    "tipTurnOnAll": {
+        "message": "Turn on for all sites",
+        "description": "Tooltip of the power button while cBlock is off for all sites."
+    },
+    "options": {
+        "message": "Options",
+        "description": "Popup button that opens the Options page."
+    },
+    "optTitle": {
+        "message": "cBlock Options",
+        "description": "Title of the Options page."
+    },
+    "optOn": {
+        "message": "Turn on cBlock",
+        "description": "Options check box: turn cBlock on or off for all sites."
+    },
+    "optMode": {
+        "message": "Default mode",
+        "description": "Options heading: how blocked items look on sites without a mode of their own."
+    },
+    "optOffSites": {
+        "message": "Sites to turn off",
+        "description": "Options heading of the list of sites where cBlock is off."
+    },
+    "optSitePlaceholder": {
+        "message": "One site per line, like example.com",
+        "description": "Placeholder of an empty site list box."
+    },
+    "optSave": {
+        "message": "Save",
+        "description": "Options button: save the sites typed in the list box."
+    },
+    "optSaved": {
+        "message": "Saved",
+        "description": "Shown next to Save after the list was saved."
+    },
+    "optBadSite": {
+        "message": "Line $LINE$: enter a site, like example.com",
+        "description": "Error when a line is not a valid host or URL. $LINE$ is its number.",
+        "placeholders": {
+            "line": { "content": "$1", "example": "3" }
+        }
     }
 }
