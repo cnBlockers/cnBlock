@@ -133,6 +133,21 @@
                 outline: 2px solid #8a90b0;
                 outline-offset: 1px;
             }
+
+            .rules {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .sub {
+                margin-left: 24px;
+            }
+
+            label:has(:disabled) {
+                opacity: 0.4;
+                cursor: default;
+            }
         </style>
     </head>
     <body>
@@ -162,11 +177,31 @@
             </section>
 
             <section>
-                <label>
-                    <input id="traditional" type="checkbox" />
-                    <span data-i18n="optTraditional"></span>
-                </label>
-                <p class="note" data-i18n="optTraditionalNote"></p>
+                <h2 data-i18n="optRules"></h2>
+                <div class="rules">
+                    <label>
+                        <input type="checkbox" data-rule="text" />
+                        <span data-i18n="ruleText"></span>
+                    </label>
+                    <div class="sub">
+                        <label>
+                            <input id="traditional" type="checkbox" />
+                            <span data-i18n="optTraditional"></span>
+                        </label>
+                        <p class="note" data-i18n="optTraditionalNote"></p>
+                    </div>
+                    <label>
+                        <input type="checkbox" data-rule="domains" />
+                        <span data-i18n="ruleDomains"></span>
+                    </label>
+                    <div>
+                        <label>
+                            <input type="checkbox" data-rule="links" />
+                            <span data-i18n="ruleLinks"></span>
+                        </label>
+                        <p class="note" data-i18n="ruleLinksNote"></p>
+                    </div>
+                </div>
             </section>
 
             <section>

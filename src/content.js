@@ -223,23 +223,26 @@ function scanGeneric(root) {
     }
 
     // Links to blocked sites, other than the page's own
-    for (const a of [root, ...root.querySelectorAll("a[href]")]) {
+    const links = settings.rules.links ? [root, ...root.querySelectorAll("a[href]")] : []
+    for (const a of links) {
         if (!(a instanceof HTMLAnchorElement) || a.hostname === location.hostname) continue
         if (isBlockedHost(a.hostname) && !a.closest("[data-hs]")) hits.push(linkUnit(a))
     }
 
-    for (const e of [root, ...root.querySelectorAll(ATTR_SEL)]) {
-        if (HAN.test(attrText(e)) && !e.closest("[data-hs],script,style")) check(e)
-    }
+    if (settings.rules.text) {
+        for (const e of [root, ...root.querySelectorAll(ATTR_SEL)]) {
+            if (HAN.test(attrText(e)) && !e.closest("[data-hs],script,style")) check(e)
+        }
 
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
-    let n
-    while ((n = /** @type {Text | null} */ (w.nextNode()))) {
-        const el = n.parentElement
-        if (!el || seen.has(el) || !(HAN.test(n.data) || site?.mark?.test(n.data))) continue
-        if (el.closest(SKIP)) continue
-        seen.add(el)
-        check(el)
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+        let n
+        while ((n = /** @type {Text | null} */ (w.nextNode()))) {
+            const el = n.parentElement
+            if (!el || seen.has(el) || !(HAN.test(n.data) || site?.mark?.test(n.data))) continue
+            if (el.closest(SKIP)) continue
+            seen.add(el)
+            check(el)
+        }
     }
 
     hits.forEach(hide)
@@ -272,7 +275,7 @@ function blocked(t, lang) {
 function apply() {
     const on = siteOn(settings, key)
     const was = mode
-    const by = JSON.stringify([settings.traditional])
+    const by = JSON.stringify([settings.traditional, settings.rules])
     mode = debug ? "outline" : siteMode(settings, key)
     if (on === active && by === basis) {
         if (mode !== was) document.querySelectorAll("[data-hs]").forEach(hide)

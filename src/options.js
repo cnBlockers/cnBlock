@@ -1,6 +1,9 @@
 ;(async () => {
     const on = /** @type {HTMLInputElement} */ (document.getElementById("on"))
     const mode = /** @type {HTMLFieldSetElement} */ (document.getElementById("mode"))
+    const rules = /** @type {NodeListOf<HTMLInputElement>} */ (
+        document.querySelectorAll("[data-rule]")
+    )
     const traditional = /** @type {HTMLInputElement} */ (document.getElementById("traditional"))
     const form = /** @type {HTMLFormElement} */ (document.getElementById("off"))
     const box = /** @type {HTMLTextAreaElement} */ (form.querySelector("textarea"))
@@ -13,6 +16,9 @@
     const t = (/** @type {string} */ key, /** @type {string} */ sub = "") =>
         api.i18n.getMessage(key, sub)
 
+    /** @param {HTMLInputElement} check */
+    const ruleOf = (check) => /** @type {keyof Rules} */ (check.dataset.rule)
+
     /** The sites turned off, sorted. */
     const offSites = () =>
         Object.keys(settings.sites)
@@ -22,7 +28,9 @@
     function render() {
         on.checked = settings.on
         for (const r of mode.querySelectorAll("input")) r.checked = r.value === settings.mode
+        for (const check of rules) check.checked = settings.rules[ruleOf(check)]
         traditional.checked = settings.traditional
+        traditional.disabled = !settings.rules.text
 
         // Edits not saved yet stay, since the default value only fills a box not edited
         box.defaultValue = offSites().join("\n")
@@ -100,6 +108,13 @@
             settings.mode = /** @type {Mode} */ (/** @type {HTMLInputElement} */ (e.target).value)
             save()
         })
+
+        for (const check of rules) {
+            check.addEventListener("change", () => {
+                settings.rules[ruleOf(check)] = check.checked
+                save()
+            })
+        }
 
         traditional.addEventListener("change", () => {
             settings.traditional = traditional.checked

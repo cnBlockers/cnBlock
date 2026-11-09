@@ -1,13 +1,18 @@
 /** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
 /**
- * Saved settings: on for all sites, per-site on/off and modes, the default mode, and whether
- * Traditional Chinese shows.
+ * What to hide or block: Chinese text, and pages of and links to China-linked sites.
+ * @typedef {{ text: boolean, domains: boolean, links: boolean }} Rules
+ */
+/**
+ * Saved settings: on for all sites, per-site on/off and modes, the default mode, whether
+ * Traditional Chinese shows, and the rules.
  * @typedef {{
  *     on: boolean,
  *     sites: Record<string, boolean>,
  *     modes: Record<string, Mode>,
  *     mode: Mode,
  *     traditional: boolean,
+ *     rules: Rules,
  * }} Settings
  */
 
@@ -22,14 +27,22 @@ function withParents(host) {
 }
 
 /** @type {Settings} */
-const DEFAULTS = { on: true, sites: {}, modes: {}, mode: "hide", traditional: false }
+const DEFAULTS = {
+    on: true,
+    sites: {},
+    modes: {},
+    mode: "hide",
+    traditional: false,
+    rules: { text: true, domains: true, links: true },
+}
 
-/** Loads saved settings, filled with defaults. */
+/** Loads saved settings, filled with defaults; rules added later default to on. */
 async function loadSettings() {
     const { settings } = /** @type {{ settings?: Partial<Settings> }} */ (
         await api.storage.local.get("settings")
     )
-    return { ...structuredClone(DEFAULTS), ...settings }
+    const fresh = structuredClone(DEFAULTS)
+    return { ...fresh, ...settings, rules: { ...fresh.rules, ...settings?.rules } }
 }
 
 /**

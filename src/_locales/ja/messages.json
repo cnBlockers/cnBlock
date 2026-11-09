@@ -80,6 +80,21 @@
     "optTraditionalNote": {
         "message": "簡体字だけを非表示にします。香港・マカオや一部の中国のサイトの繁体字も表示されます。"
     },
+    "optRules": {
+        "message": "非表示にするもの"
+    },
+    "ruleText": {
+        "message": "中国語のテキスト"
+    },
+    "ruleDomains": {
+        "message": "中国系サイトのページをブロック"
+    },
+    "ruleLinks": {
+        "message": "中国系サイトへのリンク"
+    },
+    "ruleLinksNote": {
+        "message": "中国系サイトは、中国で創業した、または主に中国から運営されている企業のサイトと、中国の国別ドメインのすべてのサイトです。"
+    },
     "optOffSites": {
         "message": "オフにするサイト"
     },

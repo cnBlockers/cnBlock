@@ -184,7 +184,7 @@
         })
     }).observe(document.documentElement, { childList: true, subtree: true })
 
-    // Scan again after the site switch changes.
+    // Scan again after the settings change, as content.js shows all hidden items then
     api.storage.onChanged.addListener((changes) => {
         if (changes.settings) setTimeout(scanCards, 100)
     })

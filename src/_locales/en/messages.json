@@ -106,6 +106,26 @@
         "message": "Hides only Simplified. Traditional text from Hong Kong, Macau and some sites in China also shows.",
         "description": "Note under the Show Traditional Chinese check box."
     },
+    "optRules": {
+        "message": "What to hide",
+        "description": "Options heading of the list of rules that can be turned on or off."
+    },
+    "ruleText": {
+        "message": "Chinese text",
+        "description": "Options check box: hide Chinese text on any site."
+    },
+    "ruleDomains": {
+        "message": "Block pages of China-linked sites",
+        "description": "Options check box: block page loads of .cn sites and listed China-linked sites."
+    },
+    "ruleLinks": {
+        "message": "Links to China-linked sites",
+        "description": "Options check box: hide links to .cn sites and listed China-linked sites."
+    },
+    "ruleLinksNote": {
+        "message": "China-linked sites are sites of companies founded in China or run mainly from there, and every site under China's country domain.",
+        "description": "Note under the links check box: what China-linked sites means, for both rules above."
+    },
     "optOffSites": {
         "message": "Sites to turn off",
         "description": "Options heading of the list of sites where cBlock is off."
