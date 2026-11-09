@@ -96,7 +96,8 @@
 
     // A game's own page, which lists its developer and publisher, so it needs no request.
     const PAGE = ".game_page_background"
-    const PAGE_NAMES = '.dev_row a[href*="developer="],.dev_row a[href*="publisher="]'
+    // Links are a search (?developer=), a studio page (/developer/) or a curator (/curator/)
+    const PAGE_NAMES = '.dev_row a:not([href*="franchise="])'
 
     /** Hide the cards judged bad, or cached as bad, and the game page if it is bad. */
     function refresh() {
