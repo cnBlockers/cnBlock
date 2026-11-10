@@ -9,11 +9,13 @@ let debug = false
 // Switch from the toolbar menu: show the hidden count on the icon
 let badge = true
 
-// Per-site rules: the unit to hide around a block, instead of guessing it, and
-// optionally a text that marks a block to hide whatever its language.
-/** @type {Record<string, {unit: string, mark?: RegExp}>} */
+// Per-site rules: the unit to hide around a block, instead of guessing it, optionally the
+// grid cell around a unit (so no empty cell stays), and optionally a text that marks a
+// block to hide whatever its language.
+/** @type {Record<string, {unit: string, outer?: string, mark?: RegExp}>} */
 const RULES = {
     "youtube.com": {
+        outer: "ytd-rich-item-renderer",
         unit: [
             "ytd-video-renderer",
             "ytd-channel-renderer",
@@ -39,6 +41,15 @@ const RULES = {
 const key = location.hostname
 const site = RULES[withParents(key).find((h) => Object.hasOwn(RULES, h)) ?? ""]
 const rule = site?.unit
+
+/**
+ * The site's unit around el, widened to its grid cell if it has one.
+ * @param {Element} el
+ */
+function ruleUnit(el) {
+    const unit = rule ? el.closest(rule) : null
+    return (site?.outer && unit?.closest(site.outer)) || unit
+}
 let seen = new WeakSet()
 
 const style = document.createElement("style")
@@ -171,7 +182,7 @@ function blockOf(el) {
  * @param {Element} b
  */
 function unitOf(b) {
-    return rule ? (b.closest(rule) ?? b) : (cardOf(b) ?? itemOf(b) ?? b)
+    return rule ? (ruleUnit(b) ?? b) : (cardOf(b) ?? itemOf(b) ?? b)
 }
 
 // Text the scan never reads: already hidden, editable or code.
@@ -183,7 +194,7 @@ const SKIP = "[data-hs],input,textarea,[contenteditable],script,style,code,pre"
  * @param {Element} a
  */
 function linkUnit(a) {
-    const unit = rule ? a.closest(rule) : cardOf(a)
+    const unit = rule ? ruleUnit(a) : cardOf(a)
     if (unit) return unit
 
     let e = a
