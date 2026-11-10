@@ -5,7 +5,7 @@
     },
     "menuCopy": {
         "message": "Copy Unblocked Text",
-        "description": "Toolbar icon menu item, dev builds only: copy the visible Han text as JSON."
+        "description": "Toolbar icon menu item, dev builds only."
     },
     "menuHighlight": {
         "message": "Highlight Blocked",
@@ -100,7 +100,7 @@
     },
     "optTraditional": {
         "message": "Show Traditional Chinese",
-        "description": "Options check box: let Traditional Chinese text show, and hide only Simplified."
+        "description": "Options check box."
     },
     "optTraditionalNote": {
         "message": "Hides only Simplified. Traditional text from Hong Kong, Macau and some sites in China also shows.",
@@ -116,19 +116,19 @@
     },
     "ruleDomains": {
         "message": "Block pages of China-linked sites",
-        "description": "Options check box: block page loads of .cn sites and listed China-linked sites."
+        "description": "Options check box."
     },
     "ruleLinks": {
         "message": "Links to China-linked sites",
-        "description": "Options check box: hide links to .cn sites and listed China-linked sites."
+        "description": "Options check box."
     },
     "ruleLinksNote": {
         "message": "China-linked sites are sites of companies founded in China or run mainly from there, and every site under China's country domain.",
-        "description": "Note under the links check box: what China-linked sites means, for both rules above."
+        "description": "Note under the links check box, for both rules above."
     },
     "ruleAccounts": {
         "message": "Posts on X by accounts based in China",
-        "description": "Options check box: hide X posts whose author X shows as based in China, Hong Kong or Macau."
+        "description": "Options check box."
     },
     "ruleAccountsNote": {
         "message": "For posts in Chinese characters that other rules let through, cBlock asks X where the author is based and which app store they connect through, as X shows on the profile. If either is China, Hong Kong or Macau, the author's posts are hidden. This goes beyond X's official interfaces, so X may, in rare cases, restrict accounts that use it.",
