@@ -134,6 +134,14 @@
         "message": "For posts in Chinese characters that other rules let through, cBlock asks X where the author is based and which app store they connect through, as X shows on the profile. If either is China, Hong Kong or Macau, the author's posts are hidden. This goes beyond X's official interfaces, so X may, in rare cases, restrict accounts that use it.",
         "description": "Note under the X accounts check box."
     },
+    "rulePixiv": {
+        "message": "Works on Pixiv by artists based in China",
+        "description": "Options check box."
+    },
+    "rulePixivNote": {
+        "message": "cBlock reads the region on each artist's Pixiv profile and hides the works of artists in China. Many artists leave the region empty. This goes beyond Pixiv's official interfaces, so Pixiv may, in rare cases, restrict accounts that use it.",
+        "description": "Note under the Pixiv check box."
+    },
     "optOffSites": {
         "message": "Sites to turn off",
         "description": "Options heading of the list of sites where cBlock is off."

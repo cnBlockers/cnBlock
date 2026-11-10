@@ -1,8 +1,14 @@
 /** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
 /**
  * What to hide or block: Chinese text, pages of and links to China-linked sites, and
- * posts on X by accounts based in China.
- * @typedef {{ text: boolean, domains: boolean, links: boolean, accounts: boolean }} Rules
+ * posts on X by accounts based in China, and works on Pixiv by artists based in China.
+ * @typedef {{
+ *     text: boolean,
+ *     domains: boolean,
+ *     links: boolean,
+ *     accounts: boolean,
+ *     pixiv: boolean,
+ * }} Rules
  */
 /**
  * Saved settings: on for all sites, per-site on/off and modes, the default mode, whether
@@ -34,8 +40,8 @@ const DEFAULTS = {
     modes: {},
     mode: "hide",
     traditional: false,
-    // Off until asked for, since it calls X's non-public web API
-    rules: { text: true, domains: true, links: true, accounts: false },
+    // Off until asked for, since they call non-public web APIs of X and Pixiv
+    rules: { text: true, domains: true, links: true, accounts: false, pixiv: false },
 }
 
 /** Loads saved settings, filled with defaults, also for rules added later. */

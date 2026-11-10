@@ -60,6 +60,11 @@
             "matches": ["https://x.com/*"],
             "js": ["sites/x.js"],
             "run_at": "document_start"
+        },
+        {
+            "matches": ["https://www.pixiv.net/*"],
+            "js": ["sites/pixiv.js"],
+            "run_at": "document_start"
         }
     ],
     "browser_specific_settings": {
