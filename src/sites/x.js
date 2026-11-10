@@ -1,4 +1,4 @@
-// Hides X posts by accounts X shows as based in China, Hong Kong or Macau, or connected
+// Hides X posts by accounts X shows as based in China, or connected
 // through an app store there. It only adds to what content.js hides, and looks up only
 // authors of posts the text rule may have missed.
 // Each author's "About this account" comes from X's About query, once, and is cached.
@@ -6,7 +6,7 @@
     const POST = 'article[data-testid="tweet"]'
 
     // A place, or the country of an app store like "China App Store" or "China Android App"
-    const CHINA = /^(China|Hong Kong|Macao|Macau)( App Store| Android App)?$|Administrative Region/i
+    const CHINA = /^China( App Store| Android App)?$/i
 
     // Cached answers stay valid this long (ms).
     const KEEP = 30 * 24 * 3600 * 1000

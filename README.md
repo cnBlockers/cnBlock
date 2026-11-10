@@ -15,10 +15,10 @@ GB2312) tells them apart; text with signs of both, or none, counts as Simplified
 text from Hong Kong, Macau and some sites in China shows too.
 
 On supported shopping sites, it also hides products from China-based brands and from sellers
-whose registered address or phone number is in China or Hong Kong.
+whose registered address or phone number is in China.
 
-On X, it can hide posts by accounts whose location or app store, as X shows them, is China,
-Hong Kong or Macau. This uses X's non-public API, so it is off by default. This goes beyond X's
+On X, it can hide posts by accounts whose location or app store, as X shows them, is China.
+This uses X's non-public API, so it is off by default. This goes beyond X's
 official interfaces, so X may, in rare cases, restrict accounts that use it.
 
 On Pixiv, it can hide works by artists whose profile region is China. This

@@ -131,7 +131,7 @@
         "description": "Options check box."
     },
     "ruleAccountsNote": {
-        "message": "For posts in Chinese characters that other rules let through, cBlock asks X where the author is based and which app store they connect through, as X shows on the profile. If either is China, Hong Kong or Macau, the author's posts are hidden. This goes beyond X's official interfaces, so X may, in rare cases, restrict accounts that use it.",
+        "message": "For posts in Chinese characters that other rules let through, cBlock asks X where the author is based and which app store they connect through, as X shows on the profile. If either is China, the author's posts are hidden. This goes beyond X's official interfaces, so X may, in rare cases, restrict accounts that use it.",
         "description": "Note under the X accounts check box."
     },
     "rulePixiv": {

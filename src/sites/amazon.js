@@ -1,5 +1,5 @@
 // Hides Amazon products (search results, carousels, deals, product pages) made by
-// China-based brands or sold by sellers based in China or Hong Kong.
+// China-based brands or sold by sellers based in China.
 // The seller details are read from the seller page and cached in storage.local.
 ;(() => {
     // What to hide: a search result, a carousel, category or deals page card, or a product page.
@@ -11,10 +11,10 @@
         '[data-testid="product-card"]',
         "#dp-container",
     ].join(",")
-    const COUNTRIES = new Set(["CN", "HK"])
+    const COUNTRIES = new Set(["CN"])
 
-    // A phone number with the calling code of China or Hong Kong.
-    const PHONE = /\+\s?(?:86|852)[\s-]?\d/
+    // A phone number with the calling code of China.
+    const PHONE = /\+\s?86[\s-]?\d/
 
     // A company name ending in 有限公司 written in pinyin, like "youxiangongsi".
     const PINYIN_COMPANY = /you\s*xian\s*(?:ze\s*ren\s*)?gong\s*si/i
@@ -148,13 +148,17 @@
         return (db.sellers[id] = { cc, tel, zh, t: Date.now() })
     }
 
+    // Regions where Chinese names are normal, so a name alone does not count
+    const ALLOWED_REGIONS = new Set(["TW", "HK", "MO"])
+
     /**
-     * Whether a seller is registered or reachable in a blocked place, or run or named
-     * like one outside Taiwan, whose names look the same.
+     * Whether a seller is registered or reachable in China, or run or named like one
+     * outside the allowed regions.
      * @param {Seller} seller
      */
     const blocked = (seller) =>
-        COUNTRIES.has(seller.cc) || Boolean(seller.tel || (seller.zh && seller.cc !== "TW"))
+        COUNTRIES.has(seller.cc) ||
+        Boolean(seller.tel || (seller.zh && !ALLOWED_REGIONS.has(seller.cc)))
 
     /**
      * Whether a seller id is already cached as blocked, so no queue or request is needed.
