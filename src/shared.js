@@ -1,7 +1,8 @@
 /** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
 /**
- * What to hide or block: Chinese text, and pages of and links to China-linked sites.
- * @typedef {{ text: boolean, domains: boolean, links: boolean }} Rules
+ * What to hide or block: Chinese text, pages of and links to China-linked sites, and
+ * posts on X by accounts based in China.
+ * @typedef {{ text: boolean, domains: boolean, links: boolean, accounts: boolean }} Rules
  */
 /**
  * Saved settings: on for all sites, per-site on/off and modes, the default mode, whether
@@ -33,10 +34,11 @@ const DEFAULTS = {
     modes: {},
     mode: "hide",
     traditional: false,
-    rules: { text: true, domains: true, links: true },
+    // Off until asked for, since it calls X's non-public web API
+    rules: { text: true, domains: true, links: true, accounts: false },
 }
 
-/** Loads saved settings, filled with defaults; rules added later default to on. */
+/** Loads saved settings, filled with defaults, also for rules added later. */
 async function loadSettings() {
     const { settings } = /** @type {{ settings?: Partial<Settings> }} */ (
         await api.storage.local.get("settings")

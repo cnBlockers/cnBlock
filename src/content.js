@@ -31,8 +31,8 @@ const RULES = {
     // "reddit.com": "shreddit-comment, shreddit-post",
     "x.com": {
         unit: 'article[data-testid="tweet"],[data-testid="UserCell"]',
-        // The label X adds to a post it translated from Chinese
-        mark: /Xによる中国語.*?からの翻訳|Translated from Chinese/i,
+        // The label line X adds to a post it translated from Chinese, with its link
+        mark: /^\s*中国語からの翻訳\s*原文を表示\s*$|^\s*Translated from Chinese\b/,
     },
 }
 

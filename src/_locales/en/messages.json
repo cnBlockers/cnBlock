@@ -126,6 +126,14 @@
         "message": "China-linked sites are sites of companies founded in China or run mainly from there, and every site under China's country domain.",
         "description": "Note under the links check box: what China-linked sites means, for both rules above."
     },
+    "ruleAccounts": {
+        "message": "Posts on X by accounts based in China",
+        "description": "Options check box: hide X posts whose author X shows as based in China, Hong Kong or Macau."
+    },
+    "ruleAccountsNote": {
+        "message": "For posts in Chinese characters that other rules let through, cBlock asks X where the author is based and which app store they connect through, as X shows on the profile. If either is China, Hong Kong or Macau, the author's posts are hidden. This goes beyond X's official interfaces, so X may, in rare cases, restrict accounts that use it.",
+        "description": "Note under the X accounts check box."
+    },
     "optOffSites": {
         "message": "Sites to turn off",
         "description": "Options heading of the list of sites where cBlock is off."

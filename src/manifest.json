@@ -55,6 +55,11 @@
             "matches": ["https://store.steampowered.com/*"],
             "js": ["studios.js", "sites/steam.js"],
             "run_at": "document_start"
+        },
+        {
+            "matches": ["https://x.com/*"],
+            "js": ["sites/x.js"],
+            "run_at": "document_start"
         }
     ],
     "browser_specific_settings": {
