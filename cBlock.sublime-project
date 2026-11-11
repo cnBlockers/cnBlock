@@ -11,19 +11,14 @@
             "shell_cmd": "pnpm dev",
         },
         {
-            "name": "cblock: dev:chrome",
+            "name": "cblock: dev:firefox",
             "working_dir": "$project_path",
-            "shell_cmd": "pnpm dev:chrome",
+            "shell_cmd": "pnpm dev:firefox",
         },
         {
-            "name": "cblock: build:chrome",
+            "name": "cblock: build",
             "working_dir": "$project_path",
-            "shell_cmd": "pnpm build:chrome",
-        },
-        {
-            "name": "cblock: build:firefox",
-            "working_dir": "$project_path",
-            "shell_cmd": "pnpm build:firefox",
+            "shell_cmd": "pnpm build",
         },
         {
             "name": "cblock: format",
@@ -39,11 +34,6 @@
             "name": "cblock: lint:fix",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm lint:fix",
-        },
-        {
-            "name": "cblock: lint:ext",
-            "working_dir": "$project_path",
-            "shell_cmd": "pnpm lint:ext",
         },
         {
             "name": "cblock: typecheck",

@@ -3,22 +3,18 @@
     "private": true,
     "description": "Hide Chinese elements on any site.",
     "scripts": {
-        "dev": "pnpm dev:plain",
-        "dev:plain": "web-ext run -s src --firefox-profile ./.firefox-profile --profile-create-if-missing --keep-profile-changes",
-        "dev:chrome": "node scripts/build.mjs chrome --watch web-ext run -s dist/chrome -t chromium --chromium-binary /Applications/Chromium.app/Contents/MacOS/Chromium --chromium-profile ./.chromium-profile --profile-create-if-missing --keep-profile-changes",
-        "prep:chrome": "node scripts/build.mjs chrome",
-        "prep:firefox": "node scripts/build.mjs firefox",
-        "build:chrome": "pnpm prep:chrome && web-ext build -s dist/chrome -n cblock-chrome-{version}.zip",
-        "build:firefox": "pnpm prep:firefox && web-ext build -s dist/firefox -n cblock-firefox-{version}.zip",
-        "publish:chrome": "pnpm build:chrome --overwrite-dest && node scripts/publish.mjs chrome",
-        "publish:firefox": "pnpm lint:ext && node scripts/publish.mjs firefox",
-        "sign:firefox": "pnpm prep:firefox && node scripts/publish.mjs xpi",
+        "dev": "web-ext run -t chromium",
+        "dev:firefox": "web-ext run",
+        "dev:plain": "web-ext run",
+        "build": "tools/release.sh build",
+        "publish:chrome": "tools/release.sh chrome",
+        "publish:firefox": "tools/release.sh firefox",
+        "publish:firefox-dev": "tools/release.sh firefox-dev",
         "format": "oxfmt",
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
-        "lint:ext": "pnpm prep:firefox && web-ext lint -s dist/firefox",
         "typecheck": "tsc",
-        "all": "pnpm format && pnpm lint && pnpm typecheck && pnpm lint:ext"
+        "all": "pnpm format && pnpm lint && pnpm typecheck"
     },
     "devDependencies": {
         "@types/chrome": "^0.3.7",
@@ -34,5 +30,15 @@
             "onFail": "download"
         }
     },
-    "packageManager": "pnpm@12.16.1"
+    "packageManager": "pnpm@12.16.1",
+    "webExt": {
+        "sourceDir": "src",
+        "run": {
+            "firefoxProfile": ".profiles/firefox",
+            "chromiumProfile": ".profiles/chromium",
+            "chromiumBinary": "/Applications/Chromium.app/Contents/MacOS/Chromium",
+            "profileCreateIfMissing": true,
+            "keepProfileChanges": true
+        }
+    }
 }

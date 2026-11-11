@@ -2,9 +2,7 @@
 .DS_Store
 
 # Tooling
-.firefox-profile/
-.chromium-profile/
 node_modules/
-web-ext-artifacts/
-*.sublime-workspace
 dist/
+.profiles/
+*.sublime-workspace

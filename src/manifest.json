@@ -34,7 +34,8 @@
         "clipboardWrite"
     ],
     "background": {
-        "scripts": ["shared.js", "domains.js", "background.js"]
+        "scripts": ["shared.js", "domains.js", "background.js"],
+        "service_worker": "background.js"
     },
     "content_scripts": [
         {
