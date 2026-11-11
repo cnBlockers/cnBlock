@@ -5,12 +5,11 @@
         document.querySelectorAll("[data-rule]")
     )
     const traditional = /** @type {HTMLInputElement} */ (document.getElementById("traditional"))
-    const form = /** @type {HTMLFormElement} */ (document.getElementById("off"))
-    const box = /** @type {HTMLTextAreaElement} */ (form.querySelector("textarea"))
-    const status = /** @type {HTMLOutputElement} */ (form.querySelector("output"))
-    const saveButton = /** @type {HTMLButtonElement} */ (form.querySelector("button"))
 
     const settings = await loadSettings()
+
+    /** @type {Mode[]} */
+    const MODES = ["hide", "blur", "empty"]
 
     /** Localized text for a key in `_locales`. */
     const t = (/** @type {string} */ key, /** @type {string} */ sub = "") =>
@@ -32,14 +31,7 @@
         traditional.checked = settings.traditional
         traditional.disabled = !settings.rules.text
 
-        // Edits not saved yet stay, since the default value only fills a box not edited
-        box.defaultValue = offSites().join("\n")
-        updateSave()
-    }
-
-    /** Lets Save be clicked only when the box has changes and every line is good. */
-    function updateSave() {
-        saveButton.disabled = box.value === box.defaultValue || !box.validity.valid
+        for (const f of forms) f.render()
     }
 
     function save() {
@@ -60,35 +52,126 @@
         return host && !host.includes("%") && !host.split(".").includes("") ? host : null
     }
 
-    /** Checks every line and shows the first error next to Save; true if all are good. */
-    function checkSites() {
-        const bad = box.value.split("\n").findIndex((l) => hostOf(l) === null)
-        box.setCustomValidity(bad < 0 ? "" : t("optBadSite", String(bad + 1)))
-        status.textContent = box.validationMessage
-        updateSave()
-        return bad < 0
+    /**
+     * A line of the mode list, as [host, mode]; null if bad.
+     * @param {string} line
+     * @returns {[string, Mode] | null}
+     */
+    function modeOf(line) {
+        const [site = "", word = "", ...rest] = line.trim().split(/\s+/)
+        const host = hostOf(site)
+        return host && MODES.includes(/** @type {Mode} */ (word)) && !rest.length
+            ? [host, /** @type {Mode} */ (word)]
+            : null
     }
 
     /**
-     * Replaces the sites turned off with the lines in the box, if all are good.
-     * @param {Event} e
+     * A list box in a form: Save is enabled only when the box has changes and every line is
+     * good; saving hands the parsed lines to `apply`.
+     * @template T
+     * @param {{
+     *     id: string,
+     *     lines: () => string[],
+     *     parse: (line: string) => T | null,
+     *     apply: (items: T[]) => void,
+     *     bad: string,
+     *     hint: string,
+     *     paint?: (box: HTMLTextAreaElement) => void,
+     * }} o
      */
-    function saveSites(e) {
-        e.preventDefault()
-        if (!checkSites()) return
+    function listForm({ id, lines, parse, apply, bad, hint, paint }) {
+        const form = /** @type {HTMLFormElement} */ (document.getElementById(id))
+        const box = /** @type {HTMLTextAreaElement} */ (form.querySelector("textarea"))
+        const status = /** @type {HTMLOutputElement} */ (form.querySelector("output"))
+        const saveButton = /** @type {HTMLButtonElement} */ (form.querySelector("button"))
+        const filled = () => box.value.split("\n").filter((l) => l.trim())
 
-        for (const h of offSites()) delete settings.sites[h]
-        for (const h of box.value.split("\n").flatMap((l) => hostOf(l) || [])) {
-            settings.sites[h] = false
+        function updateSave() {
+            saveButton.disabled = box.value === box.defaultValue || !box.validity.valid
         }
 
-        // Reset first, so the render after saving fills the box with the saved list
-        form.reset()
-        save()
+        /** Checks every line and shows the first error next to Save; true if all are good. */
+        function check() {
+            const n = box.value.split("\n").findIndex((l) => l.trim() && parse(l) === null)
+            box.setCustomValidity(n < 0 ? "" : t(bad, String(n + 1)))
+            status.textContent = box.validationMessage
+            updateSave()
+            return n < 0
+        }
 
-        // Reset clears the status too, and the next edit clears this
-        status.textContent = t("optSaved")
+        box.placeholder = t(hint)
+        box.addEventListener("input", () => {
+            check()
+            paint?.(box)
+        })
+        box.addEventListener("scroll", () => paint?.(box))
+        form.addEventListener("submit", (e) => {
+            e.preventDefault()
+            if (!check()) return
+            apply(filled().map((l) => /** @type {T} */ (parse(l))))
+
+            // Reset first, so the render after saving fills the box with the saved list
+            form.reset()
+            save()
+
+            // Reset clears the status too, and the next edit clears this
+            status.textContent = t("optSaved")
+        })
+
+        return {
+            render() {
+                // Edits not saved yet stay, since the default value only fills a box not edited
+                box.defaultValue = lines().join("\n")
+                updateSave()
+                paint?.(box)
+            },
+        }
     }
+
+    /**
+     * Shows the box's text in the pre under it, with each mode word colored by its mode.
+     * @param {HTMLTextAreaElement} box
+     */
+    function paintModes(box) {
+        const pre = /** @type {HTMLPreElement} */ (box.previousElementSibling)
+        const parts = box.value.split("\n").flatMap((line) => {
+            const [, head = line, word = "", tail = ""] = /^(\s*\S+\s+)(\S+)(.*)$/.exec(line) ?? []
+            const span = document.createElement("span")
+            span.textContent = word
+            if (MODES.includes(/** @type {Mode} */ (word))) span.dataset.mode = word
+            return [head, span, tail, "\n"]
+        })
+
+        // A last empty line needs a character to keep its height
+        pre.replaceChildren(...parts, " ")
+        pre.scrollTop = box.scrollTop
+    }
+
+    const forms = [
+        listForm({
+            id: "off",
+            lines: offSites,
+            parse: (l) => hostOf(l),
+            apply(hosts) {
+                for (const h of offSites()) delete settings.sites[h]
+                for (const h of hosts) settings.sites[h] = false
+            },
+            bad: "optBadSite",
+            hint: "optSitePlaceholder",
+        }),
+        listForm({
+            id: "modes",
+            lines: () =>
+                Object.keys(settings.modes)
+                    .sort()
+                    .map((h) => `${h} ${settings.modes[h]}`),
+            parse: modeOf,
+            apply: (items) => (settings.modes = Object.fromEntries(items)),
+            bad: "optBadMode",
+            hint: "optModePlaceholder",
+            paint: paintModes,
+        }),
+    ]
 
     /** Sets up the page: its text, its events and the first render. */
     function main() {
@@ -97,7 +180,6 @@
         for (const e of document.querySelectorAll("[data-i18n]")) {
             e.textContent = t(/** @type {string} */ (e.getAttribute("data-i18n")))
         }
-        box.placeholder = t("optSitePlaceholder")
 
         on.addEventListener("change", () => {
             settings.on = on.checked
@@ -120,9 +202,6 @@
             settings.traditional = traditional.checked
             save()
         })
-
-        box.addEventListener("input", checkSites)
-        form.addEventListener("submit", saveSites)
 
         // The popup changes settings too; use the full new value, as a read may be stale
         api.storage.onChanged.addListener((changes, area) => {

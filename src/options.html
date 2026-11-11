@@ -71,6 +71,10 @@
                 opacity: 0.7;
             }
 
+            section > .note {
+                margin: 0 0 8px;
+            }
+
             form {
                 display: flex;
                 flex-direction: column;
@@ -91,6 +95,57 @@
 
             textarea:invalid {
                 border-color: #e06c75;
+            }
+
+            /* The pre under the box shows the same text with the mode words colored */
+            .paint {
+                display: grid;
+                align-self: stretch;
+                border-radius: 4px;
+                background: var(--bar);
+            }
+
+            .paint > * {
+                grid-area: 1 / 1;
+                padding: 6px 8px;
+                border: 1px solid transparent;
+                font: inherit;
+                overflow-wrap: break-word;
+                white-space: pre-wrap;
+            }
+
+            .paint pre {
+                margin: 0;
+                overflow: hidden;
+                pointer-events: none;
+            }
+
+            .paint textarea {
+                border-color: var(--line);
+                background: transparent;
+                caret-color: #e8e8ec;
+                color: transparent;
+            }
+
+            .paint textarea:invalid {
+                border-color: #e06c75;
+            }
+
+            .paint textarea::selection {
+                background: rgba(138, 144, 176, 0.4);
+                color: transparent;
+            }
+
+            [data-mode="hide"] {
+                color: #e5736b;
+            }
+
+            [data-mode="blur"] {
+                color: #6aa5ee;
+            }
+
+            [data-mode="empty"] {
+                color: #4fb55a;
             }
 
             .row {
@@ -216,6 +271,21 @@
                         <p class="note" data-i18n="rulePixivNote"></p>
                     </div>
                 </div>
+            </section>
+
+            <section>
+                <h2 data-i18n="optModes"></h2>
+                <p class="note" data-i18n="optModesNote"></p>
+                <form id="modes" novalidate>
+                    <div class="paint">
+                        <pre aria-hidden="true"></pre>
+                        <textarea rows="5" autocomplete="off" spellcheck="false"></textarea>
+                    </div>
+                    <div class="row">
+                        <button type="submit" data-i18n="optSave"></button>
+                        <output class="status"></output>
+                    </div>
+                </form>
             </section>
 
             <section>

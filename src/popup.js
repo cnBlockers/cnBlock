@@ -54,7 +54,13 @@
     on.addEventListener("click", () => {
         if (!key) return
         if (!settings.on) settings.on = true
-        else settings.sites[key] = !siteOn(settings, key)
+        else if (siteOn(settings, key)) settings.sites[key] = false
+        else {
+            delete settings.sites[key]
+
+            // Under a turned-off parent, a mode line keeps the site on
+            if (!siteOn(settings, key)) settings.modes[key] = siteMode(settings, key)
+        }
         api.storage.local.set({ settings })
         render()
     })
@@ -70,8 +76,15 @@
         else if (key && mode) {
             // Clicking the site's own mode again drops it, so the default applies
             const saved = modeHost(settings, key)
-            if (saved !== undefined && mode === settings.modes[saved]) delete settings.modes[saved]
-            else settings.modes[key] = /** @type {Mode} */ (mode)
+            if (saved !== undefined && mode === settings.modes[saved]) {
+                const all = { ...settings, on: true }
+                const held = siteOn(all, key)
+                const was = settings.modes[saved]
+                delete settings.modes[saved]
+
+                // A mode line that keeps the site on under a turned-off parent stays
+                if (held && !siteOn(all, key)) settings.modes[saved] = was
+            } else settings.modes[key] = /** @type {Mode} */ (mode)
         } else return
         api.storage.local.set({ settings })
         render()

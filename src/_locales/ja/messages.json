@@ -121,5 +121,20 @@
         "placeholders": {
             "line": { "content": "$1", "example": "3" }
         }
+    },
+    "optModes": {
+        "message": "サイトごとの表示方法"
+    },
+    "optModesNote": {
+        "message": "表示方法は hide（非表示）、blur（ぼかし）、empty（空白）から選びます。一覧にないサイトは、デフォルトの表示方法を使います。親サイトをオフにしていても、一覧のサイトはオンのままです。"
+    },
+    "optModePlaceholder": {
+        "message": "1行にサイトと表示方法（例: example.com blur）"
+    },
+    "optBadMode": {
+        "message": "$LINE$ 行目: example.com blur のように、サイトと表示方法（hide、blur、empty）を入力してください",
+        "placeholders": {
+            "line": { "content": "$1", "example": "3" }
+        }
     }
 }

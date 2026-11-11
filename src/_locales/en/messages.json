@@ -160,5 +160,24 @@
         "placeholders": {
             "line": { "content": "$1", "example": "3" }
         }
+    },
+    "optModes": {
+        "message": "Mode per site",
+        "description": "Options heading of the list of sites with a mode of their own."
+    },
+    "optModesNote": {
+        "message": "Choose hide, blur or empty for each site. A site that is not listed uses the default mode. Listed sites stay on even if their parent site is turned off.",
+        "description": "Note under the heading of the mode list."
+    },
+    "optModePlaceholder": {
+        "message": "One site and mode per line, like example.com blur",
+        "description": "Placeholder of an empty mode list box."
+    },
+    "optBadMode": {
+        "message": "Line $LINE$: enter a site and a mode (hide, blur or empty), like example.com blur",
+        "description": "Error when a mode line is bad. $LINE$ is its number.",
+        "placeholders": {
+            "line": { "content": "$1", "example": "3" }
+        }
     }
 }

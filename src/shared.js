@@ -11,8 +11,8 @@
  * }} Rules
  */
 /**
- * Saved settings: on for all sites, per-site on/off and modes, the default mode, whether
- * Traditional Chinese shows, and the rules.
+ * Saved settings: on for all sites, the sites turned off (`sites`, always false), the
+ * modes of single sites, the default mode, whether Traditional Chinese shows, and the rules.
  * @typedef {{
  *     on: boolean,
  *     sites: Record<string, boolean>,
@@ -50,18 +50,26 @@ async function loadSettings() {
         await api.storage.local.get("settings")
     )
     const fresh = structuredClone(DEFAULTS)
-    return { ...fresh, ...settings, rules: { ...fresh.rules, ...settings?.rules } }
+    const all = { ...fresh, ...settings, rules: { ...fresh.rules, ...settings?.rules } }
+
+    // Old versions saved "on" entries; one under a turned-off site becomes a mode line
+    const old = Object.keys(all.sites).filter((h) => all.sites[h])
+    for (const h of old) delete all.sites[h]
+    for (const h of old) if (!siteOn({ ...all, on: true }, h)) all.modes[h] ??= siteMode(all, h)
+    return all
 }
 
 /**
  * Whether hiding is on for a host: off on all sites when switched off, else the nearest
- * saved entry wins, on if none.
+ * host with a saved entry (off or mode) wins, and a mode alone means on.
  * @param {Settings} settings
  * @param {string} host
  */
 function siteOn(settings, host) {
-    const hit = withParents(host).find((h) => Object.hasOwn(settings.sites, h))
-    return settings.on && (hit === undefined || settings.sites[hit])
+    const hit = withParents(host).find(
+        (h) => Object.hasOwn(settings.sites, h) || Object.hasOwn(settings.modes, h),
+    )
+    return settings.on && (hit === undefined || settings.sites[hit] !== false)
 }
 
 /**
