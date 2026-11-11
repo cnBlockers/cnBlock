@@ -247,6 +247,13 @@
 
     /** @param {HTMLElement} card */
     async function judge(card) {
+        // The title may have been filled in since the card was queued.
+        if (isBrand(titleOf(card))) {
+            bad.add(card)
+            refresh()
+            return
+        }
+
         const asin = asinOf(card)
         const id = merchantOf(card) || (asin ? await sellerOf(asin) : "")
         const seller = id ? await infoOf(id) : null
@@ -304,10 +311,14 @@
 
             // A product page gets judged once its title is on the page.
             if (card.id === "dp-container" && !card.querySelector("#productTitle")) continue
+
+            // A card with no text is still loading: look again on the next change.
+            const title = titleOf(card)
+            if (!title.trim()) continue
             queued.add(card)
 
-            if (isBrand(titleOf(card))) {
-                log("brand in title:", titleOf(card).trim().slice(0, 60))
+            if (isBrand(title)) {
+                log("brand in title:", title.trim().slice(0, 60))
                 bad.add(card)
             } else {
                 seenSoon.observe(card)
