@@ -9,6 +9,7 @@
                 --bar: #30323f;
                 --bg: #1b1c21;
                 --line: #3d4052;
+                --mono: 14px ui-monospace, Menlo, Consolas, monospace;
                 accent-color: #8a90b0;
             }
 
@@ -65,6 +66,11 @@
                 border: 0;
             }
 
+            code {
+                font: var(--mono);
+                font-size: 0.93em;
+            }
+
             .note {
                 margin: 8px 0 0 24px;
                 font-size: 13px;
@@ -89,7 +95,7 @@
                 border-radius: 4px;
                 background: var(--bar);
                 color: inherit;
-                font: inherit;
+                font: var(--mono);
                 resize: vertical;
             }
 
@@ -109,7 +115,7 @@
                 grid-area: 1 / 1;
                 padding: 6px 8px;
                 border: 1px solid transparent;
-                font: inherit;
+                font: var(--mono);
                 overflow-wrap: break-word;
                 white-space: pre-wrap;
             }
@@ -152,6 +158,10 @@
                 display: flex;
                 align-items: center;
                 gap: 12px;
+            }
+
+            .row button {
+                flex: none;
             }
 
             .status {

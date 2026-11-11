@@ -15,6 +15,22 @@
     const t = (/** @type {string} */ key, /** @type {string} */ sub = "") =>
         api.i18n.getMessage(key, sub)
 
+    /**
+     * Sets an element's text; parts in backticks show in monospace.
+     * @param {Element} el
+     * @param {string} text
+     */
+    function fill(el, text) {
+        el.replaceChildren(
+            ...text.split("`").map((part, i) => {
+                if (i % 2 === 0) return part
+                const code = document.createElement("code")
+                code.textContent = part
+                return code
+            }),
+        )
+    }
+
     /** @param {HTMLInputElement} check */
     const ruleOf = (check) => /** @type {keyof Rules} */ (check.dataset.rule)
 
@@ -94,7 +110,7 @@
         function check() {
             const n = box.value.split("\n").findIndex((l) => l.trim() && parse(l) === null)
             box.setCustomValidity(n < 0 ? "" : t(bad, String(n + 1)))
-            status.textContent = box.validationMessage
+            fill(status, box.validationMessage)
             updateSave()
             return n < 0
         }
@@ -178,7 +194,7 @@
         document.documentElement.lang = api.i18n.getUILanguage()
         document.title = t("optTitle")
         for (const e of document.querySelectorAll("[data-i18n]")) {
-            e.textContent = t(/** @type {string} */ (e.getAttribute("data-i18n")))
+            fill(e, t(/** @type {string} */ (e.getAttribute("data-i18n"))))
         }
 
         on.addEventListener("change", () => {
