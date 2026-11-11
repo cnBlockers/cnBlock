@@ -26,13 +26,7 @@
         "page": "options.html",
         "open_in_tab": true
     },
-    "permissions": [
-        "storage",
-        "activeTab",
-        "contextMenus",
-        "declarativeNetRequest",
-        "clipboardWrite"
-    ],
+    "permissions": ["storage", "activeTab", "contextMenus", "declarativeNetRequest"],
     "background": {
         "scripts": ["shared.js", "domains.js", "background.js"],
         "service_worker": "background.js"

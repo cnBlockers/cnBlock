@@ -3,10 +3,6 @@
         "message": "Hides Chinese-language text on any site, and products from China-based brands and sellers.",
         "description": "Extension description in the store and the add-on manager."
     },
-    "menuCopy": {
-        "message": "Copy Unblocked Text",
-        "description": "Toolbar icon menu item, dev builds only."
-    },
     "menuHighlight": {
         "message": "Highlight Blocked",
         "description": "Toolbar icon menu check item: outline hidden items instead of hiding them."

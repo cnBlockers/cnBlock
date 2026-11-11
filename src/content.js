@@ -328,50 +328,6 @@ api.storage.onChanged.addListener((_, area) => {
     if (area === "local") reload()
 })
 
-/**
- * A short CSS-like path to an element, e.g. main > ul.list > li.item.
- * @param {Element} el
- */
-function pathOf(el) {
-    const parts = []
-    /** @type {Element | null} */
-    let e = el
-    for (; e && e !== document.body; e = e.parentElement) {
-        const classes = [...e.classList].map((c) => `.${c}`).join("")
-        parts.unshift(`${e.localName}${e.id ? `#${e.id}` : ""}${classes}`)
-    }
-    return parts.slice(-6).join(" > ")
-}
-
-/** Blocks with Han text that stayed visible, as JSON to paste for analysis. */
-function missed() {
-    /** @type {Set<Element>} */
-    const blocks = new Set()
-    const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT)
-    let n
-    while ((n = /** @type {Text | null} */ (w.nextNode()))) {
-        const el = n.parentElement
-        if (el && HAN.test(n.data) && !el.closest(SKIP)) blocks.add(blockOf(el))
-    }
-    blocks.delete(document.body)
-
-    const items = [...blocks].map((b) => {
-        const text = textOf(b).slice(0, MAX)
-        return {
-            lang: b.closest("[lang]")?.getAttribute("lang") ?? "",
-            text,
-            attrs: attrsIn(b, text),
-            block: pathOf(b),
-            unit: pathOf(unitOf(b)),
-        }
-    })
-    return JSON.stringify({ url: location.href, items }, null, 2)
-}
-
-api.runtime.onMessage.addListener((msg) => {
-    if (msg.copy) navigator.clipboard.writeText(missed())
-})
-
 /** @type {Set<Element>} */
 let q = new Set()
 let queued = false

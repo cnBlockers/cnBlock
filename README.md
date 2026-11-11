@@ -34,7 +34,6 @@ hides links to them.
 - `activeTab`: let the popup find the current tab and its site.
 - `contextMenus`: the toolbar icon's menu items "Highlight Blocked" and "Show Badge Count".
 - `declarativeNetRequest`: block access to listed sites.
-- `clipboardWrite` (dev runs only): "Copy Unblocked Text" for debugging.
 
 ## Development
 

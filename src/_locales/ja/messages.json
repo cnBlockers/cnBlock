@@ -2,9 +2,6 @@
     "extDescription": {
         "message": "あらゆるサイトで中国語のテキストと、中国に拠点を置くブランドや販売元の商品を非表示にします。"
     },
-    "menuCopy": {
-        "message": "ブロックされていないテキストをコピー"
-    },
     "menuHighlight": {
         "message": "ブロックした項目を強調表示"
     },

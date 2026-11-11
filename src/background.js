@@ -46,14 +46,7 @@ Reflect.get(globalThis, "importScripts")?.("shared.js", "domains.js")
         // Check items follow the saved flags, so an update keeps the user's choice
         const flags = await api.storage.local.get(["debug", "badge"])
 
-        // DEBUG only: Toolbar icon context menu (desktop only); release builds lack the copy
-        if (api.runtime.getManifest().permissions?.includes("clipboardWrite")) {
-            api.contextMenus?.create({
-                id: "copy",
-                title: api.i18n.getMessage("menuCopy"),
-                contexts: ["action"],
-            })
-        }
+        // Toolbar icon context menu
         api.contextMenus?.create({
             id: "debug",
             type: "checkbox",
@@ -77,11 +70,10 @@ Reflect.get(globalThis, "importScripts")?.("shared.js", "domains.js")
         }
     })
 
-    api.contextMenus?.onClicked.addListener((info, tab) => {
+    api.contextMenus?.onClicked.addListener((info) => {
         if (info.menuItemId === "debug") api.storage.local.set({ debug: Boolean(info.checked) })
         else if (info.menuItemId === "badge")
             api.storage.local.set({ badge: Boolean(info.checked) })
-        else if (tab?.id !== undefined) api.tabs.sendMessage(tab.id, { copy: true }).catch(() => {})
     })
 
     // A page reports whether hiding is on there and how many items it hid:

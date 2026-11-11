@@ -30,7 +30,6 @@ X では、X が表示する「アカウントの所在地」または「接続�
 - `activeTab`: ポップアップが現在のタブとそのサイトを調べられるようにします。
 - `contextMenus`: ツールバーアイコンのメニュー「Highlight Blocked」「Show Badge Count」に使います。
 - `declarativeNetRequest`: 指定されたサイトへのアクセスをブロックします。
-- `clipboardWrite`（開発時のみ）: デバッグ用の「Copy Unblocked Text」に使います。
 
 ## 開発
 

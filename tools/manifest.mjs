@@ -1,10 +1,9 @@
-// Prints the release manifest for chrome, firefox or firefox-dev: no $schema, no
-// clipboardWrite (the debug-only copy menu item) and no keys of the other browser.
+// Prints the release manifest for chrome, firefox or firefox-dev without $schema
+// and keys of the other browser.
 import manifest from "../src/manifest.json" with { type: "json" }
 
 const target = process.argv[2]
 delete manifest.$schema
-manifest.permissions = manifest.permissions.filter((p) => p !== "clipboardWrite")
 
 if (target === "chrome") {
     delete manifest.browser_specific_settings
