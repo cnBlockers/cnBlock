@@ -22,7 +22,7 @@
     /** @param {unknown[]} args */
     const log = (...args) => DEBUG && console.debug("[cBlock pixiv]", ...args)
 
-    /** @typedef {{ region: string, t: number }} User */
+    /** @typedef {{ region: string; t: number }} User */
 
     /** @type {{ users: Record<string, User> }} */
     const db = { users: {} }
@@ -33,6 +33,7 @@
 
     /**
      * The artist's id of a card.
+     *
      * @param {Element} card
      */
     const authorOf = (card) =>

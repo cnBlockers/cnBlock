@@ -16,10 +16,10 @@ let badge = true
 // Per-site rules: the unit to hide around a block, instead of guessing it, optionally the
 // grid cell around a unit (so no empty cell stays), and optionally a text that marks a
 // block to hide whatever its language.
-/** @type {{unit: string, outer?: string, mark?: RegExp}} */
+/** @type {{ unit: string; outer?: string; mark?: RegExp }} */
 const GOOGLE = { unit: "div.MjjYud,[data-news-cluster-id],div.ivg-i" }
 
-/** @type {Record<string, {unit: string, outer?: string, mark?: RegExp}>} */
+/** @type {Record<string, { unit: string; outer?: string; mark?: RegExp }>} */
 const RULES = {
     "google.com": GOOGLE,
     "google.co.jp": GOOGLE,
@@ -80,6 +80,7 @@ const rule = site?.unit
 
 /**
  * The site's unit around el, widened to its grid cell if it has one.
+ *
  * @param {Element} el
  */
 function ruleUnit(el) {
@@ -117,8 +118,9 @@ style.textContent = /*css*/ `
 document.documentElement.append(style)
 
 /**
- * Mark the element hidden in the current mode and out of reach of clicks and keys,
- * except outlined ones, which stay usable to inspect.
+ * Mark the element hidden in the current mode and out of reach of clicks and keys, except outlined
+ * ones, which stay usable to inspect.
+ *
  * @param {Element} el
  */
 function hide(el) {
@@ -139,8 +141,9 @@ const INLINE = /^(inline|contents)$/
 const MAX = 2000
 
 /**
- * Text an element shows. Unlike textContent it skips hidden text and style tags,
- * but it is empty for elements not rendered, so fall back to textContent there.
+ * Text an element shows. Unlike textContent it skips hidden text and style tags, but it is empty
+ * for elements not rendered, so fall back to textContent there.
+ *
  * @param {Element} e
  */
 function textOf(e) {
@@ -161,8 +164,9 @@ const SLIDE = [
 ].join(",")
 
 /**
- * A post-like unit around the block, if it is small and has no nested units; the slide
- * instead if the unit holds a whole carousel.
+ * A post-like unit around the block, if it is small and has no nested units; the slide instead if
+ * the unit holds a whole carousel.
+ *
  * @param {Element} b
  */
 function cardOf(b) {
@@ -174,6 +178,7 @@ function cardOf(b) {
 
 /**
  * Same tag and class, so likely the same kind of item.
+ *
  * @param {Element} e
  */
 function kind(e) {
@@ -182,6 +187,7 @@ function kind(e) {
 
 /**
  * Nearest ancestor that repeats among its siblings, like a result in a list.
+ *
  * @param {Element} b
  */
 function itemOf(b) {
@@ -209,6 +215,7 @@ function attrText(e) {
 
 /**
  * Attribute text inside a block that its own text does not show, like tooltips or alt.
+ *
  * @param {Element} b
  * @param {string} text
  */
@@ -221,6 +228,7 @@ function attrsIn(b, text) {
 
 /**
  * Nearest block-level element at or above el.
+ *
  * @param {Element} el
  */
 function blockOf(el) {
@@ -231,6 +239,7 @@ function blockOf(el) {
 
 /**
  * The unit to hide for a block.
+ *
  * @param {Element} b
  */
 function unitOf(b) {
@@ -241,8 +250,9 @@ function unitOf(b) {
 const SKIP = "[data-hs],input,textarea,[contenteditable],script,style,code,pre"
 
 /**
- * The unit to hide for a link: its rule unit or card, else the link with the wrappers
- * around it that hold nothing else.
+ * The unit to hide for a link: its rule unit or card, else the link with the wrappers around it
+ * that hold nothing else.
+ *
  * @param {Element} a
  */
 function linkUnit(a) {
@@ -268,6 +278,7 @@ function scanGeneric(root) {
 
     /**
      * Hide the unit around el if what its block shows is blocked.
+     *
      * @param {Element} el
      */
     function check(el) {
@@ -330,8 +341,9 @@ let settings = DEFAULTS
 let basis = ""
 
 /**
- * Whether a block's text with its attributes is Chinese that the settings hide, or its
- * text names something they hide.
+ * Whether a block's text with its attributes is Chinese that the settings hide, or its text names
+ * something they hide.
+ *
  * @param {string} text
  * @param {string} attrs
  * @param {string} lang
@@ -347,6 +359,7 @@ function blocked(text, attrs, lang) {
 
 /**
  * A cheap check before a text's block is judged: Han text or a name.
+ *
  * @param {string} t
  */
 function hinted(t) {
@@ -355,6 +368,7 @@ function hinted(t) {
 
 /**
  * Whether the site's mark text hides this text whatever its language.
+ *
  * @param {string} t
  */
 function marked(t) {
@@ -362,8 +376,8 @@ function marked(t) {
 }
 
 /**
- * Scan again if hiding was switched on or off or what to hide changed;
- * relabel hidden items if the mode changed.
+ * Scan again if hiding was switched on or off or what to hide changed; relabel hidden items if the
+ * mode changed.
  */
 function apply() {
     const on = siteOn(settings, key)

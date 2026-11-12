@@ -34,10 +34,15 @@
     /** @param {unknown[]} args */
     const log = (...args) => DEBUG && console.debug("[cBlock amazon]", ...args)
 
-    /** @typedef {{ cc: string, tel?: boolean, zh?: boolean, t: number }} Seller */
+    /** @typedef {{ cc: string; tel?: boolean; zh?: boolean; t: number }} Seller */
 
     // Sellers by id, and each product's seller id by ASIN
-    /** @type {{ sellers: Record<string, Seller>, asins: Record<string, { id: string, t: number }> }} */
+    /**
+     * @type {{
+     *     sellers: Record<string, Seller>
+     *     asins: Record<string, { id: string; t: number }>
+     * }}
+     */
     const db = { sellers: {}, asins: {} }
     const cache = lookupCache("amazon", db)
 
@@ -46,6 +51,7 @@
 
     /**
      * Fetch a page of this site and parse it; fails if Amazon asks for a captcha.
+     *
      * @param {string} url
      */
     async function page(url) {
@@ -58,8 +64,9 @@
     }
 
     /**
-     * The seller id of a product from its offers panel, or an empty string when Amazon
-     * sells it itself.
+     * The seller id of a product from its offers panel, or an empty string when Amazon sells it
+     * itself.
+     *
      * @param {string} asin
      */
     async function sellerOf(asin) {
@@ -79,6 +86,7 @@
 
     /**
      * What a seller page says: the country code and whether the phone is Chinese.
+     *
      * @param {string} id
      */
     async function infoOf(id) {
@@ -137,8 +145,9 @@
     const ALLOWED_REGIONS = new Set(["TW", "HK", "MO"])
 
     /**
-     * Whether a seller is registered or reachable in China, or run or named like one
-     * outside the allowed regions.
+     * Whether a seller is registered or reachable in China, or run or named like one outside the
+     * allowed regions.
+     *
      * @param {Seller} seller
      */
     const blocked = (seller) =>
@@ -147,6 +156,7 @@
 
     /**
      * Whether a seller id is already cached as blocked, so no queue or request is needed.
+     *
      * @param {string} id
      */
     function knownBlocked(id) {
@@ -185,6 +195,7 @@
 
     /**
      * The product id of a card: the page address for a product page, else its own.
+     *
      * @param {HTMLElement} card
      */
     function asinOf(card) {
@@ -205,6 +216,7 @@
 
     /**
      * The words that name a card's product: its title, else all its text.
+     *
      * @param {HTMLElement} card
      */
     function titleOf(card) {
@@ -217,6 +229,7 @@
 
     /**
      * The seller id a search card carries for its own product's offer, if any.
+     *
      * @param {HTMLElement} card
      */
     function merchantOf(card) {
@@ -261,6 +274,7 @@
 
     /**
      * Whether a card can be judged yet; one with a brand in its title is judged bad here.
+     *
      * @param {HTMLElement} card
      */
     function ready(card) {

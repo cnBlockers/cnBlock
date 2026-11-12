@@ -17,24 +17,26 @@ const GENRES = /** @type {Genre[]} */ ([
 ])
 
 /**
- * A spelling of a name. Latin ones use letters, digits, spaces and hyphens and count as
- * whole words in any case; others, like kana and Han, match anywhere. `caps` ones count
- * only in exact capitals. `weak` ones have other meanings too, so they count only in
- * product titles, or in text that has a second sign: another listed name, a word for
- * China (`CHINA`) or one of the company's own `signs`.
- * @typedef {string | { name: string, caps?: boolean, weak?: boolean }} Spelling
+ * A spelling of a name. Latin ones use letters, digits, spaces and hyphens and count as whole words
+ * in any case; others, like kana and Han, match anywhere. `caps` ones count only in exact capitals.
+ * `weak` ones have other meanings too, so they count only in product titles, or in text that has a
+ * second sign: another listed name, a word for China (`CHINA`) or one of the company's own
+ * `signs`.
+ *
+ * @typedef {string | { name: string; caps?: boolean; weak?: boolean }} Spelling
  */
 
 /**
- * A company with its sites (matched with subdomains), its names per genre, its names as
- * game stores show them (legal endings like Ltd are ignored there) and its signs: words
- * that are no reason to hide alone, but back up its weak names.
+ * A company with its sites (matched with subdomains), its names per genre, its names as game stores
+ * show them (legal endings like Ltd are ignored there) and its signs: words that are no reason to
+ * hide alone, but back up its weak names.
+ *
  * @typedef {{
- *     company: string,
- *     note?: string,
- *     domains?: string[],
- *     studios?: string[],
- *     signs?: Spelling[],
+ *     company: string
+ *     note?: string
+ *     domains?: string[]
+ *     studios?: string[]
+ *     signs?: Spelling[]
  * } & Partial<Record<Genre, Spelling[]>>} Company
  */
 

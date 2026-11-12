@@ -2,6 +2,7 @@
 
 /**
  * A check for spellings in text.
+ *
  * @param {Spelling[]} spellings
  * @returns {(text: string) => boolean}
  */
@@ -31,6 +32,7 @@ function matcher(spellings) {
 
 /**
  * The spellings of a company in a genre, weak ones or the others.
+ *
  * @param {Company} c
  * @param {Genre} genre
  * @param {boolean} weak
@@ -41,6 +43,7 @@ function spellings(c, genre, weak) {
 
 /**
  * The spellings of all companies in a genre, weak ones or the others.
+ *
  * @param {Genre} genre
  * @param {boolean} weak
  */
@@ -68,8 +71,9 @@ const NAME_TESTS = Object.fromEntries(
 )
 
 /**
- * Whether text names something China-linked in one of the genres; a weak name needs a
- * second sign in the same text.
+ * Whether text names something China-linked in one of the genres; a weak name needs a second sign
+ * in the same text.
+ *
  * @param {string} text
  * @param {Genre[]} genres
  */
@@ -85,8 +89,9 @@ function isName(text, genres) {
 const OWN_SIGNS = matcher(COMPANIES.flatMap((c) => c.signs ?? []))
 
 /**
- * A cheap check before a whole block is judged: whether a piece of text has any name of
- * the genres, weak ones too, or a sign for them, as a page can add either part later.
+ * A cheap check before a whole block is judged: whether a piece of text has any name of the genres,
+ * weak ones too, or a sign for them, as a page can add either part later.
+ *
  * @param {string} text
  * @param {Genre[]} genres
  */
@@ -107,6 +112,7 @@ const BRAND_TEST = matcher(
 
 /**
  * Whether a product title names a China-based brand or shop; weak names count here.
+ *
  * @param {string} title
  */
 function isBrand(title) {
@@ -115,6 +121,7 @@ function isBrand(title) {
 
 /**
  * A studio name in a comparable form: lowercase words with no punctuation or legal ending.
+ *
  * @param {string} name
  */
 function studioKey(name) {
@@ -130,6 +137,7 @@ const STUDIO_KEYS = new Set(COMPANIES.flatMap((c) => c.studios ?? []).map(studio
 
 /**
  * Whether any developer or publisher name is a China-based studio.
+ *
  * @param {string[]} names
  */
 function isStudio(names) {
@@ -141,6 +149,7 @@ const BLOCKED_DOMAINS = new Set(COMPANIES.flatMap((c) => c.domains ?? []))
 
 /**
  * Whether a host is under `cn` or is a listed site or a subdomain of one.
+ *
  * @param {string} host
  */
 function isBlockedHost(host) {

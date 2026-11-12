@@ -22,6 +22,7 @@
 
     /**
      * Sets an element's text; parts in backticks show in monospace.
+     *
      * @param {Element} el
      * @param {string} text
      */
@@ -68,6 +69,7 @@
 
     /**
      * The host of a line, which takes a host or a URL; "" for a blank line, null if bad.
+     *
      * @param {string} line
      */
     function hostOf(line) {
@@ -81,6 +83,7 @@
 
     /**
      * A line of the mode list, as [host, mode]; null if bad.
+     *
      * @param {string} line
      * @returns {[string, Mode] | null}
      */
@@ -93,17 +96,18 @@
     }
 
     /**
-     * A list box in a form: Save is enabled only when the box has changes and every line is
-     * good; saving hands the parsed lines to `apply`.
+     * A list box in a form: Save is enabled only when the box has changes and every line is good;
+     * saving hands the parsed lines to `apply`.
+     *
      * @template T
      * @param {{
-     *     id: string,
-     *     lines: () => string[],
-     *     parse: (line: string) => T | null,
-     *     apply: (items: T[]) => void,
-     *     bad: string,
-     *     hint: string,
-     *     paint?: (box: HTMLTextAreaElement) => void,
+     *     id: string
+     *     lines: () => string[]
+     *     parse: (line: string) => T | null
+     *     apply: (items: T[]) => void
+     *     bad: string
+     *     hint: string
+     *     paint?: (box: HTMLTextAreaElement) => void
      * }} o
      */
     function listForm({ id, lines, parse, apply, bad, hint, paint }) {
@@ -157,6 +161,7 @@
 
     /**
      * Shows the box's text in the pre under it, with each mode word colored by its mode.
+     *
      * @param {HTMLTextAreaElement} box
      */
     function paintModes(box) {

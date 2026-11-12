@@ -20,13 +20,13 @@
     /** @param {unknown[]} args */
     const log = (...args) => DEBUG && console.debug("[cBlock x]", ...args)
 
-    /** @typedef {{ place: string, source?: string, t: number }} User */
+    /** @typedef {{ place: string; source?: string; t: number }} User */
 
     /** @type {{ users: Record<string, User> }} */
     const db = { users: {} }
     const cache = lookupCache("x", db)
 
-    /** @type {Promise<{ bearer: string, id: string }> | undefined} */
+    /** @type {Promise<{ bearer: string; id: string }> | undefined} */
     let keys
 
     // Keys read from the page failed, so read them from a fresh page next time.
@@ -40,6 +40,7 @@
 
     /**
      * The author's handle of a post, lowercase, from the first link in its name line.
+     *
      * @param {Element} post
      */
     function authorOf(post) {
@@ -51,9 +52,10 @@
     const textOfUrl = async (url) => (await fetch(url)).text()
 
     /**
-     * X's public web app token and the About query ID, read from the bundles a page loads:
-     * the token from main.js, the ID from the About chunk, whose file name comes from the
-     * chunk maps inlined in the page. Reads this page, or a fresh one if `fresh`.
+     * X's public web app token and the About query ID, read from the bundles a page loads: the
+     * token from main.js, the ID from the About chunk, whose file name comes from the chunk maps
+     * inlined in the page. Reads this page, or a fresh one if `fresh`.
+     *
      * @param {boolean} fresh
      */
     async function readKeys(fresh) {
@@ -80,6 +82,7 @@
 
     /**
      * Ask X where an account is based and which app store it connects through.
+     *
      * @param {string} handle
      */
     async function readUser(handle) {
@@ -138,8 +141,9 @@
     const queue = lookupQueue({ run: judge, on, parallel: 1, pause: PAUSE, log })
 
     /**
-     * Whether the text rule may have missed a Chinese post, so its author is worth a lookup:
-     * tagged Chinese (shown as Traditional), or Han text with no kana.
+     * Whether the text rule may have missed a Chinese post, so its author is worth a lookup: tagged
+     * Chinese (shown as Traditional), or Han text with no kana.
+     *
      * @param {Element} post
      */
     function unsure(post) {
@@ -150,6 +154,7 @@
 
     /**
      * Whether a post's author is known to be based in, or connected from, China.
+     *
      * @param {Element} post
      */
     function bad(post) {

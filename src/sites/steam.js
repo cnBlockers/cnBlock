@@ -19,7 +19,7 @@
     /** @param {unknown[]} args */
     const log = (...args) => DEBUG && console.debug("[cBlock steam]", ...args)
 
-    /** @typedef {{ names: string[], t: number }} App */
+    /** @typedef {{ names: string[]; t: number }} App */
 
     /** @type {{ apps: Record<string, App> }} */
     const db = { apps: {} }
@@ -30,6 +30,7 @@
 
     /**
      * The app id of a card, from its attribute, link or picture; empty for bundles.
+     *
      * @param {HTMLElement} card
      */
     const idOf = (card) =>
@@ -43,6 +44,7 @@
 
     /**
      * The developer and publisher names of a game, from the cache or Steam.
+     *
      * @param {string} id
      */
     async function namesOf(id) {

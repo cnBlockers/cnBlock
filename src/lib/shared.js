@@ -1,27 +1,29 @@
 /** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
 /**
- * What to hide or block: Chinese text, pages of and links to China-linked sites, and
- * posts on X by accounts based in China, and works on Pixiv by artists based in China.
+ * What to hide or block: Chinese text, pages of and links to China-linked sites, and posts on X by
+ * accounts based in China, and works on Pixiv by artists based in China.
+ *
  * @typedef {{
- *     text: boolean,
- *     domains: boolean,
- *     links: boolean,
- *     accounts: boolean,
- *     pixiv: boolean,
+ *     text: boolean
+ *     domains: boolean
+ *     links: boolean
+ *     accounts: boolean
+ *     pixiv: boolean
  * }} Rules
  */
 /**
- * Saved settings: on for all sites, the sites turned off (`sites`, always false), the
- * modes of single sites, the default mode, whether Traditional Chinese shows, the rules, and
- * the names of China-linked products to hide: a master switch and the genres under it.
+ * Saved settings: on for all sites, the sites turned off (`sites`, always false), the modes of
+ * single sites, the default mode, whether Traditional Chinese shows, the rules, and the names of
+ * China-linked products to hide: a master switch and the genres under it.
+ *
  * @typedef {{
- *     on: boolean,
- *     sites: Record<string, boolean>,
- *     modes: Record<string, Mode>,
- *     mode: Mode,
- *     traditional: boolean,
- *     rules: Rules,
- *     names: { on: boolean, genres: Genres },
+ *     on: boolean
+ *     sites: Record<string, boolean>
+ *     modes: Record<string, Mode>
+ *     mode: Mode
+ *     traditional: boolean
+ *     rules: Rules
+ *     names: { on: boolean; genres: Genres }
  * }} Settings
  */
 
@@ -29,6 +31,7 @@ const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? 
 
 /**
  * A host and its parent domains, e.g. a.b.com -> a.b.com, b.com, com.
+ *
  * @param {string} host
  */
 function withParents(host) {
@@ -83,8 +86,9 @@ async function loadSettings() {
 }
 
 /**
- * Whether hiding is on for a host: off on all sites when switched off, else the nearest
- * host with a saved entry (off or mode) wins, and a mode alone means on.
+ * Whether hiding is on for a host: off on all sites when switched off, else the nearest host with a
+ * saved entry (off or mode) wins, and a mode alone means on.
+ *
  * @param {Settings} settings
  * @param {string} host
  */
@@ -97,6 +101,7 @@ function siteOn(settings, host) {
 
 /**
  * The site key of a URL, its host without "www.", or null for pages that are not web pages.
+ *
  * @param {string} [href]
  */
 function siteOf(href = "") {
@@ -106,6 +111,7 @@ function siteOf(href = "") {
 
 /**
  * The host or parent domain that holds the saved mode for a host, if any.
+ *
  * @param {Settings} settings
  * @param {string} host
  */
@@ -115,6 +121,7 @@ function modeHost(settings, host) {
 
 /**
  * How to treat Chinese on a host; the nearest saved entry wins, the default mode if none.
+ *
  * @param {Settings} settings
  * @param {string} host
  * @returns {Mode}

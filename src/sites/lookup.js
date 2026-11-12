@@ -5,6 +5,7 @@ const KEEP = 30 * 24 * 3600 * 1000
 
 /**
  * A cached answer, if still fresh.
+ *
  * @template {{ t: number }} E
  * @param {E | undefined} entry
  */
@@ -13,8 +14,9 @@ function fresh(entry) {
 }
 
 /**
- * Keeps `db`, tables of answers by id, in storage.local under `name`: fills it with the
- * saved answers still fresh, and with what other tabs save later.
+ * Keeps `db`, tables of answers by id, in storage.local under `name`: fills it with the saved
+ * answers still fresh, and with what other tabs save later.
+ *
  * @param {string} name
  * @param {Record<string, Record<string, { t: number }>>} db
  */
@@ -52,17 +54,19 @@ function lookupCache(name, db) {
 }
 
 /**
- * Runs lookups a few at a time while `on`. A failed one goes back to the front, and all
- * wait `pause` ms before the next try.
+ * Runs lookups a few at a time while `on`. A failed one goes back to the front, and all wait
+ * `pause` ms before the next try.
+ *
  * @template T
  * @param {{
- *     run: (item: T) => Promise<void>,
- *     on: () => boolean,
- *     parallel: number,
- *     pause: number,
- *     gap?: number,
- *     log: (...args: unknown[]) => void,
- * }} o `gap` is the time (ms) between two starts, plus up to as much again at random.
+ *     run: (item: T) => Promise<void>
+ *     on: () => boolean
+ *     parallel: number
+ *     pause: number
+ *     gap?: number
+ *     log: (...args: unknown[]) => void
+ * }} o
+ *   `gap` is the time (ms) between two starts, plus up to as much again at random.
  */
 function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
     /** @type {T[]} */
@@ -102,6 +106,7 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
     return {
         /**
          * Queue an item, unless it waits or runs already.
+         *
          * @param {T} item
          */
         add(item) {
@@ -111,6 +116,7 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
 
         /**
          * Start nothing until a time (ms).
+         *
          * @param {number} until
          */
         hold(until) {
@@ -120,17 +126,19 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
 }
 
 /**
- * Watches the page for cards while `on`: hands each one to `near` when it is about to be
- * seen, and calls `refresh` after every look. Starts after `start`, and looks at all cards
- * again when the settings change, as content.js shows all hidden items then.
+ * Watches the page for cards while `on`: hands each one to `near` when it is about to be seen, and
+ * calls `refresh` after every look. Starts after `start`, and looks at all cards again when the
+ * settings change, as content.js shows all hidden items then.
+ *
  * @param {{
- *     cards: string,
- *     on: () => boolean,
- *     ready?: (card: HTMLElement) => boolean,
- *     near: (card: HTMLElement) => void,
- *     refresh: () => void,
- *     start: Promise<unknown>,
- * }} o A card that is not `ready` is asked again on the next change.
+ *     cards: string
+ *     on: () => boolean
+ *     ready?: (card: HTMLElement) => boolean
+ *     near: (card: HTMLElement) => void
+ *     refresh: () => void
+ *     start: Promise<unknown>
+ * }} o
+ *   A card that is not `ready` is asked again on the next change.
  */
 function watchCards({ cards, on, ready, near, refresh, start }) {
     // Cards already handed to the observer

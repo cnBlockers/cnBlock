@@ -2,6 +2,7 @@ const HAN = /\p{Unified_Ideograph}/u
 
 /**
  * Numbers from a to b, both included.
+ *
  * @param {number} a
  * @param {number} b
  */
@@ -10,8 +11,9 @@ function range(a, b) {
 }
 
 /**
- * Han chars a legacy encoding decodes from the byte ranges. Each pair is followed by a newline
- * so a bad pair does not shift the rest.
+ * Han chars a legacy encoding decodes from the byte ranges. Each pair is followed by a newline so a
+ * bad pair does not shift the rest.
+ *
  * @param {string} label
  * @param {number[]} leads
  * @param {number[]} trails
@@ -38,6 +40,7 @@ function japaneseHan() {
 
 /**
  * True if the text has at least min different Han chars that Japanese does not use.
+ *
  * @param {string} t
  * @param {number} [min]
  */
@@ -60,6 +63,7 @@ function commonHan() {
 
 /**
  * True if a text with many different Han chars has several outside the common ones, like 國.
+ *
  * @param {string} t
  */
 function hasManyRare(t) {
@@ -77,8 +81,9 @@ const TAIWAN = /^zh[-_](hant[-_])?tw$/i
 const KANA = /[\u3040-\u30ff\uff65-\uff9f]/
 
 /**
- * True if the text without kana has a Chinese-only char, a Chinese-leaning word or many rare
- * kanji; or text with kana has a kana-free run with two Chinese-only chars; or a zh lang.
+ * True if the text without kana has a Chinese-only char, a Chinese-leaning word or many rare kanji;
+ * or text with kana has a kana-free run with two Chinese-only chars; or a zh lang.
+ *
  * @param {string} t
  * @param {string} [lang]
  */
@@ -93,7 +98,7 @@ function isChinese(t, lang = "") {
 // Big5 trail bytes
 const BIG5_TRAIL = [...range(0x40, 0x7e), ...range(0xa1, 0xfe)]
 
-/** @type {{ simplified: Set<string>, traditional: Set<string> } | undefined} */
+/** @type {{ simplified: Set<string>; traditional: Set<string> } | undefined} */
 let __scriptCache
 
 /**
@@ -115,8 +120,9 @@ const HANT = /^zh[-_](hant|tw|hk|mo)\b/i
 const HANS = /^zh[-_](hans|cn|sg)\b/i
 
 /**
- * True if Chinese text is Traditional: a Traditional lang, or a Traditional-only char and
- * no Simplified-only one. Text with neither counts as Simplified.
+ * True if Chinese text is Traditional: a Traditional lang, or a Traditional-only char and no
+ * Simplified-only one. Text with neither counts as Simplified.
+ *
  * @param {string} t
  * @param {string} [lang]
  */
@@ -143,8 +149,9 @@ const ROMAJI_WORD =
     /^(?:[kgnhbpmr]?[aieo]|[kgnbpmr]?u|[kgnhbpmr]y[auo]|[sz][aueo]|[td][aeo]|(?:sh|ch|j)[aiuo]|tsu|fu|y[auo]|w[ao]|n|m(?=[bpm])|([kstp])(?=\1)|t(?=ch))+$/
 
 /**
- * True if a Latin-letter person name reads as Chinese pinyin, like "YUNJING LING", and
- * not as Japanese romaji.
+ * True if a Latin-letter person name reads as Chinese pinyin, like "YUNJING LING", and not as
+ * Japanese romaji.
+ *
  * @param {string} name
  */
 function isPinyinName(name) {
