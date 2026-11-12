@@ -104,6 +104,33 @@
     "rulePixivNote": {
         "message": "各ユーザーの pixiv プロフィールの地域を読み取り、中国のユーザーの作品を非表示にします。地域を空にしているユーザーも多くいます。pixiv の公式の方法の範囲外で動くため、まれにアカウントが制限されることがあります。"
     },
+    "ruleNames": {
+        "message": "中国系の製品などの名前"
+    },
+    "ruleNamesNote": {
+        "message": "中国系の名前が出てくるものを全サイトで非表示にします。非表示にするジャンルを選んでください。"
+    },
+    "ruleElectronics": {
+        "message": "家電・電子機器"
+    },
+    "ruleGames": {
+        "message": "ゲーム"
+    },
+    "ruleAi": {
+        "message": "AI モデル"
+    },
+    "ruleSocial": {
+        "message": "SNS・動画アプリ"
+    },
+    "ruleShopping": {
+        "message": "ショッピング・決済"
+    },
+    "ruleCompanies": {
+        "message": "企業"
+    },
+    "optToggleAll": {
+        "message": "すべて切り替え"
+    },
     "optOffSites": {
         "message": "オフにするサイト"
     },

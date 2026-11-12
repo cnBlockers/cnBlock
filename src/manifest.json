@@ -34,7 +34,14 @@
     "content_scripts": [
         {
             "matches": ["http://*/*", "https://*/*"],
-            "js": ["lib/shared.js", "lib/text.js", "lib/domains.js", "content.js"],
+            "js": [
+                "lib/shared.js",
+                "lib/text.js",
+                "lib/domains.js",
+                "lib/brands.js",
+                "lib/names.js",
+                "content.js"
+            ],
             "run_at": "document_start"
         },
         {
@@ -43,7 +50,7 @@
                 "https://www.amazon.com/*",
                 "https://www.amazon.co.uk/*"
             ],
-            "js": ["lib/brands.js", "sites/amazon.js"],
+            "js": ["sites/amazon.js"],
             "run_at": "document_start"
         },
         {

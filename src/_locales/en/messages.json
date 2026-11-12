@@ -138,6 +138,42 @@
         "message": "cBlock reads the region on each artist's Pixiv profile and hides the works of artists in China. Many artists leave the region empty. This goes beyond Pixiv's official interfaces, so Pixiv may, in rare cases, restrict accounts that use it.",
         "description": "Note under the Pixiv check box."
     },
+    "ruleNames": {
+        "message": "Names of China-linked products",
+        "description": "Options label above the genre check boxes."
+    },
+    "ruleNamesNote": {
+        "message": "Hides anything that mentions a name tied to China, on every site. Pick the genres to hide.",
+        "description": "Note under the names label."
+    },
+    "ruleElectronics": {
+        "message": "Electronics",
+        "description": "Options check box: brands like Anker and TP-Link."
+    },
+    "ruleGames": {
+        "message": "Games",
+        "description": "Options check box: games like Genshin Impact."
+    },
+    "ruleAi": {
+        "message": "AI models",
+        "description": "Options check box: models like Qwen and DeepSeek."
+    },
+    "ruleSocial": {
+        "message": "Social and video apps",
+        "description": "Options check box: apps like TikTok and WeChat."
+    },
+    "ruleShopping": {
+        "message": "Shopping and payments",
+        "description": "Options check box: shops and payment apps like Temu and Alipay."
+    },
+    "ruleCompanies": {
+        "message": "Companies",
+        "description": "Options check box: company names like Tencent and Alibaba."
+    },
+    "optToggleAll": {
+        "message": "Toggle all",
+        "description": "Options button: turns all the genre check boxes on, or off if all are on."
+    },
     "optOffSites": {
         "message": "Sites to turn off",
         "description": "Options heading of the list of sites where cBlock is off."

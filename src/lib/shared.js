@@ -12,7 +12,8 @@
  */
 /**
  * Saved settings: on for all sites, the sites turned off (`sites`, always false), the
- * modes of single sites, the default mode, whether Traditional Chinese shows, and the rules.
+ * modes of single sites, the default mode, whether Traditional Chinese shows, the rules, and
+ * the names of China-linked products to hide: a master switch and the genres under it.
  * @typedef {{
  *     on: boolean,
  *     sites: Record<string, boolean>,
@@ -20,6 +21,7 @@
  *     mode: Mode,
  *     traditional: boolean,
  *     rules: Rules,
+ *     names: { on: boolean, genres: Genres },
  * }} Settings
  */
 
@@ -42,6 +44,18 @@ const DEFAULTS = {
     traditional: false,
     // Off until asked for, since they call non-public web APIs of X and Pixiv
     rules: { text: true, domains: true, links: true, accounts: false, pixiv: false },
+    // Off until asked for, since a name hides anything that mentions it
+    names: {
+        on: false,
+        genres: {
+            electronics: true,
+            games: true,
+            ai: true,
+            social: true,
+            shopping: true,
+            companies: true,
+        },
+    },
 }
 
 /** Loads saved settings, filled with defaults, also for rules added later. */
@@ -50,7 +64,16 @@ async function loadSettings() {
         await api.storage.local.get("settings")
     )
     const fresh = structuredClone(DEFAULTS)
-    const all = { ...fresh, ...settings, rules: { ...fresh.rules, ...settings?.rules } }
+    const all = {
+        ...fresh,
+        ...settings,
+        rules: { ...fresh.rules, ...settings?.rules },
+        names: {
+            ...fresh.names,
+            ...settings?.names,
+            genres: { ...fresh.names.genres, ...settings?.names?.genres },
+        },
+    }
 
     // Old versions saved "on" entries; one under a turned-off site becomes a mode line
     const old = Object.keys(all.sites).filter((h) => all.sites[h])

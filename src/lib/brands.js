@@ -48,6 +48,7 @@ const BRAND_NAMES = [
     // Cameras, drones and mobility
     "dji",
     "insta360",
+    "zhiyun",
     "hikvision",
     "dahua",
     "imou",

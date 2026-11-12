@@ -209,6 +209,10 @@
                 margin-left: 24px;
             }
 
+            #genres {
+                margin-top: 12px;
+            }
+
             label:has(:disabled) {
                 opacity: 0.4;
                 cursor: default;
@@ -254,6 +258,46 @@
                             <span data-i18n="optTraditional"></span>
                         </label>
                         <p class="note" data-i18n="optTraditionalNote"></p>
+                    </div>
+                    <div id="names">
+                        <label>
+                            <input id="namesOn" type="checkbox" />
+                            <span data-i18n="ruleNames"></span>
+                        </label>
+                        <p class="note" data-i18n="ruleNamesNote"></p>
+                        <div id="genres" class="sub rules">
+                            <label>
+                                <input type="checkbox" data-genre="electronics" />
+                                <span data-i18n="ruleElectronics"></span>
+                            </label>
+                            <label>
+                                <input type="checkbox" data-genre="games" />
+                                <span data-i18n="ruleGames"></span>
+                            </label>
+                            <label>
+                                <input type="checkbox" data-genre="ai" />
+                                <span data-i18n="ruleAi"></span>
+                            </label>
+                            <label>
+                                <input type="checkbox" data-genre="social" />
+                                <span data-i18n="ruleSocial"></span>
+                            </label>
+                            <label>
+                                <input type="checkbox" data-genre="shopping" />
+                                <span data-i18n="ruleShopping"></span>
+                            </label>
+                            <label>
+                                <input type="checkbox" data-genre="companies" />
+                                <span data-i18n="ruleCompanies"></span>
+                            </label>
+                            <div>
+                                <button
+                                    type="button"
+                                    id="toggleGenres"
+                                    data-i18n="optToggleAll"
+                                ></button>
+                            </div>
+                        </div>
                     </div>
                     <label>
                         <input type="checkbox" data-rule="domains" />

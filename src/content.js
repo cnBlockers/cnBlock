@@ -3,6 +3,10 @@ let active = false
 /** @type {Mode} */
 let mode = "hide"
 
+// The genres of names to hide, from the settings
+/** @type {Genre[]} */
+let genres = []
+
 // Debug switch from the toolbar menu: outline what would be hidden, on all sites
 let debug = false
 
@@ -26,6 +30,8 @@ const RULES = {
     "search.brave.com": { unit: "div.snippet" },
     "ecosia.org": { unit: "article.result" },
     "startpage.com": { unit: "div.result" },
+    // Cards and ranking items; the day lists and sidebars hold many of them
+    "watch.impress.co.jp": { unit: 'li.item,li[class*="rank-"]' },
     "youtube.com": {
         outer: "ytd-rich-item-renderer",
         unit: [
@@ -141,13 +147,26 @@ function textOf(e) {
 // Post-like units a block can sit in.
 const CARD = "article,li,ul,td,th,[role=article],[role=listitem]"
 
+// Slides of common carousel libraries
+const SLIDE = [
+    ".swiper-slide",
+    ".slick-slide",
+    ".splide__slide",
+    ".owl-item",
+    ".glide__slide",
+    "[aria-roledescription=slide]",
+].join(",")
+
 /**
- * A post-like unit around the block, if it is small and has no nested units.
+ * A post-like unit around the block, if it is small and has no nested units; the slide
+ * instead if the unit holds a whole carousel.
  * @param {Element} b
  */
 function cardOf(b) {
     const c = b.closest(CARD)
-    return c && textOf(c).length <= MAX && !c.querySelector(CARD) ? c : null
+    if (!c || textOf(c).length > MAX || c.querySelector(CARD)) return null
+    const s = b.closest(SLIDE)
+    return s && c.contains(s) ? s : c
 }
 
 /**
@@ -257,9 +276,8 @@ function scanGeneric(root) {
         if (b === document.body || b === document.documentElement) return
         const text = textOf(b)
         if (text.length > MAX) return
-        const full = `${text} ${attrsIn(b, text)}`
         const lang = b.closest("[lang]")?.getAttribute("lang") ?? ""
-        if (!blocked(full, lang) && !site?.mark?.test(text)) return
+        if (!blocked(text, attrsIn(b, text), lang) && !marked(text)) return
         const unit = rule && ruleUnit(el)
 
         // A block that holds units is a list; its units are judged on their own
@@ -274,8 +292,9 @@ function scanGeneric(root) {
         if (isBlockedHost(a.hostname) && !a.closest("[data-hs]")) hits.push(linkUnit(a))
     }
 
-    if (settings.rules.text) {
-        for (const e of [root, ...root.querySelectorAll(ATTR_SEL)]) {
+    if (settings.rules.text || genres.length) {
+        // Only the text rule reads attributes; a share button named WeChat is no mention
+        for (const e of settings.rules.text ? [root, ...root.querySelectorAll(ATTR_SEL)] : []) {
             if (HAN.test(attrText(e)) && !e.closest(SKIP)) check(e)
         }
 
@@ -283,7 +302,7 @@ function scanGeneric(root) {
         let n
         while ((n = /** @type {Text | null} */ (w.nextNode()))) {
             const el = n.parentElement
-            if (!el || seen.has(el) || !(HAN.test(n.data) || site?.mark?.test(n.data))) continue
+            if (!el || seen.has(el) || !(hinted(n.data) || marked(n.data))) continue
             if (el.closest(SKIP)) continue
             seen.add(el)
             check(el)
@@ -305,12 +324,35 @@ let settings = DEFAULTS
 let basis = ""
 
 /**
- * Whether text is Chinese that the settings hide.
- * @param {string} t
+ * Whether a block's text with its attributes is Chinese that the settings hide, or its
+ * text names something they hide.
+ * @param {string} text
+ * @param {string} attrs
  * @param {string} lang
  */
-function blocked(t, lang) {
-    return isChinese(t, lang) && !(settings.traditional && isTraditional(t, lang))
+function blocked(text, attrs, lang) {
+    const t = `${text} ${attrs}`
+    const chinese =
+        settings.rules.text &&
+        isChinese(t, lang) &&
+        !(settings.traditional && isTraditional(t, lang))
+    return chinese || isName(text, genres)
+}
+
+/**
+ * A cheap check before a text's block is judged: Han text or a name.
+ * @param {string} t
+ */
+function hinted(t) {
+    return (settings.rules.text && HAN.test(t)) || isName(t, genres)
+}
+
+/**
+ * Whether the site's mark text hides this text whatever its language.
+ * @param {string} t
+ */
+function marked(t) {
+    return Boolean(settings.rules.text && site?.mark?.test(t))
 }
 
 /**
@@ -320,7 +362,8 @@ function blocked(t, lang) {
 function apply() {
     const on = siteOn(settings, key)
     const was = mode
-    const by = JSON.stringify([settings.traditional, settings.rules])
+    genres = settings.names.on ? GENRES.filter((g) => settings.names.genres[g]) : []
+    const by = JSON.stringify([settings.traditional, settings.rules, settings.names])
     mode = debug ? "outline" : siteMode(settings, key)
     if (on === active && by === basis) {
         if (mode !== was) document.querySelectorAll("[data-hs]").forEach(hide)
