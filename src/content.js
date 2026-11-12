@@ -32,6 +32,11 @@ const RULES = {
     "startpage.com": { unit: "div.result" },
     // Cards and ranking items; the day lists and sidebars hold many of them
     "watch.impress.co.jp": { unit: 'li.item,li[class*="rank-"]' },
+    // Cards widened to their list item or slide; the hero cells differ in class names
+    "famitsu.com": {
+        unit: '.swiper-slide,li,[class*="_cardContainer"]',
+        outer: ".swiper-slide,li",
+    },
     "youtube.com": {
         outer: "ytd-rich-item-renderer",
         unit: [
