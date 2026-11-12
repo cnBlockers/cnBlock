@@ -34,6 +34,7 @@
     "webExt": {
         "sourceDir": "src",
         "run": {
+            "firefox": "deved",
             "firefoxProfile": ".profiles/firefox",
             "chromiumProfile": ".profiles/chromium",
             "chromiumBinary": "/Applications/Chromium.app/Contents/MacOS/Chromium",
