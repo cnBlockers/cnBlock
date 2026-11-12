@@ -43,6 +43,12 @@ const RULES = {
             '[data-testid="search-community"]',
         ].join(),
     },
+    "tver.jp": {
+        // A card, or the whole series or episode page when its own title hits
+        unit: 'li,[class*="Series_container"],[class*="Episode_container"]',
+        // Titles of dubbed Chinese series start with their genre
+        mark: /^\s*(中国(ドラマ|時代劇|映画|アニメ)|華流)/,
+    },
     "x.com": {
         unit: 'article[data-testid="tweet"],[data-testid="UserCell"]',
         // The label line X adds to a post it translated from Chinese, with its link
