@@ -104,7 +104,7 @@ function scriptHan() {
     if (__scriptCache) return __scriptCache
     const gb = new Set(hanOf("gbk", range(0xb0, 0xf7), range(0xa1, 0xfe)))
     const big5 = new Set(hanOf("big5", range(0xa4, 0xf9), BIG5_TRAIL))
-    const common = hanOf("big5", range(0xa4, 0xc5), BIG5_TRAIL)
+    const common = hanOf("big5", range(0xa4, 0xc6), BIG5_TRAIL)
     return (__scriptCache = {
         simplified: new Set([...gb].filter((c) => !big5.has(c) && !japaneseHan().has(c))),
         traditional: new Set(common.filter((c) => !gb.has(c))),
