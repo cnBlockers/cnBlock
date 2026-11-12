@@ -20,21 +20,21 @@
             "32": "icons/icon-32.png",
             "64": "icons/icon-64.png"
         },
-        "default_popup": "popup.html"
+        "default_popup": "popup/popup.html"
     },
     "options_ui": {
-        "page": "options.html",
+        "page": "options/options.html",
         "open_in_tab": true
     },
     "permissions": ["storage", "activeTab", "contextMenus", "declarativeNetRequest"],
     "background": {
-        "scripts": ["shared.js", "domains.js", "background.js"],
+        "scripts": ["lib/shared.js", "lib/domains.js", "background.js"],
         "service_worker": "background.js"
     },
     "content_scripts": [
         {
             "matches": ["http://*/*", "https://*/*"],
-            "js": ["shared.js", "text.js", "domains.js", "content.js"],
+            "js": ["lib/shared.js", "lib/text.js", "lib/domains.js", "content.js"],
             "run_at": "document_start"
         },
         {
@@ -43,12 +43,12 @@
                 "https://www.amazon.com/*",
                 "https://www.amazon.co.uk/*"
             ],
-            "js": ["brands.js", "sites/amazon.js"],
+            "js": ["lib/brands.js", "sites/amazon.js"],
             "run_at": "document_start"
         },
         {
             "matches": ["https://store.steampowered.com/*"],
-            "js": ["studios.js", "sites/steam.js"],
+            "js": ["lib/studios.js", "sites/steam.js"],
             "run_at": "document_start"
         },
         {

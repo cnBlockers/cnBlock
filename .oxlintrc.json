@@ -3,11 +3,11 @@
     "overrides": [
         {
             "files": [
-                "src/shared.js",
-                "src/text.js",
-                "src/brands.js",
-                "src/studios.js",
-                "src/domains.js"
+                "src/lib/shared.js",
+                "src/lib/text.js",
+                "src/lib/brands.js",
+                "src/lib/studios.js",
+                "src/lib/domains.js"
             ],
             "rules": { "no-unused-vars": "off" }
         }

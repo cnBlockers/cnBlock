@@ -45,7 +45,7 @@
         on.title = on.ariaLabel = t(
             !settings.on ? "tipTurnOnAll" : hiding ? "tipTurnOff" : "tipTurnOn",
         )
-        kiji.src = `icons/popup-${hiding ? "on" : "off"}.svg`
+        kiji.src = `../icons/popup-${hiding ? "on" : "off"}.svg`
         const state = !key ? "Unavailable" : !settings.on ? "AllOff" : hiding ? "On" : "Off"
         status.textContent = t(`status${state}`)
     }
