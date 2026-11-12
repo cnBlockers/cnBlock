@@ -1,0 +1,96 @@
+// Checks built from the company table: sites, names in text, product titles and studios.
+
+/**
+ * A check for spellings in text.
+ * @param {Spelling[]} spellings
+ * @returns {(text: string) => boolean}
+ */
+function matcher(spellings) {
+    /** @type {string[]} */
+    const words = []
+    /** @type {string[]} */
+    const any = []
+    /** @type {string[]} */
+    const caps = []
+    for (const s of spellings) {
+        const name = typeof s === "string" ? s : s.name
+        if (typeof s !== "string" && s.caps) caps.push(name)
+        else if (/^[a-z0-9 -]+$/i.test(name)) words.push(name)
+        else any.push(name)
+    }
+
+    // Digits may follow a word (Qwen3), and letters may follow a word ending in one (GLM-4V)
+    const tail = (/** @type {string} */ w) => (/\d$/.test(w) ? "(?!\\d)" : "(?![a-z])")
+    const tests = [
+        words.length && new RegExp(`\\b(?:${words.map((w) => w + tail(w)).join("|")})`, "i"),
+        any.length && new RegExp(any.join("|")),
+        caps.length && new RegExp(`\\b(?:${caps.join("|")})\\b`),
+    ].filter((r) => r instanceof RegExp)
+    return (text) => tests.some((r) => r.test(text))
+}
+
+/**
+ * The spellings of a genre, with or without the ones that count only in product titles.
+ * @param {Genre} genre
+ * @param {boolean} titles
+ */
+function spellings(genre, titles) {
+    return COMPANIES.flatMap((c) => c[genre] ?? []).filter(
+        (s) => titles || typeof s === "string" || !s.title,
+    )
+}
+
+const NAME_TESTS = Object.fromEntries(GENRES.map((g) => [g, matcher(spellings(g, false))]))
+
+/**
+ * Whether text names something China-linked in one of the genres.
+ * @param {string} text
+ * @param {Genre[]} genres
+ */
+function isName(text, genres) {
+    return genres.some((g) => NAME_TESTS[g](text))
+}
+
+const BRAND_TEST = matcher([...spellings("electronics", true), ...spellings("shopping", true)])
+
+/**
+ * Whether a product title names a China-based brand or shop.
+ * @param {string} title
+ */
+function isBrand(title) {
+    return BRAND_TEST(title)
+}
+
+/**
+ * A studio name in a comparable form: lowercase words with no punctuation or legal ending.
+ * @param {string} name
+ */
+function studioKey(name) {
+    return name
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .replace(/\b(?:pte|ltd|co|inc|llc|limited|ag)\b/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+}
+
+const STUDIO_KEYS = new Set(COMPANIES.flatMap((c) => c.studios ?? []).map(studioKey))
+
+/**
+ * Whether any developer or publisher name is a China-based studio.
+ * @param {string[]} names
+ */
+function isStudio(names) {
+    return names.some((n) => STUDIO_KEYS.has(studioKey(n)))
+}
+
+// Every host under the `cn` top-level domain counts too, so none are listed
+const BLOCKED_DOMAINS = new Set(COMPANIES.flatMap((c) => c.domains ?? []))
+
+/**
+ * Whether a host is under `cn` or is a listed site or a subdomain of one.
+ * @param {string} host
+ */
+function isBlockedHost(host) {
+    return host.endsWith(".cn") || withParents(host).some((h) => BLOCKED_DOMAINS.has(h))
+}

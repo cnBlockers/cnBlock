@@ -1,0 +1,371 @@
+// China-linked companies: founded in China or run mainly from there, wherever they file
+// their papers. A stake alone does not count, so Western studios with Tencent money stay.
+// Each entry lists what the checks in match.js look for: its sites, its names per genre
+// and the names game stores show for it.
+
+/** @typedef {"electronics" | "games" | "ai" | "social" | "shopping" | "companies"} Genre */
+/** @typedef {Record<Genre, boolean>} Genres */
+
+/** The genres, in the order the options list them. */
+const GENRES = /** @type {Genre[]} */ ([
+    "electronics",
+    "games",
+    "ai",
+    "social",
+    "shopping",
+    "companies",
+])
+
+/**
+ * A spelling of a name. Latin ones use letters, digits, spaces and hyphens and count as
+ * whole words in any case; others, like kana and Han, match anywhere. `caps` ones count
+ * only in exact capitals, and `title` ones only in product titles, since they are also
+ * common words.
+ * @typedef {string | { name: string, caps?: boolean, title?: boolean }} Spelling
+ */
+
+/**
+ * A company with its sites (matched with subdomains), its names per genre and its names
+ * as game stores show them (legal endings like Ltd are ignored there).
+ * @typedef {{ company: string, note?: string, domains?: string[], studios?: string[] }
+ *     & Partial<Record<Genre, Spelling[]>>} Company
+ */
+
+/** @type {Company[]} */
+const COMPANIES = [
+    // Platforms, social and media
+    {
+        company: "Tencent",
+        domains: [
+            "qq.com",
+            "tencent.com",
+            "tencentcloud.com",
+            "tencentmusic.com",
+            "kugou.com",
+            "wechat.com",
+        ],
+        studios: [
+            "Tencent",
+            "Tencent Games",
+            "Level Infinite",
+            "TiMi Studio Group",
+            "LightSpeed Studios",
+        ],
+        games: ["tencent games", "honor of kings"],
+        ai: ["hunyuan"],
+        social: ["wechat", "weixin", "微信", "ウィーチャット"],
+        companies: ["tencent", "腾讯", "騰訊", "テンセント"],
+    },
+    {
+        company: "ByteDance",
+        domains: [
+            "bytedance.com",
+            "douyin.com",
+            "tiktok.com",
+            "toutiao.com",
+            "ixigua.com",
+            "capcut.com",
+            "larksuite.com",
+            "doubao.com",
+        ],
+        studios: ["Nuverse"],
+        ai: ["doubao", "seedance", "seedream", "豆包"],
+        social: ["tiktok", "douyin", "capcut", "lemon8", "抖音", "ティックトック"],
+        companies: ["bytedance", "バイトダンス"],
+    },
+    {
+        company: "Alibaba",
+        domains: [
+            "alibaba.com",
+            "alibaba.co.jp",
+            "taobao.com",
+            "tmall.com",
+            "1688.com",
+            "aliexpress.com",
+            "alibabacloud.com",
+            "aliyun.com",
+            "dingtalk.com",
+            "dingtalk.jp",
+            "dingtalk.co.jp",
+            "cainiao.com",
+            "youku.com",
+            "ucweb.com",
+        ],
+        ai: ["qwen", "tongyi", "通义千问", "通義千問"],
+        shopping: ["aliexpress", "taobao", "tmall", "淘宝", "淘寶", "タオバオ"],
+        companies: ["alibaba", "阿里巴巴", "アリババ"],
+    },
+    { company: "Ant Group", shopping: ["alipay"] },
+    {
+        company: "Baidu",
+        domains: ["baidu.com", "baidu.jp", "baidu.co.jp", "simeji.me"],
+        ai: ["文心一言", { name: "ERNIE", caps: true }],
+        companies: ["baidu", "バイドゥ"],
+    },
+    {
+        company: "NetEase",
+        domains: ["netease.com", "163.com", "youdao.com"],
+        studios: ["NetEase", "NetEase Games"],
+        games: [
+            "netease",
+            "naraka bladepoint",
+            "sea of remnants",
+            "ネットイース",
+            "荒野行動",
+            "第五人格",
+            "シー オブ レムナンツ",
+            // A whole word, so a version like Identity V2 does not match
+            { name: "Identity V", caps: true },
+        ],
+    },
+    {
+        company: "Bilibili",
+        domains: ["bilibili.com", "bilibili.tv", "bilibili.co.jp"],
+        social: ["bilibili"],
+    },
+    {
+        company: "Kuaishou",
+        domains: ["kuaishou.com", "kling.ai"],
+        ai: ["kling ai"],
+        social: ["kuaishou"],
+    },
+    { company: "Weibo", domains: ["weibo.com"], social: ["weibo"] },
+    { company: "Zhihu", domains: ["zhihu.com"], social: ["zhihu"] },
+    { company: "Xiaohongshu", social: ["xiaohongshu", "rednote", "小红书", "小紅書"] },
+    { company: "iQIYI", domains: ["iqiyi.com"] },
+    { company: "Sohu", domains: ["sohu.com"] },
+    { company: "BIGO", domains: ["bigo.tv", "likee.video"] },
+    { company: "China Media Group", domains: ["cctv.com", "cgtn.com"] },
+
+    // AI
+    {
+        company: "DeepSeek",
+        domains: ["deepseek.com"],
+        ai: ["deepseek", "ディープシーク", "深度求索"],
+    },
+    {
+        company: "Moonshot AI",
+        domains: ["kimi.com", "moonshot.ai"],
+        ai: ["kimi k2", "moonshot ai"],
+    },
+    { company: "Zhipu", domains: ["z.ai"], ai: ["chatglm", "glm-4", "glm-5", "zhipu"] },
+    {
+        company: "MiniMax",
+        domains: ["minimax.io", "hailuo.ai"],
+        // MiniMax search is a game tree method, not the company
+        ai: ["hailuo", { name: "MiniMax(?! (?:search|algorithm|tree))", caps: true }],
+    },
+    { company: "Baichuan", ai: ["baichuan"] },
+    { company: "Shanghai AI Laboratory", ai: ["internlm"] },
+    { company: "StepFun", ai: ["stepfun"] },
+    {
+        company: "Notta",
+        note: "Tokyo and Singapore units, but a China-born CEO and development in Shenzhen",
+        ai: ["notta"],
+    },
+
+    // Shopping and services
+    { company: "JD.com", domains: ["jd.com"] },
+    {
+        company: "PDD",
+        domains: ["pinduoduo.com", "temu.com", "temu.jp", "temu.co.jp"],
+        shopping: ["pinduoduo", "temu", "拼多多"],
+    },
+    { company: "SHEIN", domains: ["shein.com", "romwe.com"], shopping: ["shein"] },
+    { company: "Cider", domains: ["shopcider.com"] },
+    { company: "YesStyle", domains: ["yesstyle.com"] },
+    { company: "Halara", domains: ["halara.com"] },
+    { company: "DHgate", domains: ["dhgate.com"] },
+    { company: "Banggood", domains: ["banggood.com"] },
+    {
+        company: "Meituan",
+        domains: ["meituan.com", "dianping.com", "keeta.com"],
+        shopping: ["meituan"],
+    },
+    { company: "Trip.com", domains: ["trip.com", "ctrip.com"] },
+    { company: "Futu", domains: ["futunn.com", "moomoo.com"] },
+    { company: "UP Fintech", domains: ["itigerup.com"] },
+    { company: "Kanzhun", domains: ["zhipin.com"] },
+    { company: "Hello Group", domains: ["immomo.com"] },
+    { company: "Cheetah Mobile", domains: ["cmcm.com"] },
+    { company: "Kingsoft", domains: ["wps.com", "kingsoft.jp"] },
+    { company: "Wondershare", domains: ["wondershare.com", "wondershare.jp", "wondershare.co.jp"] },
+
+    // Phones and computers
+    {
+        company: "Xiaomi",
+        domains: ["mi.com", "xiaomi.com"],
+        electronics: [
+            "xiaomi",
+            "redmi",
+            "mijia",
+            "シャオミ",
+            { name: "POCO", caps: true, title: true },
+        ],
+    },
+    { company: "Huawei", domains: ["huawei.com"], electronics: ["huawei", "ファーウェイ"] },
+    { company: "Honor", electronics: [{ name: "HONOR", caps: true, title: true }] },
+    { company: "OPPO", electronics: ["oppo", "oneplus", "ワンプラス"] },
+    { company: "vivo", electronics: [{ name: "vivo", title: true }, "iqoo"] },
+    { company: "realme", electronics: ["realme"] },
+    { company: "Meizu", electronics: ["meizu"] },
+    { company: "ZTE", electronics: ["zte", { name: "nubia", title: true }] },
+    {
+        company: "Transsion",
+        electronics: ["transsion", { name: "tecno", title: true }, "infinix", "oraimo"],
+    },
+    { company: "Ulefone", electronics: ["ulefone"] },
+    { company: "Doogee", electronics: ["doogee"] },
+    { company: "Blackview", electronics: ["blackview"] },
+    { company: "Chuwi", electronics: ["chuwi"] },
+    { company: "Teclast", electronics: ["teclast"] },
+    { company: "Lenovo", domains: ["lenovo.com"], electronics: ["lenovo", "レノボ"] },
+
+    // Chargers, audio and accessories
+    {
+        company: "Anker",
+        note: "Has recalled power banks in Japan since 2024 over fire risk",
+        domains: ["anker.com", "anker-in.com", "ankerjapan.com", "soundcore.com", "eufy.com"],
+        electronics: ["anker", "soundcore", "eufy"],
+    },
+    { company: "UGREEN", electronics: ["ugreen", "ユーグリーン"] },
+    { company: "Baseus", electronics: ["baseus"] },
+    { company: "Aukey", electronics: ["aukey"] },
+    { company: "RAVPower", electronics: ["ravpower"] },
+    { company: "Sharge", electronics: ["sharge"] },
+    { company: "Charmast", electronics: ["charmast"] },
+    { company: "TP-Link", domains: ["tp-link.com"], electronics: ["tp-link"] },
+    { company: "QCY", electronics: ["qcy"] },
+    { company: "Edifier", electronics: ["edifier"] },
+    { company: "SoundPEATS", electronics: ["soundpeats"] },
+    { company: "Tronsmart", electronics: ["tronsmart"] },
+    { company: "Haylou", electronics: ["haylou"] },
+    { company: "1MORE", electronics: ["1more"] },
+
+    // Cameras, drones and mobility
+    { company: "DJI", domains: ["dji.com"], electronics: ["dji"] },
+    { company: "Insta360", domains: ["insta360.com"], electronics: ["insta360"] },
+    { company: "Zhiyun", electronics: ["zhiyun"] },
+    { company: "Hikvision", domains: ["hikvision.com"], electronics: ["hikvision"] },
+    { company: "Dahua", electronics: ["dahua", "imou"] },
+    { company: "Autel", electronics: [{ name: "autel", title: true }] },
+    { company: "Segway-Ninebot", electronics: ["ninebot", { name: "segway", title: true }] },
+    { company: "Kingsmith", electronics: ["kingsmith", "walkingpad"] },
+    { company: "BYD", electronics: ["byd"] },
+    { company: "Zeekr", electronics: ["zeekr"] },
+
+    // Home and appliances
+    { company: "TCL", electronics: ["tcl"] },
+    { company: "Hisense", electronics: ["hisense", "ハイセンス"] },
+    {
+        company: "Haier",
+        note: "AQUA is its Japan unit, listed on purpose",
+        electronics: ["haier", "ハイアール", { name: "AQUA", caps: true, title: true }],
+    },
+    { company: "Midea", electronics: ["midea"] },
+    { company: "Roborock", domains: ["roborock.com"], electronics: ["roborock", "ロボロック"] },
+    { company: "Dreame", domains: ["dreametech.com", "dreametech.jp"], electronics: ["dreame"] },
+    { company: "Ecovacs", electronics: ["ecovacs", "tineco", "エコバックス"] },
+    { company: "Narwal", electronics: ["narwal"] },
+    { company: "Yeelight", electronics: ["yeelight"] },
+    { company: "Aqara", electronics: ["aqara"] },
+    { company: "Tuya", domains: ["tuya.com"], electronics: [{ name: "tuya", title: true }] },
+    { company: "Govee", electronics: ["govee"] },
+    { company: "HOTO", electronics: [{ name: "hoto", title: true }] },
+    { company: "SwitchBot", electronics: ["switchbot"] },
+    { company: "Meross", electronics: ["meross"] },
+    {
+        company: "Kumori",
+        note: "Rakuten's cross-border notice names China as its location",
+        electronics: [
+            { name: "kumori", title: true },
+            { name: "クモリ", title: true },
+        ],
+    },
+
+    // Power stations and 3D printers
+    { company: "Jackery", electronics: ["jackery"] },
+    { company: "EcoFlow", electronics: ["ecoflow"] },
+    { company: "Bluetti", electronics: ["bluetti"] },
+    { company: "Anycubic", electronics: ["anycubic"] },
+    { company: "Creality", electronics: ["creality"] },
+    { company: "Elegoo", electronics: ["elegoo"] },
+    { company: "Bambu Lab", electronics: ["bambu lab"] },
+
+    // Games
+    {
+        company: "HoYoverse",
+        studios: ["miHoYo", "HoYoverse", "Cognosphere"],
+        games: [
+            "hoyoverse",
+            "mihoyo",
+            "genshin",
+            "genshin impact",
+            "honkai",
+            "zenless zone zero",
+            "ミホヨ",
+            "ホヨバ",
+            "原神",
+            "スターレイル",
+            "ネクサスアニマ",
+            "ゼンレスゾーンゼロ",
+            "ゼンゼロ",
+            "プチプラネット",
+        ],
+    },
+    {
+        company: "Kuro Games",
+        domains: ["kurogames.com"],
+        studios: ["Kuro Games"],
+        games: ["kuro games", "wuthering waves", "鳴潮"],
+    },
+    {
+        company: "Hypergryph",
+        studios: ["Hypergryph", "Gryphline"],
+        games: ["arknights", "アークナイツ"],
+    },
+    { company: "Manjuu", games: ["azur lane", "アズールレーン"] },
+    { company: "Game Science", studios: ["Game Science"], games: ["black myth", "黒神話"] },
+    {
+        company: "Perfect World",
+        studios: ["Perfect World", "Perfect World Games", "Hotta Studio"],
+        games: ["tower of fantasy"],
+    },
+    {
+        company: "Papergames",
+        studios: ["Papergames", "Infold Games"],
+        games: ["love and deepspace", "infinity nikki"],
+    },
+    {
+        company: "Moonton",
+        domains: ["moonton.com", "mobilelegends.com"],
+        studios: ["Moonton"],
+        games: ["mobile legends"],
+    },
+    { company: "Century Games", games: ["whiteout survival"] },
+    {
+        company: "S-GAME",
+        studios: ["S-GAME", "S-GAME Studio", "S-GAME Publishing"],
+        games: ["phantom blade zero"],
+    },
+    { company: "Seasun Games", studios: ["Seasun Games", "Amazing Seasun Games"] },
+    {
+        company: "Lilith Games",
+        domains: ["lilith.com", "lilithgames.com"],
+        studios: ["Lilith Games"],
+    },
+    { company: "Farlight Games", studios: ["Farlight Games"] },
+    { company: "IGG", domains: ["igg.com", "igg.jp"] },
+    { company: "Yostar", studios: ["Yostar"] },
+    { company: "XD", studios: ["XD"] },
+    { company: "Shengqu Games", studios: ["Shengqu Games", "Shanda Games"] },
+    { company: "Giant Network", studios: ["Giant Network"] },
+    { company: "37 Interactive", studios: ["37 Interactive Entertainment", "37Games"] },
+    { company: "FunPlus", studios: ["FunPlus", "FunPlus International"] },
+
+    // Big independent studios; one-person releases don't count
+    { company: "Pathea Games", studios: ["Pathea Games"] },
+    { company: "Coconut Island Games", studios: ["Coconut Island Games"] },
+    { company: "Gamera Game", studios: ["Gamera Game"] },
+    { company: "Gamirror Games", studios: ["Gamirror Games"] },
+]

@@ -1,5 +1,5 @@
 // The Chrome service worker loads the shared scripts itself; Firefox lists them in the manifest
-Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/domains.js")
+Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/companies.js", "lib/match.js")
 
 ;(() => {
     const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)

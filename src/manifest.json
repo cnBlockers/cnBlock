@@ -28,7 +28,7 @@
     },
     "permissions": ["storage", "activeTab", "contextMenus", "declarativeNetRequest"],
     "background": {
-        "scripts": ["lib/shared.js", "lib/domains.js", "background.js"],
+        "scripts": ["lib/shared.js", "lib/companies.js", "lib/match.js", "background.js"],
         "service_worker": "background.js"
     },
     "content_scripts": [
@@ -37,9 +37,8 @@
             "js": [
                 "lib/shared.js",
                 "lib/text.js",
-                "lib/domains.js",
-                "lib/brands.js",
-                "lib/names.js",
+                "lib/companies.js",
+                "lib/match.js",
                 "content.js"
             ],
             "run_at": "document_start"
@@ -55,7 +54,7 @@
         },
         {
             "matches": ["https://store.steampowered.com/*"],
-            "js": ["lib/studios.js", "sites/steam.js"],
+            "js": ["sites/steam.js"],
             "run_at": "document_start"
         },
         {
