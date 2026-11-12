@@ -1,12 +1,80 @@
-// Hides X posts by accounts X shows as based in China, or connected
-// through an app store there. It only adds to what content.js hides, and looks up only
-// authors of posts the text rule may have missed.
+// Hides X posts by listed Chinese state accounts, and by accounts X shows as based in China,
+// or connected through an app store there. It only adds to what content.js hides, and looks up
+// only authors of posts the text rule may have missed.
 // Each author's "About this account" comes from X's About query, once, and is cached.
 ;(() => {
     const POST = 'article[data-testid="tweet"]'
 
     // A place, or the country of an app store like "China App Store" or "China Android App"
     const CHINA = /^China( App Store| Android App)?$/i
+
+    // Accounts of the Chinese state, its diplomats and media, and its known voices; no lookup
+    const ACCOUNTS = new Set(
+        [
+            // Ministries and spokespeople
+            "MFA_China",
+            "SpokespersonCHN",
+            "SpoxCHN_MaoNing",
+            "SpoxCHN_LinJian",
+            "zlj517",
+            "MND_China",
+            "MOFCOM_China",
+            "ChinaSCIO",
+
+            // Embassies, consulates and ambassadors in Japan
+            "ChnEmbassy_jp",
+            "AmbWuJianghao",
+            "xuejianosaka",
+            "ChnConsul_osaka",
+            "ChnConsulateFuk",
+            "ChnConsulateNgt",
+            "ChnConsulateNgo",
+            "ChnConsulateNag",
+            "ChnConsulateSpk",
+
+            // Embassies and ambassadors elsewhere
+            "AmbXieFeng",
+            "ChineseEmbinUS",
+            "ChineseEmbinUK",
+            "AmbZhengZeguang",
+            "AmbLiuXiaoMing",
+            "AmbassadeChine",
+            "ChinaEmbOttawa",
+            "ChineseEmbinAus",
+            "ChinaEmbGermany",
+            "China_Amb_India",
+            "CathayPak",
+            "Chinaembmanila",
+
+            // State media
+            "XHNews",
+            "XinhuaChinese",
+            "XHJapanese",
+            "PDChina",
+            "PDChinese",
+            "peopledailyJP",
+            "PeopleChina",
+            "CGTNOfficial",
+            "CgtnJapanese",
+            "cgtnamerica",
+            "CRIjpn",
+            "CCTV",
+            "CCTVAsiaPacific",
+            "ChinaDaily",
+            "globaltimesnews",
+            "echinanews",
+            "ShanghaiEye",
+            "SixthTone",
+            "BeijingReview",
+            "chinaorgcn",
+            "chinafrance",
+
+            // State media editors and hosts
+            "HuXijin_GT",
+            "chenweihua",
+            "CGMeifangZhang",
+        ].map((h) => h.toLowerCase()),
+    )
 
     // Wait this long (ms) after an error without a rate limit reset time.
     const PAUSE = 5 * 60 * 1000
@@ -36,7 +104,7 @@
     let stopped = false
 
     /** Whether lookups and their hiding are on. */
-    const on = () => active && settings.rules.accounts && !stopped
+    const lookupOn = () => active && settings.rules.accounts && !stopped
 
     /**
      * The author's handle of a post, lowercase, from the first link in its name line.
@@ -138,7 +206,7 @@
     }
 
     // One at a time; an error waits at least the pause, or until X's reset if later
-    const queue = lookupQueue({ run: judge, on, parallel: 1, pause: PAUSE, log })
+    const queue = lookupQueue({ run: judge, on: lookupOn, parallel: 1, pause: PAUSE, log })
 
     /**
      * Whether the text rule may have missed a Chinese post, so its author is worth a lookup: tagged
@@ -158,13 +226,17 @@
      * @param {Element} post
      */
     function bad(post) {
-        const user = fresh(db.users[authorOf(post)])
+        const handle = authorOf(post)
+        if (ACCOUNTS.has(handle)) return true
+        if (!lookupOn()) return false
+
+        const user = fresh(db.users[handle])
         return Boolean(user && (CHINA.test(user.place) || CHINA.test(user.source ?? "")))
     }
 
     /** Hide the posts whose author is known to be bad. */
     function refresh() {
-        if (!on()) return
+        if (!active) return
         for (const post of document.querySelectorAll(POST)) {
             if (!post.hasAttribute("data-hs") && bad(post)) hide(post)
         }
@@ -174,10 +246,10 @@
     // was off get looked up once it is on, as all posts are watched again then
     watchCards({
         cards: POST,
-        on,
+        on: () => active,
         near(post) {
             // Only posts content.js let through but may be Chinese need a lookup
-            if (post.closest("[data-hs]") || !unsure(post)) return
+            if (!lookupOn() || post.closest("[data-hs]") || !unsure(post)) return
             const handle = authorOf(post)
             if (handle && !fresh(db.users[handle])) queue.add(handle)
         },
