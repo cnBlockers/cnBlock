@@ -12,8 +12,20 @@ let badge = true
 // Per-site rules: the unit to hide around a block, instead of guessing it, optionally the
 // grid cell around a unit (so no empty cell stays), and optionally a text that marks a
 // block to hide whatever its language.
+/** @type {{unit: string, outer?: string, mark?: RegExp}} */
+const GOOGLE = { unit: "div.MjjYud,[data-news-cluster-id],div.ivg-i" }
+
 /** @type {Record<string, {unit: string, outer?: string, mark?: RegExp}>} */
 const RULES = {
+    "google.com": GOOGLE,
+    "google.co.jp": GOOGLE,
+    "bing.com": { unit: "li.b_algo,li.b_ans" },
+    "duckduckgo.com": { unit: "li" },
+    "search.yahoo.co.jp": { unit: "div.sw-CardBase,div.sw-Thumbnail" },
+    "search.yahoo.com": { unit: "div.algo" },
+    "search.brave.com": { unit: "div.snippet" },
+    "ecosia.org": { unit: "article.result" },
+    "startpage.com": { unit: "div.result" },
     "youtube.com": {
         outer: "ytd-rich-item-renderer",
         unit: [
@@ -248,7 +260,11 @@ function scanGeneric(root) {
         const full = `${text} ${attrsIn(b, text)}`
         const lang = b.closest("[lang]")?.getAttribute("lang") ?? ""
         if (!blocked(full, lang) && !site?.mark?.test(text)) return
-        hits.push((rule && ruleUnit(el)) || unitOf(b))
+        const unit = rule && ruleUnit(el)
+
+        // A block that holds units is a list; its units are judged on their own
+        if (!unit && rule && b.querySelector(rule)) return
+        hits.push(unit || unitOf(b))
     }
 
     // Links to blocked sites, other than the page's own
@@ -260,7 +276,7 @@ function scanGeneric(root) {
 
     if (settings.rules.text) {
         for (const e of [root, ...root.querySelectorAll(ATTR_SEL)]) {
-            if (HAN.test(attrText(e)) && !e.closest("[data-hs],script,style")) check(e)
+            if (HAN.test(attrText(e)) && !e.closest(SKIP)) check(e)
         }
 
         const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
