@@ -88,6 +88,9 @@ function ruleUnit(el) {
 }
 let seen = new WeakSet()
 
+// Units the scan hid; the site scripts hide theirs on their own
+let own = new WeakSet()
+
 const style = document.createElement("style")
 // The :root prefix beats a page rule like ".card { display: flex !important }"
 // Hidden table cells only go blank, so the table keeps its layout
@@ -309,7 +312,10 @@ function scanGeneric(root) {
         }
     }
 
-    hits.forEach(hide)
+    for (const unit of hits) {
+        own.add(unit)
+        hide(unit)
+    }
 }
 
 /** @param {Element} root */
@@ -344,7 +350,7 @@ function blocked(text, attrs, lang) {
  * @param {string} t
  */
 function hinted(t) {
-    return (settings.rules.text && HAN.test(t)) || isName(t, genres)
+    return (settings.rules.text && HAN.test(t)) || mayName(t, genres)
 }
 
 /**
@@ -375,6 +381,7 @@ function apply() {
 
     document.querySelectorAll("[data-hs]").forEach(show)
     seen = new WeakSet()
+    own = new WeakSet()
     scan(document.documentElement)
     shown = -1
     report()
@@ -401,8 +408,8 @@ async function reload() {
 
 apply()
 reload()
-api.storage.onChanged.addListener((_, area) => {
-    if (area === "local") reload()
+api.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && (changes.settings || changes.debug || changes.badge)) reload()
 })
 
 /** @type {Set<Element>} */
@@ -420,6 +427,11 @@ new MutationObserver((ms) => {
             seen.delete(m.target.parentElement)
             q.add(m.target.parentElement)
         }
+
+        // Text taken out of a hidden unit can leave it with nothing to hide
+        if (m.removedNodes.length && m.target instanceof Element && m.target.closest("[data-hs]")) {
+            q.add(m.target)
+        }
         for (const n of m.addedNodes) {
             const el = n instanceof Element ? n : n.parentElement
             if (!el) continue
@@ -434,6 +446,17 @@ new MutationObserver((ms) => {
         queued = false
         const batch = q
         q = new Set()
+
+        // A hidden unit that changed inside is shown and judged again, since pages reuse
+        // elements for new items
+        const units = new Set([...batch].map((el) => el.closest("[data-hs]")))
+        for (const unit of units) {
+            if (!unit || !own.has(unit)) continue
+            own.delete(unit)
+            show(unit)
+            for (const e of [unit, ...unit.querySelectorAll("*")]) seen.delete(e)
+            batch.add(unit)
+        }
         batch.forEach(scan)
         report()
     })

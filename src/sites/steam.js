@@ -7,9 +7,6 @@
         '[data-ds-appid],a[href*="/app/"]:has(img),' +
         '.vt-scrollable > :not(:has(a)):has(img[src*="/steam/apps/"])'
 
-    // Cached names stay valid this long (ms).
-    const KEEP = 30 * 24 * 3600 * 1000
-
     // Wait this long (ms) after Steam answers "too many requests".
     const PAUSE = 5 * 60 * 1000
 
@@ -25,25 +22,11 @@
     /** @typedef {{ names: string[], t: number }} App */
 
     /** @type {{ apps: Record<string, App> }} */
-    let db = { apps: {} }
+    const db = { apps: {} }
+    const cache = lookupCache("steam", db)
 
     // Cards whose game is by a blocked studio.
     const bad = new WeakSet()
-
-    // Cards already handed to the queue.
-    const queued = new WeakSet()
-
-    /** @type {HTMLElement[]} */
-    const todo = []
-    let running = 0
-    let pausedUntil = 0
-    let saveTimer = 0
-
-    /** Save the cache shortly after the last change. */
-    function save() {
-        clearTimeout(saveTimer)
-        saveTimer = setTimeout(() => api.storage.local.set({ steam: db }), 1000)
-    }
 
     /**
      * The app id of a card, from its attribute, link or picture; empty for bundles.
@@ -63,8 +46,8 @@
      * @param {string} id
      */
     async function namesOf(id) {
-        const hit = db.apps[id]
-        if (hit && Date.now() - hit.t < KEEP) return hit.names
+        const hit = fresh(db.apps[id])
+        if (hit) return hit.names
 
         // Cards of one game asking together share a single request.
         let lookup = lookups.get(id)
@@ -104,7 +87,7 @@
         if (!active) return
         for (const card of document.querySelectorAll(CARD)) {
             if (!(card instanceof HTMLElement)) continue
-            const hit = db.apps[idOf(card)]
+            const hit = fresh(db.apps[idOf(card)])
             if (bad.has(card) || (hit && isStudio(hit.names))) hide(card.closest(ROW) ?? card)
         }
 
@@ -116,7 +99,7 @@
     /** @param {HTMLElement} card */
     async function judge(card) {
         const names = await namesOf(idOf(card))
-        save()
+        cache.save()
 
         log("card", idOf(card), names)
         if (!isStudio(names)) return
@@ -124,74 +107,22 @@
         refresh()
     }
 
-    /** Start queued cards while there is room. */
-    function pump() {
-        while (running < PARALLEL && todo.length && Date.now() >= pausedUntil) {
-            const card = /** @type {HTMLElement} */ (todo.shift())
-            running++
-
-            judge(card)
-                .catch((e) => {
-                    log("failed", e)
-                    if (!String(e).includes("blocked")) return
-                    todo.unshift(card)
-                    pausedUntil = Date.now() + PAUSE
-                    setTimeout(pump, PAUSE)
-                })
-                .finally(() => {
-                    running--
-                    pump()
-                })
-        }
-    }
-
-    // Judge a card only when it is about to be seen, since lists load more on scroll.
-    const seenSoon = new IntersectionObserver(
-        (entries) => {
-            for (const e of entries) {
-                if (!e.isIntersecting) continue
-                seenSoon.unobserve(e.target)
-                todo.push(/** @type {HTMLElement} */ (e.target))
-            }
-            pump()
-        },
-        { rootMargin: "800px" },
-    )
-
-    /** Judge every new card by its game's developer and publisher. */
-    function scanCards() {
-        if (!active) return
-        for (const card of document.querySelectorAll(CARD)) {
-            if (queued.has(card) || !(card instanceof HTMLElement) || !idOf(card)) continue
-
-            // Skip a card inside another card.
-            if (card.parentElement?.closest(CARD)) continue
-            queued.add(card)
-            seenSoon.observe(card)
-        }
-        refresh()
-    }
-
-    let waiting = false
-
-    // Look for new cards once per frame, since the page changes often.
-    new MutationObserver(() => {
-        if (waiting) return
-        waiting = true
-        requestAnimationFrame(() => {
-            waiting = false
-            scanCards()
-        })
-    }).observe(document.documentElement, { childList: true, subtree: true })
-
-    // Scan again after the settings change, as content.js shows all hidden items then
-    api.storage.onChanged.addListener((changes) => {
-        if (changes.settings) setTimeout(scanCards, 100)
+    const queue = lookupQueue({
+        run: judge,
+        on: () => active,
+        parallel: PARALLEL,
+        pause: PAUSE,
+        log,
     })
 
-    api.storage.local.get("steam").then((saved) => {
-        db = { ...db, .../** @type {Partial<typeof db> | undefined} */ (saved.steam) }
-        log("loaded", Object.keys(db.apps).length, "games")
-        scanCards()
+    // Judge a card by its game's developer and publisher when it is about to be seen
+    watchCards({
+        cards: CARD,
+        on: () => active,
+        // Bundles have no app id, and a card inside another card is skipped
+        ready: (card) => Boolean(idOf(card)) && !card.parentElement?.closest(CARD),
+        near: queue.add,
+        refresh,
+        start: cache.loaded,
     })
 })()

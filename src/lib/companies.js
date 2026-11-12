@@ -19,17 +19,32 @@ const GENRES = /** @type {Genre[]} */ ([
 /**
  * A spelling of a name. Latin ones use letters, digits, spaces and hyphens and count as
  * whole words in any case; others, like kana and Han, match anywhere. `caps` ones count
- * only in exact capitals, and `title` ones only in product titles, since they are also
- * common words.
- * @typedef {string | { name: string, caps?: boolean, title?: boolean }} Spelling
+ * only in exact capitals. `weak` ones have other meanings too, so they count only in
+ * product titles, or in text that has a second sign: another listed name, a word for
+ * China (`CHINA`) or one of the company's own `signs`.
+ * @typedef {string | { name: string, caps?: boolean, weak?: boolean }} Spelling
  */
 
 /**
- * A company with its sites (matched with subdomains), its names per genre and its names
- * as game stores show them (legal endings like Ltd are ignored there).
- * @typedef {{ company: string, note?: string, domains?: string[], studios?: string[] }
- *     & Partial<Record<Genre, Spelling[]>>} Company
+ * A company with its sites (matched with subdomains), its names per genre, its names as
+ * game stores show them (legal endings like Ltd are ignored there) and its signs: words
+ * that are no reason to hide alone, but back up its weak names.
+ * @typedef {{
+ *     company: string,
+ *     note?: string,
+ *     domains?: string[],
+ *     studios?: string[],
+ *     signs?: Spelling[],
+ * } & Partial<Record<Genre, Spelling[]>>} Company
  */
+
+/** Words for China, which back up any weak name. */
+const CHINA = /** @type {Spelling[]} */ ([
+    "中国",
+    "中華",
+    { name: "China", caps: true },
+    { name: "Chinese", caps: true },
+])
 
 /** @type {Company[]} */
 const COMPANIES = [
@@ -93,7 +108,29 @@ const COMPANIES = [
         ],
         ai: ["qwen", "tongyi", "通义千问", "通義千問"],
         shopping: ["aliexpress", "taobao", "tmall", "淘宝", "淘寶", "タオバオ"],
-        companies: ["alibaba", "阿里巴巴", "アリババ"],
+        companies: [
+            "alibaba",
+            "阿里巴巴",
+            "アリババグループ",
+            "アリババ・グループ",
+            "アリババ集団",
+            "アリババクラウド",
+            "アリババ・クラウド",
+            "アリババ株",
+            // Also a tale, characters, songs, shops and goods
+            { name: "アリババ", weak: true },
+        ],
+        signs: [
+            "決算",
+            "株価",
+            "株主",
+            "ジャック・マー",
+            "馬雲",
+            "1688",
+            "菜鳥",
+            { name: "AI", caps: true },
+            { name: "EC", caps: true },
+        ],
     },
     { company: "Ant Group", shopping: ["alipay"] },
     {
@@ -200,19 +237,25 @@ const COMPANIES = [
             "redmi",
             "mijia",
             "シャオミ",
-            { name: "POCO", caps: true, title: true },
+            { name: "POCO", caps: true, weak: true },
         ],
     },
     { company: "Huawei", domains: ["huawei.com"], electronics: ["huawei", "ファーウェイ"] },
-    { company: "Honor", electronics: [{ name: "HONOR", caps: true, title: true }] },
+    { company: "Honor", electronics: [{ name: "HONOR", caps: true, weak: true }] },
     { company: "OPPO", electronics: ["oppo", "oneplus", "ワンプラス"] },
-    { company: "vivo", electronics: [{ name: "vivo", title: true }, "iqoo"] },
+    { company: "vivo", electronics: [{ name: "vivo", weak: true }, "iqoo"] },
     { company: "realme", electronics: ["realme"] },
     { company: "Meizu", electronics: ["meizu"] },
-    { company: "ZTE", electronics: ["zte", { name: "nubia", title: true }] },
+    {
+        company: "ZTE",
+        electronics: [
+            { name: "ZTE", caps: true },
+            { name: "nubia", weak: true },
+        ],
+    },
     {
         company: "Transsion",
-        electronics: ["transsion", { name: "tecno", title: true }, "infinix", "oraimo"],
+        electronics: ["transsion", { name: "tecno", weak: true }, "infinix", "oraimo"],
     },
     { company: "Ulefone", electronics: ["ulefone"] },
     { company: "Doogee", electronics: ["doogee"] },
@@ -235,7 +278,7 @@ const COMPANIES = [
     { company: "Sharge", electronics: ["sharge"] },
     { company: "Charmast", electronics: ["charmast"] },
     { company: "TP-Link", domains: ["tp-link.com"], electronics: ["tp-link"] },
-    { company: "QCY", electronics: ["qcy"] },
+    { company: "QCY", electronics: [{ name: "QCY", caps: true }] },
     { company: "Edifier", electronics: ["edifier"] },
     { company: "SoundPEATS", electronics: ["soundpeats"] },
     { company: "Tronsmart", electronics: ["tronsmart"] },
@@ -243,24 +286,24 @@ const COMPANIES = [
     { company: "1MORE", electronics: ["1more"] },
 
     // Cameras, drones and mobility
-    { company: "DJI", domains: ["dji.com"], electronics: ["dji"] },
+    { company: "DJI", domains: ["dji.com"], electronics: [{ name: "DJI", caps: true }] },
     { company: "Insta360", domains: ["insta360.com"], electronics: ["insta360"] },
     { company: "Zhiyun", electronics: ["zhiyun"] },
     { company: "Hikvision", domains: ["hikvision.com"], electronics: ["hikvision"] },
     { company: "Dahua", electronics: ["dahua", "imou"] },
-    { company: "Autel", electronics: [{ name: "autel", title: true }] },
-    { company: "Segway-Ninebot", electronics: ["ninebot", { name: "segway", title: true }] },
+    { company: "Autel", electronics: [{ name: "autel", weak: true }] },
+    { company: "Segway-Ninebot", electronics: ["ninebot", { name: "segway", weak: true }] },
     { company: "Kingsmith", electronics: ["kingsmith", "walkingpad"] },
-    { company: "BYD", electronics: ["byd"] },
+    { company: "BYD", electronics: [{ name: "BYD", caps: true }] },
     { company: "Zeekr", electronics: ["zeekr"] },
 
     // Home and appliances
-    { company: "TCL", electronics: ["tcl"] },
+    { company: "TCL", electronics: [{ name: "TCL", caps: true }] },
     { company: "Hisense", electronics: ["hisense", "ハイセンス"] },
     {
         company: "Haier",
         note: "AQUA is its Japan unit, listed on purpose",
-        electronics: ["haier", "ハイアール", { name: "AQUA", caps: true, title: true }],
+        electronics: ["haier", "ハイアール", { name: "AQUA", caps: true, weak: true }],
     },
     { company: "Midea", electronics: ["midea"] },
     { company: "Roborock", domains: ["roborock.com"], electronics: ["roborock", "ロボロック"] },
@@ -269,17 +312,17 @@ const COMPANIES = [
     { company: "Narwal", electronics: ["narwal"] },
     { company: "Yeelight", electronics: ["yeelight"] },
     { company: "Aqara", electronics: ["aqara"] },
-    { company: "Tuya", domains: ["tuya.com"], electronics: [{ name: "tuya", title: true }] },
+    { company: "Tuya", domains: ["tuya.com"], electronics: [{ name: "tuya", weak: true }] },
     { company: "Govee", electronics: ["govee"] },
-    { company: "HOTO", electronics: [{ name: "hoto", title: true }] },
+    { company: "HOTO", electronics: [{ name: "hoto", weak: true }] },
     { company: "SwitchBot", electronics: ["switchbot"] },
     { company: "Meross", electronics: ["meross"] },
     {
         company: "Kumori",
         note: "Rakuten's cross-border notice names China as its location",
         electronics: [
-            { name: "kumori", title: true },
-            { name: "クモリ", title: true },
+            { name: "kumori", weak: true },
+            { name: "クモリ", weak: true },
         ],
     },
 

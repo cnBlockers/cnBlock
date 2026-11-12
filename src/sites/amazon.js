@@ -22,9 +22,6 @@
     // A Chinese unified social credit code, like "91440118MAEXR6R16A".
     const CREDIT_CODE = /^[0-9A-Y][1-9]\d{6}[0-9A-HJ-NP-RTUWXY]{10}$/
 
-    // Cached seller countries stay valid this long (ms).
-    const KEEP = 30 * 24 * 3600 * 1000
-
     // Wait this long (ms) after Amazon asks for a captcha.
     const PAUSE = 10 * 60 * 1000
 
@@ -39,26 +36,13 @@
 
     /** @typedef {{ cc: string, tel?: boolean, zh?: boolean, t: number }} Seller */
 
-    /** @type {{ sellers: Record<string, Seller>, asins: Record<string, string> }} */
-    let db = { sellers: {}, asins: {} }
+    // Sellers by id, and each product's seller id by ASIN
+    /** @type {{ sellers: Record<string, Seller>, asins: Record<string, { id: string, t: number }> }} */
+    const db = { sellers: {}, asins: {} }
+    const cache = lookupCache("amazon", db)
 
     // Cards whose seller is in a blocked country.
     const bad = new WeakSet()
-
-    // Cards already handed to the queue.
-    const queued = new WeakSet()
-
-    /** @type {HTMLElement[]} */
-    const todo = []
-    let running = 0
-    let pausedUntil = 0
-    let saveTimer = 0
-
-    /** Save the cache shortly after the last change. */
-    function save() {
-        clearTimeout(saveTimer)
-        saveTimer = setTimeout(() => api.storage.local.set({ amazon: db }), 1000)
-    }
 
     /**
      * Fetch a page of this site and parse it; fails if Amazon asks for a captcha.
@@ -79,7 +63,8 @@
      * @param {string} asin
      */
     async function sellerOf(asin) {
-        if (asin in db.asins) return db.asins[asin]
+        const hit = fresh(db.asins[asin])
+        if (hit) return hit.id
 
         // The offers panel is far smaller than the product page and has the main offer.
         const doc = await page(`/gp/product/ajax/aodAjaxMain/ref=aod_ext?asin=${asin}&pc=dp`)
@@ -88,7 +73,7 @@
         const id = new URL(href, location.origin).searchParams.get("seller") ?? ""
 
         log("seller of", asin, "is", id || "(none)")
-        db.asins[asin] = id
+        db.asins[asin] = { id, t: Date.now() }
         return id
     }
 
@@ -97,8 +82,8 @@
      * @param {string} id
      */
     async function infoOf(id) {
-        const hit = db.sellers[id]
-        if (hit && hit.zh !== undefined && Date.now() - hit.t < KEEP) return hit
+        const hit = fresh(db.sellers[id])
+        if (hit && hit.zh !== undefined) return hit
 
         // Cards of one seller asking together share a single request.
         let lookup = lookups.get(id)
@@ -165,8 +150,8 @@
      * @param {string} id
      */
     function knownBlocked(id) {
-        const seller = db.sellers[id]
-        return Boolean(seller) && Date.now() - seller.t < KEEP && blocked(seller)
+        const seller = fresh(db.sellers[id])
+        return Boolean(seller && blocked(seller))
     }
 
     // The sidebar filter items for sellers (id in the item id) and for brands (name only).
@@ -177,7 +162,7 @@
         if (!active) return
         for (const card of document.querySelectorAll(CARD)) {
             if (!(card instanceof HTMLElement)) continue
-            const id = merchantOf(card) || (db.asins[asinOf(card)] ?? "")
+            const id = merchantOf(card) || (db.asins[asinOf(card)]?.id ?? "")
             if (bad.has(card) || knownBlocked(id)) hide(card)
         }
 
@@ -257,7 +242,7 @@
         const asin = asinOf(card)
         const id = merchantOf(card) || (asin ? await sellerOf(asin) : "")
         const seller = id ? await infoOf(id) : null
-        save()
+        cache.save()
 
         log("card", asin, "seller", id || "(none)", seller)
         if (!seller || !blocked(seller)) return
@@ -265,88 +250,47 @@
         refresh()
     }
 
-    /** Start queued cards while there is room. */
-    function pump() {
-        while (running < PARALLEL && todo.length && Date.now() >= pausedUntil) {
-            const card = /** @type {HTMLElement} */ (todo.shift())
-            running++
-
-            judge(card)
-                .catch((e) => {
-                    log("failed", e)
-                    if (!String(e).includes("blocked")) return
-                    todo.unshift(card)
-                    pausedUntil = Date.now() + PAUSE
-                    setTimeout(pump, PAUSE)
-                })
-                .finally(() => {
-                    running--
-                    pump()
-                })
-        }
-    }
-
-    // Judge a card only when it is about to be seen, since product pages are big.
-    const seenSoon = new IntersectionObserver(
-        (entries) => {
-            for (const e of entries) {
-                if (!e.isIntersecting) continue
-                seenSoon.unobserve(e.target)
-                todo.push(/** @type {HTMLElement} */ (e.target))
-            }
-            pump()
-        },
-        { rootMargin: "800px" },
-    )
-
-    /** Judge every new card by its brand, else by its seller. */
-    function scanCards() {
-        if (!active) return
-        for (const card of document.querySelectorAll(CARD)) {
-            if (queued.has(card) || !(card instanceof HTMLElement)) continue
-
-            // Skip a card inside another card, except inside a product page.
-            const outer = card.parentElement?.closest(CARD)
-            if (outer && outer.id !== "dp-container") continue
-
-            // A product page gets judged once its title is on the page.
-            if (card.id === "dp-container" && !card.querySelector("#productTitle")) continue
-
-            // A card with no text is still loading: look again on the next change.
-            const title = titleOf(card)
-            if (!title.trim()) continue
-            queued.add(card)
-
-            if (isBrand(title)) {
-                log("brand in title:", title.trim().slice(0, 60))
-                bad.add(card)
-            } else {
-                seenSoon.observe(card)
-            }
-        }
-        refresh()
-    }
-
-    let waiting = false
-
-    // Look for new cards once per frame, since the page changes often.
-    new MutationObserver(() => {
-        if (waiting) return
-        waiting = true
-        requestAnimationFrame(() => {
-            waiting = false
-            scanCards()
-        })
-    }).observe(document.documentElement, { childList: true, subtree: true })
-
-    // Scan again after the settings change, as content.js shows all hidden items then
-    api.storage.onChanged.addListener((changes) => {
-        if (changes.settings) setTimeout(scanCards, 100)
+    // A captcha fails a lookup, which pauses them all
+    const queue = lookupQueue({
+        run: judge,
+        on: () => active,
+        parallel: PARALLEL,
+        pause: PAUSE,
+        log,
     })
 
-    api.storage.local.get("amazon").then((saved) => {
-        db = { ...db, .../** @type {Partial<typeof db> | undefined} */ (saved.amazon) }
-        log("loaded", Object.keys(db.sellers).length, "sellers")
-        scanCards()
+    /**
+     * Whether a card can be judged yet; one with a brand in its title is judged bad here.
+     * @param {HTMLElement} card
+     */
+    function ready(card) {
+        // Skip a card inside another card, except inside a product page.
+        const outer = card.parentElement?.closest(CARD)
+        if (outer && outer.id !== "dp-container") return false
+
+        // A product page gets judged once its title is on the page.
+        if (card.id === "dp-container" && !card.querySelector("#productTitle")) return false
+
+        // A card with no text is still loading: look again on the next change.
+        const title = titleOf(card)
+        if (!title.trim()) return false
+
+        if (isBrand(title)) {
+            log("brand in title:", title.trim().slice(0, 60))
+            bad.add(card)
+        }
+        return true
+    }
+
+    // Judge a card by its seller only when it is about to be seen, since the pages are big
+    watchCards({
+        cards: CARD,
+        on: () => active,
+        ready,
+        near(card) {
+            if (!bad.has(card)) queue.add(card)
+        },
+        refresh,
+        start: cache.loaded,
     })
 })()

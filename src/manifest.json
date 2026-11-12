@@ -49,22 +49,22 @@
                 "https://www.amazon.com/*",
                 "https://www.amazon.co.uk/*"
             ],
-            "js": ["sites/amazon.js"],
+            "js": ["sites/lookup.js", "sites/amazon.js"],
             "run_at": "document_start"
         },
         {
             "matches": ["https://store.steampowered.com/*"],
-            "js": ["sites/steam.js"],
+            "js": ["sites/lookup.js", "sites/steam.js"],
             "run_at": "document_start"
         },
         {
             "matches": ["https://x.com/*"],
-            "js": ["sites/x.js"],
+            "js": ["sites/lookup.js", "sites/x.js"],
             "run_at": "document_start"
         },
         {
             "matches": ["https://www.pixiv.net/*"],
-            "js": ["sites/pixiv.js"],
+            "js": ["sites/lookup.js", "sites/pixiv.js"],
             "run_at": "document_start"
         }
     ],

@@ -30,31 +30,83 @@ function matcher(spellings) {
 }
 
 /**
- * The spellings of a genre, with or without the ones that count only in product titles.
+ * The spellings of a company in a genre, weak ones or the others.
+ * @param {Company} c
  * @param {Genre} genre
- * @param {boolean} titles
+ * @param {boolean} weak
  */
-function spellings(genre, titles) {
-    return COMPANIES.flatMap((c) => c[genre] ?? []).filter(
-        (s) => titles || typeof s === "string" || !s.title,
-    )
+function spellings(c, genre, weak) {
+    return (c[genre] ?? []).filter((s) => weak === Boolean(typeof s !== "string" && s.weak))
 }
 
-const NAME_TESTS = Object.fromEntries(GENRES.map((g) => [g, matcher(spellings(g, false))]))
+/**
+ * The spellings of all companies in a genre, weak ones or the others.
+ * @param {Genre} genre
+ * @param {boolean} weak
+ */
+function allSpellings(genre, weak) {
+    return COMPANIES.flatMap((c) => spellings(c, genre, weak))
+}
+
+// A second sign for any weak name: a word for China or a name that counts alone
+const SIGN_TEST = matcher([...CHINA, ...GENRES.flatMap((g) => allSpellings(g, false))])
+
+// Per genre: the names that count alone, all the weak names, and each company's weak
+// names with its own signs
+const NAME_TESTS = Object.fromEntries(
+    GENRES.map((g) => [
+        g,
+        {
+            strong: matcher(allSpellings(g, false)),
+            weak: matcher(allSpellings(g, true)),
+            backed: COMPANIES.filter((c) => spellings(c, g, true).length).map((c) => ({
+                name: matcher(spellings(c, g, true)),
+                sign: matcher(c.signs ?? []),
+            })),
+        },
+    ]),
+)
 
 /**
- * Whether text names something China-linked in one of the genres.
+ * Whether text names something China-linked in one of the genres; a weak name needs a
+ * second sign in the same text.
  * @param {string} text
  * @param {Genre[]} genres
  */
 function isName(text, genres) {
-    return genres.some((g) => NAME_TESTS[g](text))
+    return genres.some((g) => {
+        const { strong, weak, backed } = NAME_TESTS[g]
+        if (strong(text)) return true
+        if (!weak(text)) return false
+        return backed.some((b) => b.name(text) && (SIGN_TEST(text) || b.sign(text)))
+    })
 }
 
-const BRAND_TEST = matcher([...spellings("electronics", true), ...spellings("shopping", true)])
+const OWN_SIGNS = matcher(COMPANIES.flatMap((c) => c.signs ?? []))
 
 /**
- * Whether a product title names a China-based brand or shop.
+ * A cheap check before a whole block is judged: whether a piece of text has any name of
+ * the genres, weak ones too, or a sign for them, as a page can add either part later.
+ * @param {string} text
+ * @param {Genre[]} genres
+ */
+function mayName(text, genres) {
+    const tests = genres.map((g) => NAME_TESTS[g])
+    return (
+        tests.some((t) => t.strong(text) || t.weak(text)) ||
+        (tests.some((t) => t.backed.length > 0) && (SIGN_TEST(text) || OWN_SIGNS(text)))
+    )
+}
+
+const BRAND_TEST = matcher(
+    /** @type {Genre[]} */ (["electronics", "shopping"]).flatMap((g) => [
+        ...allSpellings(g, false),
+        ...allSpellings(g, true),
+    ]),
+)
+
+/**
+ * Whether a product title names a China-based brand or shop; weak names count here.
  * @param {string} title
  */
 function isBrand(title) {

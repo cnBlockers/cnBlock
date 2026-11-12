@@ -8,9 +8,6 @@
     // A place, or the country of an app store like "China App Store" or "China Android App"
     const CHINA = /^China( App Store| Android App)?$/i
 
-    // Cached answers stay valid this long (ms).
-    const KEEP = 30 * 24 * 3600 * 1000
-
     // Wait this long (ms) after an error without a rate limit reset time.
     const PAUSE = 5 * 60 * 1000
 
@@ -26,7 +23,8 @@
     /** @typedef {{ place: string, source?: string, t: number }} User */
 
     /** @type {{ users: Record<string, User> }} */
-    let db = { users: {} }
+    const db = { users: {} }
+    const cache = lookupCache("x", db)
 
     /** @type {Promise<{ bearer: string, id: string }> | undefined} */
     let keys
@@ -36,22 +34,6 @@
 
     // Fresh keys failed too, so stop lookups on this page.
     let stopped = false
-
-    // Posts already handed to the queue.
-    let queued = new WeakSet()
-
-    /** @type {string[]} */
-    const todo = []
-    let running = false
-    let pausedUntil = 0
-    let saveTimer = 0
-    let wakeTimer = 0
-
-    /** Save the cache shortly after the last change. */
-    function save() {
-        clearTimeout(saveTimer)
-        saveTimer = setTimeout(() => api.storage.local.set({ x: db }), 1000)
-    }
 
     /** Whether lookups and their hiding are on. */
     const on = () => active && settings.rules.accounts && !stopped
@@ -63,15 +45,6 @@
     function authorOf(post) {
         const href = post.querySelector('[data-testid="User-Name"] a')?.getAttribute("href")
         return /^\/(\w{1,15})$/.exec(href ?? "")?.[1].toLowerCase() ?? ""
-    }
-
-    /**
-     * The cached answer for a handle, if still fresh.
-     * @param {string} handle
-     */
-    function userOf(handle) {
-        const hit = db.users[handle]
-        return hit && Date.now() - hit.t < KEEP ? hit : undefined
     }
 
     /** @param {string} url */
@@ -136,7 +109,7 @@
         const left = Number(res.headers.get("x-rate-limit-remaining") ?? RESERVE + 1)
         const reset = 1000 * Number(res.headers.get("x-rate-limit-reset"))
         log("query", id, handle, res.status, { left, reset: new Date(reset) })
-        if (res.status === 429 || left <= RESERVE) pausedUntil = reset || Date.now() + PAUSE
+        if (res.status === 429 || left <= RESERVE) queue.hold(reset || Date.now() + PAUSE)
 
         // A rotated query ID answers 400 or 404: read fresh keys once, then give up
         if (res.status === 400 || res.status === 404) {
@@ -153,37 +126,16 @@
 
     /** @param {string} handle */
     async function judge(handle) {
-        if (userOf(handle)) return
+        if (fresh(db.users[handle])) return
         const user = await readUser(handle)
         log("user", handle, user)
         db.users[handle] = { ...user, t: Date.now() }
-        save()
+        cache.save()
         refresh()
     }
 
-    /** Start the next queued handle, or try again when the pause ends. */
-    function pump() {
-        if (!on() || running || !todo.length) return
-        const wait = pausedUntil - Date.now()
-        if (wait > 0) {
-            clearTimeout(wakeTimer)
-            wakeTimer = setTimeout(pump, wait)
-            return
-        }
-
-        const handle = /** @type {string} */ (todo.shift())
-        running = true
-        judge(handle)
-            .catch((e) => {
-                log("failed", e)
-                todo.unshift(handle)
-                pausedUntil = Math.max(pausedUntil, Date.now() + PAUSE)
-            })
-            .finally(() => {
-                running = false
-                pump()
-            })
-    }
+    // One at a time; an error waits at least the pause, or until X's reset if later
+    const queue = lookupQueue({ run: judge, on, parallel: 1, pause: PAUSE, log })
 
     /**
      * Whether the text rule may have missed a Chinese post, so its author is worth a lookup:
@@ -201,7 +153,7 @@
      * @param {Element} post
      */
     function bad(post) {
-        const user = userOf(authorOf(post))
+        const user = fresh(db.users[authorOf(post)])
         return Boolean(user && (CHINA.test(user.place) || CHINA.test(user.source ?? "")))
     }
 
@@ -213,64 +165,18 @@
         }
     }
 
-    // Look up an author only when the post is about to be seen, since feeds load on scroll.
-    const seenSoon = new IntersectionObserver(
-        (entries) => {
-            if (!on()) return
-            for (const e of entries) {
-                if (!e.isIntersecting) continue
-                seenSoon.unobserve(e.target)
-
-                // Only posts content.js let through but may be Chinese need a lookup
-                if (e.target.closest("[data-hs]") || !unsure(e.target)) continue
-                const handle = authorOf(e.target)
-                if (handle && !userOf(handle) && !todo.includes(handle)) todo.push(handle)
-            }
-            pump()
+    // Look up an author when a post is about to be seen; posts on screen while the rule
+    // was off get looked up once it is on, as all posts are watched again then
+    watchCards({
+        cards: POST,
+        on,
+        near(post) {
+            // Only posts content.js let through but may be Chinese need a lookup
+            if (post.closest("[data-hs]") || !unsure(post)) return
+            const handle = authorOf(post)
+            if (handle && !fresh(db.users[handle])) queue.add(handle)
         },
-        { rootMargin: "800px" },
-    )
-
-    /** Queue every new post, then hide the known bad ones. */
-    function scanPosts() {
-        if (!on()) return
-        for (const post of document.querySelectorAll(POST)) {
-            if (queued.has(post)) continue
-            queued.add(post)
-            seenSoon.observe(post)
-        }
-        refresh()
-    }
-
-    let waiting = false
-
-    // Look for new posts once per frame, since the page changes often.
-    new MutationObserver(() => {
-        if (waiting) return
-        waiting = true
-        requestAnimationFrame(() => {
-            waiting = false
-            scanPosts()
-        })
-    }).observe(document.documentElement, { childList: true, subtree: true })
-
-    // Scan again after the settings change, as content.js shows all hidden items then;
-    // watch all posts again, so ones on screen while the rule was off get looked up
-    api.storage.onChanged.addListener((changes) => {
-        if (!changes.settings) return
-        seenSoon.disconnect()
-        queued = new WeakSet()
-        setTimeout(scanPosts, 100)
-    })
-
-    api.storage.local.get("x").then((saved) => {
-        db = { ...db, .../** @type {Partial<typeof db> | undefined} */ (saved.x) }
-
-        // Drop answers too old to use, so the cache does not grow without end
-        const old = Object.keys(db.users).filter((h) => !userOf(h))
-        for (const h of old) delete db.users[h]
-        if (old.length) save()
-        log("loaded", Object.keys(db.users).length, "users, dropped", old.length)
-        scanPosts()
+        refresh,
+        start: cache.loaded,
     })
 })()

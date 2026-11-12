@@ -6,7 +6,8 @@
                 "src/lib/shared.js",
                 "src/lib/text.js",
                 "src/lib/companies.js",
-                "src/lib/match.js"
+                "src/lib/match.js",
+                "src/sites/lookup.js"
             ],
             "rules": { "no-unused-vars": "off" }
         }
