@@ -30,7 +30,19 @@ const RULES = {
             "a.ytp-modern-videowall-still",
         ].join(),
     },
-    // "reddit.com": "shreddit-comment, shreddit-post",
+    "reddit.com": {
+        unit: [
+            "shreddit-post",
+            "shreddit-ad-post",
+            "shreddit-comment",
+            "community-highlight-card",
+            "shreddit-title",
+            '[data-testid="search-post-with-content-preview"]',
+            '[data-testid="search-post-unit"]',
+            '[data-testid="search-sdui-comment-unit"]',
+            '[data-testid="search-community"]',
+        ].join(),
+    },
     "x.com": {
         unit: 'article[data-testid="tweet"],[data-testid="UserCell"]',
         // The label line X adds to a post it translated from Chinese, with its link
@@ -230,7 +242,7 @@ function scanGeneric(root) {
         const full = `${text} ${attrsIn(b, text)}`
         const lang = b.closest("[lang]")?.getAttribute("lang") ?? ""
         if (!blocked(full, lang) && !site?.mark?.test(text)) return
-        hits.push(unitOf(b))
+        hits.push((rule && ruleUnit(el)) || unitOf(b))
     }
 
     // Links to blocked sites, other than the page's own
