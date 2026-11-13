@@ -72,6 +72,17 @@ const RULES = {
         // Titles of dubbed Chinese series start with their genre
         mark: /^\s*(中国(ドラマ|時代劇|映画|アニメ)|華流)/,
     },
+    // Cards of works, users and comments (as in pixiv.js), and the cells of the creator rows
+    // on the requests page, where the guess took a whole row
+    "pixiv.net": {
+        unit: [
+            'li:has(a[href^="/users/"],a[href*="/artworks/"],a[href*="/novel/show.php"])',
+            '[data-ga4-label="thumbnail"]',
+            '[data-ga4-label="work_content"]',
+            "[data-cb-unit]",
+            "ul > div",
+        ].join(),
+    },
     "x.com": {
         unit: 'article[data-testid="tweet"],[data-testid="UserCell"]',
         // The label line X adds to a post it translated from Chinese, with its link

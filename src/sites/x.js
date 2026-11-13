@@ -5,9 +5,6 @@
 ;(() => {
     const POST = 'article[data-testid="tweet"]'
 
-    // A place, or the country of an app store like "China App Store" or "China Android App"
-    const CHINA = /^China( App Store| Android App)?$/i
-
     // Accounts of the Chinese state, its diplomats and media, and its known voices; no lookup
     const ACCOUNTS = new Set(
         [
@@ -230,8 +227,7 @@
         if (ACCOUNTS.has(handle)) return true
         if (!lookupOn()) return false
 
-        const user = fresh(db.users[handle])
-        return Boolean(user && (CHINA.test(user.place) || CHINA.test(user.source ?? "")))
+        return xInChina(fresh(db.users[handle]))
     }
 
     /** Hide the posts whose author is known to be bad. */

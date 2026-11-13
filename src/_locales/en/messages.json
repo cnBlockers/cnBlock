@@ -135,7 +135,7 @@
         "description": "Options check box."
     },
     "rulePixivNote": {
-        "message": "cBlock reads the region on each artist's Pixiv profile and hides the works of artists in China. Many artists leave the region empty. This goes beyond Pixiv's official interfaces, so Pixiv may, in rare cases, restrict accounts that use it.",
+        "message": "For works that the tags and Pixiv's own pages do not settle, cBlock asks Pixiv for the artist's profile (region, text and links). If the artist is based in China, their works, pages and comments are hidden. This goes beyond Pixiv's official interfaces, so Pixiv may, in rare cases, restrict accounts that use it.",
         "description": "Note under the Pixiv check box."
     },
     "ruleNames": {

@@ -189,3 +189,16 @@ function watchCards({ cards, on, ready, near, refresh, start }) {
 
     start.then(look)
 }
+
+// A place, or the country of an app store like "China App Store" or "China Android App"
+const X_CHINA = /^China( App Store| Android App)?$/i
+
+/**
+ * Whether X's answer about an account puts it in China, by its place or the app store it connects
+ * through.
+ *
+ * @param {{ place: string; source?: string } | undefined} user
+ */
+function xInChina(user) {
+    return Boolean(user && (X_CHINA.test(user.place) || X_CHINA.test(user.source ?? "")))
+}

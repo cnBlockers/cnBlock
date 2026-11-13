@@ -143,7 +143,7 @@ const COMPANIES = [
     },
     {
         company: "NetEase",
-        domains: ["netease.com", "163.com", "youdao.com"],
+        domains: ["netease.com", "163.com", "youdao.com", "lofter.com"],
         studios: ["NetEase", "NetEase Games"],
         games: [
             "netease",
@@ -169,6 +169,8 @@ const COMPANIES = [
         social: ["kuaishou"],
     },
     { company: "Weibo", domains: ["weibo.com"], social: ["weibo"] },
+    { company: "Mihuashi", domains: ["mihuashi.com"] },
+    { company: "Afdian", domains: ["afdian.com", "ifdian.net"] },
     { company: "Zhihu", domains: ["zhihu.com"], social: ["zhihu"] },
     { company: "Xiaohongshu", social: ["xiaohongshu", "rednote", "小红书", "小紅書"] },
     { company: "iQIYI", domains: ["iqiyi.com"] },
