@@ -118,8 +118,8 @@ case ${1-} in
         build "$1" && $1
         ;;
     *)
-        # The file header comment, up to its first blank line
-        sed -n '3,/^#$/{s/^# //p;}' "$0" >&2
+        # The file header comment, without its # marks
+        sed -n '3,/^[^#]/{/^#/s/^# \{0,1\}//p;}' "tools/$(basename "$0")" >&2
         exit 1
         ;;
 esac
