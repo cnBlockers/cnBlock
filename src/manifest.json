@@ -26,7 +26,7 @@
         "page": "options/options.html",
         "open_in_tab": true
     },
-    "permissions": ["storage", "activeTab", "contextMenus", "declarativeNetRequest"],
+    "permissions": ["storage", "activeTab", "declarativeNetRequest"],
     "background": {
         "scripts": ["lib/shared.js", "lib/companies.js", "lib/match.js", "background.js"],
         "service_worker": "background.js"

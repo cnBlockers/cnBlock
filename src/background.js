@@ -40,27 +40,8 @@ Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/companies.js", 
         if (area === "local" && changes.settings) syncRules()
     })
 
-    api.runtime.onInstalled.addListener(async (details) => {
+    api.runtime.onInstalled.addListener((details) => {
         syncRules()
-
-        // Check items follow the saved flags, so an update keeps the user's choice
-        const flags = await api.storage.local.get(["debug", "badge"])
-
-        // Toolbar icon context menu
-        api.contextMenus?.create({
-            id: "debug",
-            type: "checkbox",
-            checked: Boolean(flags.debug),
-            title: api.i18n.getMessage("menuHighlight"),
-            contexts: ["action"],
-        })
-        api.contextMenus?.create({
-            id: "badge",
-            type: "checkbox",
-            checked: Boolean(flags.badge ?? true),
-            title: api.i18n.getMessage("menuBadge"),
-            contexts: ["action"],
-        })
 
         // DEBUG only: hard reload tabs to run the content script
         if (Reflect.get(details, "temporary")) {
@@ -68,12 +49,6 @@ Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/companies.js", 
                 tabs.forEach((t) => t.id && api.tabs.reload(t.id, { bypassCache: true }))
             })
         }
-    })
-
-    api.contextMenus?.onClicked.addListener((info) => {
-        if (info.menuItemId === "debug") api.storage.local.set({ debug: Boolean(info.checked) })
-        else if (info.menuItemId === "badge")
-            api.storage.local.set({ badge: Boolean(info.checked) })
     })
 
     // A page reports whether hiding is on there and how many items it hid:

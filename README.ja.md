@@ -28,7 +28,6 @@ X では、X が表示する「アカウントの所在地」または「接続�
 
 - `storage`: サイトごとのオン/オフと表示モード、設定ページの設定を保存します。
 - `activeTab`: ポップアップが現在のタブとそのサイトを調べられるようにします。
-- `contextMenus`: ツールバーアイコンのメニュー「Highlight Blocked」「Show Badge Count」に使います。
 - `declarativeNetRequest`: 指定されたサイトへのアクセスをブロックします。
 
 ## 開発

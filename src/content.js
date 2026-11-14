@@ -7,12 +7,6 @@ let mode = "hide"
 /** @type {Genre[]} */
 let genres = []
 
-// Debug switch from the toolbar menu: outline what would be hidden, on all sites
-let debug = false
-
-// Switch from the toolbar menu: show the hidden count on the icon
-let badge = true
-
 // Per-site rules: the unit to hide around a block, instead of guessing it, optionally the
 // grid cell around a unit (so no empty cell stays), and optionally a text that marks a
 // block to hide whatever its language.
@@ -127,21 +121,21 @@ style.textContent = /*css*/ `
     opacity: 0.75 !important;
     user-select: none !important;
 }
-:root [data-hs=outline] {
+:root [data-hs=mark] {
     outline: 2px dashed red !important;
-    outline-offset: -2px !important;
+    outline-offset: 0 !important;
 }`
 document.documentElement.append(style)
 
 /**
- * Mark the element hidden in the current mode and out of reach of clicks and keys, except outlined
- * ones, which stay usable to inspect.
+ * Mark the element hidden in the current mode and out of reach of clicks and keys, except in Mark
+ * mode, where it stays usable.
  *
  * @param {Element} el
  */
 function hide(el) {
     el.setAttribute("data-hs", mode)
-    el.toggleAttribute("inert", mode !== "outline")
+    el.toggleAttribute("inert", mode !== "mark")
 }
 
 /** @param {Element} el */
@@ -400,7 +394,7 @@ function apply() {
     const was = mode
     genres = settings.names.on ? GENRES.filter((g) => settings.names.genres[g]) : []
     const by = JSON.stringify([settings.traditional, settings.rules, settings.names])
-    mode = debug ? "outline" : siteMode(settings, key)
+    mode = siteMode(settings, key)
     if (on === active && by === basis) {
         if (mode !== was) document.querySelectorAll("[data-hs]").forEach(hide)
         report()
@@ -422,7 +416,7 @@ let shown = -1
 
 /** Tell the background if hiding is on and how many items are hidden, when it changed. */
 function report() {
-    const count = active && badge ? document.querySelectorAll("[data-hs]").length : 0
+    const count = active && settings.badge ? document.querySelectorAll("[data-hs]").length : 0
     if (count === shown) return
     shown = count
     api.runtime.sendMessage({ on: active, count }).catch(() => {})
@@ -430,16 +424,13 @@ function report() {
 
 async function reload() {
     settings = await loadSettings()
-    const flags = await api.storage.local.get(["debug", "badge"])
-    debug = Boolean(flags.debug)
-    badge = Boolean(flags.badge ?? true)
     apply()
 }
 
 apply()
 reload()
 api.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && (changes.settings || changes.debug || changes.badge)) reload()
+    if (area === "local" && changes.settings) reload()
 })
 
 /** @type {Set<Element>} */

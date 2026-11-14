@@ -154,6 +154,10 @@
                 color: #4fb55a;
             }
 
+            [data-mode="mark"] {
+                color: #d9a23c;
+            }
+
             .row {
                 display: flex;
                 align-items: center;
@@ -223,8 +227,15 @@
         <main>
             <h1>cBlock</h1>
 
-            <section>
-                <label><input id="on" type="checkbox" /><span data-i18n="optOn"></span></label>
+            <section class="rules">
+                <label>
+                    <input id="on" type="checkbox" />
+                    <span data-i18n="optOn"></span>
+                </label>
+                <label>
+                    <input id="badge" type="checkbox" />
+                    <span data-i18n="optBadge"></span>
+                </label>
             </section>
 
             <section>
@@ -237,6 +248,10 @@
                     <label>
                         <input type="radio" name="mode" value="blur" />
                         <span data-i18n="modeBlur"></span>
+                    </label>
+                    <label>
+                        <input type="radio" name="mode" value="mark" />
+                        <span data-i18n="modeMark"></span>
                     </label>
                     <label>
                         <input type="radio" name="mode" value="empty" />

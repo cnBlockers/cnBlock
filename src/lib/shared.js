@@ -1,4 +1,4 @@
-/** @typedef {"hide" | "blur" | "empty" | "outline"} Mode */
+/** @typedef {"hide" | "blur" | "mark" | "empty"} Mode */
 /**
  * What to hide or block: Chinese text, pages of and links to China-linked sites, and posts on X by
  * accounts based in China, and works on Pixiv by artists based in China.
@@ -13,8 +13,9 @@
  */
 /**
  * Saved settings: on for all sites, the sites turned off (`sites`, always false), the modes of
- * single sites, the default mode, whether Traditional Chinese shows, the rules, and the names of
- * China-linked products to hide: a master switch and the genres under it.
+ * single sites, the default mode, whether Traditional Chinese shows, the rules, the names of
+ * China-linked products to hide (a master switch and the genres under it), and whether the toolbar
+ * icon shows the hidden count.
  *
  * @typedef {{
  *     on: boolean
@@ -24,6 +25,7 @@
  *     traditional: boolean
  *     rules: Rules
  *     names: { on: boolean; genres: Genres }
+ *     badge: boolean
  * }} Settings
  */
 
@@ -59,6 +61,7 @@ const DEFAULTS = {
             companies: true,
         },
     },
+    badge: true,
 }
 
 /** Loads saved settings, filled with defaults, also for rules added later. */

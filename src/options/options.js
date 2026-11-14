@@ -1,5 +1,6 @@
 ;(async () => {
     const on = /** @type {HTMLInputElement} */ (document.getElementById("on"))
+    const badge = /** @type {HTMLInputElement} */ (document.getElementById("badge"))
     const mode = /** @type {HTMLFieldSetElement} */ (document.getElementById("mode"))
     const rules = /** @type {NodeListOf<HTMLInputElement>} */ (
         document.querySelectorAll("[data-rule]")
@@ -14,7 +15,7 @@
     const settings = await loadSettings()
 
     /** @type {Mode[]} */
-    const MODES = ["hide", "blur", "empty"]
+    const MODES = ["hide", "blur", "mark", "empty"]
 
     /** Localized text for a key in `_locales`. */
     const t = (/** @type {string} */ key, /** @type {string} */ sub = "") =>
@@ -51,6 +52,7 @@
 
     function render() {
         on.checked = settings.on
+        badge.checked = settings.badge
         for (const r of mode.querySelectorAll("input")) r.checked = r.value === settings.mode
         for (const check of rules) check.checked = settings.rules[ruleOf(check)]
         traditional.checked = settings.traditional
@@ -215,6 +217,11 @@
 
         on.addEventListener("change", () => {
             settings.on = on.checked
+            save()
+        })
+
+        badge.addEventListener("change", () => {
+            settings.badge = badge.checked
             save()
         })
 

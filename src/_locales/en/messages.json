@@ -3,14 +3,6 @@
         "message": "Hides Chinese-language text on any site, and products from China-based brands and sellers.",
         "description": "Extension description in the store and the add-on manager."
     },
-    "menuHighlight": {
-        "message": "Highlight Blocked",
-        "description": "Toolbar icon menu check item: outline hidden items instead of hiding them."
-    },
-    "menuBadge": {
-        "message": "Show Badge Count",
-        "description": "Toolbar icon menu check item: show the number of hidden items on the icon."
-    },
     "modeHide": {
         "message": "Hide",
         "description": "Popup button: hide blocked items."
@@ -23,6 +15,10 @@
         "message": "Empty",
         "description": "Popup button: leave blank space where blocked items were."
     },
+    "modeMark": {
+        "message": "Mark",
+        "description": "Popup button: outline blocked items."
+    },
     "tipHide": {
         "message": "Hide blocked items",
         "description": "Tooltip of the Hide button."
@@ -34,6 +30,10 @@
     "tipEmpty": {
         "message": "Show blank space",
         "description": "Tooltip of the Empty button."
+    },
+    "tipMark": {
+        "message": "Outline blocked items",
+        "description": "Tooltip of the Mark button."
     },
     "tipReset": {
         "message": "Reset this site to default",
@@ -89,6 +89,10 @@
     "optOn": {
         "message": "Turn on cBlock",
         "description": "Options check box: turn cBlock on or off for all sites."
+    },
+    "optBadge": {
+        "message": "Show the hidden count on the toolbar icon",
+        "description": "Options check box: show the number of hidden items on the icon."
     },
     "optMode": {
         "message": "Default mode",
@@ -202,7 +206,7 @@
         "description": "Options heading of the list of sites with a mode of their own."
     },
     "optModesNote": {
-        "message": "Choose `hide`, `blur` or `empty` for each site. A site that is not listed uses the default mode. Listed sites stay on even if their parent site is turned off.",
+        "message": "Choose `hide`, `blur`, `mark` or `empty` for each site. A site that is not listed uses the default mode. Listed sites stay on even if their parent site is turned off.",
         "description": "Note under the heading of the mode list."
     },
     "optModePlaceholder": {
@@ -210,7 +214,7 @@
         "description": "Placeholder of an empty mode list box."
     },
     "optBadMode": {
-        "message": "Line $LINE$: enter a site and a mode (`hide`, `blur` or `empty`), like `example.com blur`",
+        "message": "Line $LINE$: enter a site and a mode (`hide`, `blur`, `mark` or `empty`), like `example.com blur`",
         "description": "Error when a mode line is bad. $LINE$ is its number.",
         "placeholders": {
             "line": { "content": "$1", "example": "3" }

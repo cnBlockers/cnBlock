@@ -2,12 +2,6 @@
     "extDescription": {
         "message": "あらゆるサイトで中国語のテキストと、中国に拠点を置くブランドや販売元の商品を非表示にします。"
     },
-    "menuHighlight": {
-        "message": "ブロックした項目を強調表示"
-    },
-    "menuBadge": {
-        "message": "バッジ数を表示"
-    },
     "modeHide": {
         "message": "非表示"
     },
@@ -17,6 +11,9 @@
     "modeEmpty": {
         "message": "空白"
     },
+    "modeMark": {
+        "message": "マーク"
+    },
     "tipHide": {
         "message": "ブロックした項目を非表示にする"
     },
@@ -25,6 +22,9 @@
     },
     "tipEmpty": {
         "message": "ブロックした項目を空白にする"
+    },
+    "tipMark": {
+        "message": "ブロックした項目を枠で囲む"
     },
     "tipReset": {
         "message": "このサイトをデフォルトに戻す"
@@ -67,6 +67,9 @@
     },
     "optOn": {
         "message": "cBlockをオンにする"
+    },
+    "optBadge": {
+        "message": "非表示にした数をツールバーアイコンに表示"
     },
     "optMode": {
         "message": "デフォルトの表示方法"
@@ -153,13 +156,13 @@
         "message": "サイトごとの表示方法"
     },
     "optModesNote": {
-        "message": "表示方法は `hide`（非表示）、`blur`（ぼかし）、`empty`（空白）から選びます。一覧にないサイトは、デフォルトの表示方法を使います。親サイトをオフにしていても、一覧のサイトはオンのままです。"
+        "message": "表示方法は `hide`（非表示）、`blur`（ぼかし）、`mark`（マーク）、`empty`（空白）から選びます。一覧にないサイトは、デフォルトの表示方法を使います。親サイトをオフにしていても、一覧のサイトはオンのままです。"
     },
     "optModePlaceholder": {
         "message": "1行にサイトと表示方法（例: example.com blur）"
     },
     "optBadMode": {
-        "message": "$LINE$ 行目: `example.com blur` のように、サイトと表示方法（`hide`、`blur`、`empty`）を入力してください",
+        "message": "$LINE$ 行目: `example.com blur` のように、サイトと表示方法（`hide`、`blur`、`mark`、`empty`）を入力してください",
         "placeholders": {
             "line": { "content": "$1", "example": "3" }
         }
