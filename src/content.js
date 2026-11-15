@@ -8,12 +8,24 @@ let mode = "hide"
 let genres = []
 
 // Per-site rules: the unit to hide around a block, instead of guessing it, optionally the
-// grid cell around a unit (so no empty cell stays), and optionally a text that marks a
-// block to hide whatever its language.
-/** @type {{ unit: string; outer?: string; mark?: RegExp }} */
+// grid cell around a unit (so no empty cell stays), the next sibling that hides with a unit,
+// and a text that marks a block to hide whatever its language.
+/** @typedef {{ unit: string; outer?: string; next?: string; mark?: RegExp }} Rule */
+/** @type {Rule} */
 const GOOGLE = { unit: "div.MjjYud,[data-news-cluster-id],div.ivg-i" }
 
-/** @type {Record<string, { unit: string; outer?: string; mark?: RegExp }>} */
+// Search results, ranking items, item cards and carousel slides; item pages are shop-made
+const RAKUTEN = {
+    unit: [
+        ".searchresultitem",
+        ".rnkRanking_top3box",
+        ".rnkRanking_after4box",
+        '[class*="item-card--"]',
+        ".slick-slide",
+    ].join(),
+}
+
+/** @type {Record<string, Rule>} */
 const RULES = {
     "google.com": GOOGLE,
     "google.co.jp": GOOGLE,
@@ -77,6 +89,33 @@ const RULES = {
             "ul > div",
         ].join(),
     },
+    // Paragraphs, list items, cells, figures and headings; the guess took whole sections
+    // and the language popup
+    "wikipedia.org": {
+        unit: "p,li,td,th,dt,dd,figure,blockquote,caption,.mw-heading,.thumb,.gallerybox",
+    },
+    // A comment with its replies, a reply or a list item; else the block, like a paragraph
+    "news.yahoo.co.jp": { unit: "li" },
+    // Search results, repo cards, comments and list rows, but not lists inside a comment
+    "github.com": {
+        unit: [
+            '[data-testid="results-list"] > div',
+            "article:not(.markdown-body)",
+            '[data-testid="issue-body"]',
+            ".react-issue-comment",
+            "li:not(.markdown-body li)",
+        ].join(),
+    },
+    // A story row with the info row under it, a comment row, or a story or comment page's head
+    "news.ycombinator.com": {
+        unit: "table.fatitem,tr.athing:not(.fatitem tr)",
+        next: "tr:not(.athing)",
+    },
+    // Search results, stories and comments alike; a long comment made the guess take a paragraph
+    "hn.algolia.com": { unit: "article" },
+    "www.rakuten.co.jp": RAKUTEN,
+    "search.rakuten.co.jp": RAKUTEN,
+    "ranking.rakuten.co.jp": RAKUTEN,
     "x.com": {
         unit: 'article[data-testid="tweet"],[data-testid="UserCell"]',
         // The label line X adds to a post it translated from Chinese, with its link
@@ -102,26 +141,35 @@ let seen = new WeakSet()
 // Units the scan hid; the site scripts hide theirs on their own
 let own = new WeakSet()
 
+/**
+ * Elements hidden in a mode, with the sibling that hides with each.
+ *
+ * @param {Mode} m
+ */
+const hiddenIn = (m) =>
+    `:root [data-hs=${m}]` + (site?.next ? `, :root [data-hs=${m}] + ${site.next}` : "")
+
 const style = document.createElement("style")
 // The :root prefix beats a page rule like ".card { display: flex !important }"
 // Hidden table cells only go blank, so the table keeps its layout
 style.textContent = /*css*/ `
-:root [data-hs=hide] {
+${hiddenIn("hide")} {
     display: none !important
 }
 :root td[data-hs=hide], :root th[data-hs=hide] {
     display: table-cell !important;
     visibility: hidden !important;
 }
-:root [data-hs=empty] {
+${hiddenIn("empty")} {
     visibility: hidden !important;
 }
-:root [data-hs=blur] {
+${hiddenIn("blur")} {
     filter: blur(11px) !important;
     opacity: 0.75 !important;
     user-select: none !important;
+    pointer-events: none !important;
 }
-:root [data-hs=mark] {
+${hiddenIn("mark")} {
     outline: 2px dashed red !important;
     outline-offset: 0 !important;
 }`
@@ -256,8 +304,10 @@ function unitOf(b) {
     return rule ? (ruleUnit(b) ?? b) : (cardOf(b) ?? itemOf(b) ?? b)
 }
 
-// Text the scan never reads: already hidden, editable or code.
-const SKIP = "[data-hs],input,textarea,[contenteditable],script,style,code,pre"
+// Text the scan never reads: already hidden, not shown, editable or code, and the text drawn
+// over GitHub's search boxes.
+const SKIP =
+    "[data-hs],head,input,textarea,[contenteditable],script,style,code,pre,.styled-input-container"
 
 /**
  * The unit to hide for a link: its rule unit or card, else the link with the wrappers around it
@@ -292,7 +342,10 @@ function scanGeneric(root) {
      * @param {Element} el
      */
     function check(el) {
-        const b = blockOf(el)
+        let b = blockOf(el)
+        // A unit inside the block, like an inline list item, is judged on its own
+        const inner = rule && el.closest(rule)
+        if (inner && b.contains(inner)) b = inner
         if (judged.has(b)) return
         judged.add(b)
 
