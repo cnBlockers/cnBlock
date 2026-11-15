@@ -55,6 +55,7 @@
         badge.checked = settings.badge
         for (const r of mode.querySelectorAll("input")) r.checked = r.value === settings.mode
         for (const check of rules) check.checked = settings.rules[ruleOf(check)]
+        for (const [name, check] of lookups) check.checked = settings.lookups[name]
         traditional.checked = settings.traditional
         traditional.disabled = !settings.rules.text
         namesOn.checked = settings.names.on
@@ -67,6 +68,71 @@
     function save() {
         api.storage.local.set({ settings })
         render()
+    }
+
+    // Lookups that call a site's private API, so their note warns about the account
+    /** @type {Set<Lookup>} */
+    const PRIVATE_APIS = new Set(["x", "pixiv"])
+
+    const lookupList = /** @type {HTMLElement} */ (document.getElementById("lookups"))
+    const lookupRow = /** @type {HTMLTemplateElement} */ (document.getElementById("lookup"))
+
+    /**
+     * Adds the switch of a site lookup to the list, made from the template.
+     *
+     * @param {Lookup} name
+     */
+    function lookupSwitch(name) {
+        const row = /** @type {DocumentFragment} */ (lookupRow.content.cloneNode(true))
+        const check = /** @type {HTMLInputElement} */ (row.querySelector("input"))
+        fill(/** @type {Element} */ (row.querySelector("span")), t(`lookup_${name}`))
+        fill(/** @type {Element} */ (row.querySelector("small")), t(`lookup_${name}Asks`))
+        const note = /** @type {Element} */ (row.querySelector("p"))
+        fill(note, t(`lookup_${name}Note`))
+        if (PRIVATE_APIS.has(name)) {
+            const risk = document.createElement("span")
+            risk.className = "risk"
+            fill(risk, t("lookupRisk"))
+            note.append(risk)
+        }
+        check.addEventListener("change", () => {
+            settings.lookups[name] = check.checked
+            save()
+        })
+        lookupList.append(row)
+        return /** @type {const} */ ([name, check])
+    }
+
+    const lookups = LOOKUPS.map(lookupSwitch)
+
+    /** Hides each check box's note behind an info button, in one row with its label. */
+    function infoButtons() {
+        const notes = /** @type {NodeListOf<HTMLElement>} */ (
+            document.querySelectorAll("label + .note")
+        )
+        for (const note of notes) {
+            const label = /** @type {HTMLLabelElement} */ (note.previousElementSibling)
+            const button = document.createElement("button")
+            button.type = "button"
+            button.className = "info"
+            button.textContent = "i"
+            button.ariaLabel = t("optInfo", label.querySelector("span")?.textContent ?? "")
+            button.ariaExpanded = "false"
+
+            // The note also shows as a tooltip; read it while shown to keep its line breaks
+            button.title = note.innerText
+            button.addEventListener("click", () => {
+                note.hidden = !note.hidden
+                button.ariaExpanded = String(!note.hidden)
+            })
+            note.hidden = true
+
+            // A button may not sit inside a label, so both go in a row
+            const row = document.createElement("div")
+            row.className = "check"
+            label.before(row)
+            row.append(label, button)
+        }
     }
 
     /**
@@ -214,6 +280,7 @@
         for (const e of document.querySelectorAll("[data-i18n]")) {
             fill(e, t(/** @type {string} */ (e.getAttribute("data-i18n"))))
         }
+        infoButtons()
 
         on.addEventListener("change", () => {
             settings.on = on.checked

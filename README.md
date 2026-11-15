@@ -19,12 +19,9 @@ also hide products from sellers whose registered address or phone number is in C
 Steam, games by China-based studios. These ask the site itself, so they are off by default.
 
 On X, it can hide posts by accounts whose location or app store, as X shows them, is China.
-This uses X's non-public API, so it is off by default. This goes beyond X's
-official interfaces, so X may, in rare cases, restrict accounts that use it.
-
-On Pixiv, it can hide works by artists whose profile region is China. This
-uses Pixiv's non-public API, so it is off by default and may, in rare cases, get accounts
-restricted.
+On Pixiv, it can hide works by artists whose profile region is China. Both are off by default.
+They go beyond the site's official interfaces, so the site may restrict accounts that use
+them. Use them at your own risk.
 
 It also blocks pages of China-linked sites (every `.cn` host and about 100 named sites) and
 hides links to them.

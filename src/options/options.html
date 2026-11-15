@@ -213,6 +213,45 @@
                 margin-left: 24px;
             }
 
+            /* A check box with a note shares a row with a round info button for the note */
+            .check {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .info {
+                flex: none;
+                width: 16px;
+                height: 16px;
+                padding: 0;
+                border: 1px solid currentColor;
+                border-radius: 50%;
+                background: none;
+                font-size: 11px;
+                font-weight: 600;
+                line-height: 14px;
+                opacity: 0.6;
+            }
+
+            .info:hover:enabled,
+            .info[aria-expanded="true"] {
+                background: none;
+                opacity: 1;
+            }
+
+            /* The account warning of a lookup, on its own line in the note */
+            .risk {
+                display: block;
+                margin-top: 4px;
+            }
+
+            /* What a lookup asks the site for, after its site name */
+            .lookup small {
+                font-size: 13px;
+                opacity: 0.7;
+            }
+
             #genres {
                 margin-top: 12px;
             }
@@ -325,35 +364,23 @@
                         </label>
                         <p class="note" data-i18n="ruleLinksNote"></p>
                     </div>
-                    <div>
-                        <label>
-                            <input type="checkbox" data-rule="amazon" />
-                            <span data-i18n="ruleAmazon"></span>
-                        </label>
-                        <p class="note" data-i18n="ruleAmazonNote"></p>
-                    </div>
-                    <div>
-                        <label>
-                            <input type="checkbox" data-rule="steam" />
-                            <span data-i18n="ruleSteam"></span>
-                        </label>
-                        <p class="note" data-i18n="ruleSteamNote"></p>
-                    </div>
-                    <div>
-                        <label>
-                            <input type="checkbox" data-rule="accounts" />
-                            <span data-i18n="ruleAccounts"></span>
-                        </label>
-                        <p class="note" data-i18n="ruleAccountsNote"></p>
-                    </div>
-                    <div>
-                        <label>
-                            <input type="checkbox" data-rule="pixiv" />
-                            <span data-i18n="rulePixiv"></span>
-                        </label>
-                        <p class="note" data-i18n="rulePixivNote"></p>
-                    </div>
                 </div>
+            </section>
+
+            <section>
+                <h2 data-i18n="optLookups"></h2>
+                <p class="note" data-i18n="optLookupsNote"></p>
+                <div id="lookups" class="rules"></div>
+                <template id="lookup">
+                    <div>
+                        <label class="lookup">
+                            <input type="checkbox" />
+                            <span></span>
+                            <small></small>
+                        </label>
+                        <p class="note"></p>
+                    </div>
+                </template>
             </section>
 
             <section>

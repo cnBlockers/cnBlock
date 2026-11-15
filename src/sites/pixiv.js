@@ -116,8 +116,7 @@
     let pageLookup = ""
     const OWN_ANSWER = 3000
 
-    // Only our own profile requests have a switch; what Pixiv's answers give is always used
-    const lookupOn = () => active && settings.rules.pixiv
+    const lookupOn = () => mayLookUp("pixiv")
 
     /**
      * A cached profile, if fresh and judged by the current checks.

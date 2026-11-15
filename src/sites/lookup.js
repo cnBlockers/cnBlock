@@ -1,5 +1,13 @@
 // What the site scripts share: a cache of answers, a queue of lookups and a watch for cards.
 
+/**
+ * Whether our own requests may run for a site lookup on this page. What the page itself gives, and
+ * cached answers, are used either way.
+ *
+ * @param {Lookup} name
+ */
+const mayLookUp = (name) => active && settings.lookups[name]
+
 // Cached answers stay valid this long (ms).
 const KEEP = 30 * 24 * 3600 * 1000
 

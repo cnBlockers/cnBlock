@@ -1,24 +1,20 @@
 /** @typedef {"hide" | "blur" | "mark" | "empty"} Mode */
 /**
- * What to hide or block: Chinese text, pages of and links to China-linked sites, and the lookups
- * that ask a site about items on the page: Amazon sellers, Steam studios, X accounts and Pixiv
- * artists.
+ * What to hide or block: Chinese text, and pages of and links to China-linked sites.
  *
- * @typedef {{
- *     text: boolean
- *     domains: boolean
- *     links: boolean
- *     amazon: boolean
- *     steam: boolean
- *     accounts: boolean
- *     pixiv: boolean
- * }} Rules
+ * @typedef {{ text: boolean; domains: boolean; links: boolean }} Rules
  */
+
+// Sites a site script may ask about items on the page; each has its own switch
+const LOOKUPS = /** @type {const} */ (["amazon", "steam", "x", "pixiv"])
+
+/** @typedef {(typeof LOOKUPS)[number]} Lookup */
+
 /**
  * Saved settings: on for all sites, the sites turned off (`sites`, always false), the modes of
- * single sites, the default mode, whether Traditional Chinese shows, the rules, the names of
- * China-linked products to hide (a master switch and the genres under it), and whether the toolbar
- * icon shows the hidden count.
+ * single sites, the default mode, whether Traditional Chinese shows, the rules, the site lookups,
+ * the names of China-linked products to hide (a master switch and the genres under it), and whether
+ * the toolbar icon shows the hidden count.
  *
  * @typedef {{
  *     on: boolean
@@ -27,6 +23,7 @@
  *     mode: Mode
  *     traditional: boolean
  *     rules: Rules
+ *     lookups: Record<Lookup, boolean>
  *     names: { on: boolean; genres: Genres }
  *     badge: boolean
  * }} Settings
@@ -50,16 +47,11 @@ const DEFAULTS = {
     modes: {},
     mode: "hide",
     traditional: false,
-    // Lookups are off until asked for, since they send ids from the page to the site
-    rules: {
-        text: true,
-        domains: true,
-        links: true,
-        amazon: false,
-        steam: false,
-        accounts: false,
-        pixiv: false,
-    },
+    rules: { text: true, domains: true, links: true },
+    // Off until asked for, since they send ids from the page to the site
+    lookups: /** @type {Record<Lookup, boolean>} */ (
+        Object.fromEntries(LOOKUPS.map((name) => [name, false]))
+    ),
     // Off until asked for, since a name hides anything that mentions it
     names: {
         on: false,
@@ -85,6 +77,7 @@ async function loadSettings() {
         ...fresh,
         ...settings,
         rules: { ...fresh.rules, ...settings?.rules },
+        lookups: { ...fresh.lookups, ...settings?.lookups },
         names: {
             ...fresh.names,
             ...settings?.names,

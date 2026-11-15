@@ -126,37 +126,72 @@
         "message": "China-linked sites are sites of companies founded in China or run mainly from there, and every site under China's country domain.",
         "description": "Note under the links check box, for both rules above."
     },
-    "ruleAmazon": {
-        "message": "Products on Amazon by sellers based in China",
-        "description": "Options check box."
+    "optInfo": {
+        "message": "About $NAME$",
+        "description": "Screen reader label of the round info button that shows a check box's note. $NAME$ is the check box label.",
+        "placeholders": {
+            "name": { "content": "$1", "example": "Amazon" }
+        }
     },
-    "ruleAmazonNote": {
-        "message": "For products whose title names no China-based brand, cBlock asks Amazon for the seller's page (address, phone and name). If the seller is based in China, the product is hidden.",
-        "description": "Note under the Amazon check box."
+    "optLookups": {
+        "message": "Site lookups",
+        "description": "Options heading of the switches that ask a site about items on its pages."
     },
-    "ruleSteam": {
-        "message": "Games on Steam by studios based in China",
-        "description": "Options check box."
+    "optLookupsNote": {
+        "message": "When on, cBlock asks the site you are on for details like a seller's address or an author's location, to judge more accurately.",
+        "description": "Note under the Site lookups heading."
     },
-    "ruleSteamNote": {
-        "message": "For game cards, cBlock asks Steam for the game's developer and publisher. If either is a China-based studio, the game is hidden. A game's own page needs no request.",
-        "description": "Note under the Steam check box."
+    "lookupRisk": {
+        "message": "This goes beyond the site's official interfaces, so the site may restrict accounts that use it. Use it at your own risk.",
+        "description": "Warning added to the notes of lookups that use a site's private API (X, Pixiv)."
     },
-    "ruleAccounts": {
-        "message": "Posts on X by accounts based in China",
-        "description": "Options check box."
+    "lookup_amazon": {
+        "message": "Amazon",
+        "description": "Options check box: the site name."
     },
-    "ruleAccountsNote": {
-        "message": "For posts in Chinese characters that other rules let through, cBlock asks X where the author is based and which app store they connect through, as X shows on the profile. If either is China, the author's posts are hidden. This goes beyond X's official interfaces, so X may, in rare cases, restrict accounts that use it.",
-        "description": "Note under the X accounts check box."
+    "lookup_amazonAsks": {
+        "message": "Seller's address, phone and name",
+        "description": "What the check box asks the site for, after its name."
     },
-    "rulePixiv": {
-        "message": "Works on Pixiv by artists based in China",
-        "description": "Options check box."
+    "lookup_amazonNote": {
+        "message": "Hides products by sellers based in China.",
+        "description": "Note behind the info button: what the check box hides."
     },
-    "rulePixivNote": {
-        "message": "For works that the tags and Pixiv's own pages do not settle, cBlock asks Pixiv for the artist's profile (region, text and links). If the artist is based in China, their works, pages and comments are hidden. This goes beyond Pixiv's official interfaces, so Pixiv may, in rare cases, restrict accounts that use it.",
-        "description": "Note under the Pixiv check box."
+    "lookup_steam": {
+        "message": "Steam",
+        "description": "Options check box: the site name."
+    },
+    "lookup_steamAsks": {
+        "message": "Game's developer and publisher",
+        "description": "What the check box asks the site for, after its name."
+    },
+    "lookup_steamNote": {
+        "message": "Hides games by studios based in China.",
+        "description": "Note behind the info button: what the check box hides."
+    },
+    "lookup_x": {
+        "message": "X",
+        "description": "Options check box: the site name."
+    },
+    "lookup_xAsks": {
+        "message": "Author's account location and app store",
+        "description": "What the check box asks the site for, after its name."
+    },
+    "lookup_xNote": {
+        "message": "Hides posts by accounts based in China.",
+        "description": "Note behind the info button: what the check box hides."
+    },
+    "lookup_pixiv": {
+        "message": "Pixiv",
+        "description": "Options check box: the site name."
+    },
+    "lookup_pixivAsks": {
+        "message": "Artist's profile",
+        "description": "What the check box asks the site for, after its name."
+    },
+    "lookup_pixivNote": {
+        "message": "Hides works by artists based in China.",
+        "description": "Note behind the info button: what the check box hides."
     },
     "ruleNames": {
         "message": "Names of China-linked products",

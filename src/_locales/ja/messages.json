@@ -95,29 +95,56 @@
     "ruleLinksNote": {
         "message": "中国系サイトは、中国で創業した、または主に中国から運営されている企業のサイトと、中国の国別ドメインのすべてのサイトです。"
     },
-    "ruleAmazon": {
-        "message": "中国を拠点とする出品者の Amazon の商品"
+    "optInfo": {
+        "message": "$NAME$ の説明",
+        "placeholders": {
+            "name": { "content": "$1", "example": "Amazon" }
+        }
     },
-    "ruleAmazonNote": {
-        "message": "タイトルに中国系ブランドの名前がない商品について、出品者のページ（住所、電話番号、名前）を Amazon に問い合わせます。中国を拠点とする出品者なら、その商品を非表示にします。"
+    "optLookups": {
+        "message": "サイトへの問い合わせ"
     },
-    "ruleSteam": {
-        "message": "中国を拠点とするスタジオの Steam のゲーム"
+    "optLookupsNote": {
+        "message": "オンにすると、出品者の住所や投稿者の所在地を表示中のサイトに問い合わせて、より正確に判別します。"
     },
-    "ruleSteamNote": {
-        "message": "ゲームのカードについて、開発元とパブリッシャーを Steam に問い合わせます。どちらかが中国を拠点とするスタジオなら、そのゲームを非表示にします。ゲーム自体のページでは問い合わせません。"
+    "lookupRisk": {
+        "message": "公式の方法の範囲外で動くため、アカウントが制限される可能性があります。自己責任でお使いください。"
     },
-    "ruleAccounts": {
-        "message": "中国を拠点とするアカウントの X の投稿"
+    "lookup_amazon": {
+        "message": "Amazon"
     },
-    "ruleAccountsNote": {
-        "message": "ほかのルールで非表示にならなかった漢字だけの投稿について、X がプロフィールに表示する投稿者の「アカウントの所在地」と「接続元」を X に問い合わせます。どちらかが中国なら、その投稿者の投稿を非表示にします。X の公式の方法の範囲外で動くため、まれにアカウントが制限されることがあります。"
+    "lookup_amazonAsks": {
+        "message": "出品者の住所、電話番号、名前"
     },
-    "rulePixiv": {
-        "message": "中国を拠点とするユーザーの pixiv の作品"
+    "lookup_amazonNote": {
+        "message": "中国を拠点とする出品者の商品を非表示にします。"
     },
-    "rulePixivNote": {
-        "message": "タグや pixiv のページ自体が読み込む情報で判定できなかった作品について、作者のプロフィール（地域、自己紹介、リンク）を pixiv に問い合わせます。中国を拠点とする作者なら、その作者の作品、ページ、コメントを非表示にします。pixiv の公式の方法の範囲外で動くため、まれにアカウントが制限されることがあります。"
+    "lookup_steam": {
+        "message": "Steam"
+    },
+    "lookup_steamAsks": {
+        "message": "ゲームの開発元とパブリッシャー"
+    },
+    "lookup_steamNote": {
+        "message": "中国を拠点とするスタジオのゲームを非表示にします。"
+    },
+    "lookup_x": {
+        "message": "X"
+    },
+    "lookup_xAsks": {
+        "message": "投稿者のアカウントの所在地と接続元"
+    },
+    "lookup_xNote": {
+        "message": "中国を拠点とするアカウントの投稿を非表示にします。"
+    },
+    "lookup_pixiv": {
+        "message": "pixiv"
+    },
+    "lookup_pixivAsks": {
+        "message": "作者のプロフィール"
+    },
+    "lookup_pixivNote": {
+        "message": "中国を拠点とするユーザーの作品を非表示にします。"
     },
     "ruleNames": {
         "message": "中国系の製品などの名前"

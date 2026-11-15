@@ -101,7 +101,7 @@
     let stopped = false
 
     /** Whether lookups and their hiding are on. */
-    const lookupOn = () => active && settings.rules.accounts && !stopped
+    const lookupOn = () => mayLookUp("x") && !stopped
 
     /**
      * The author's handle of a post, lowercase, from the first link in its name line.
