@@ -126,6 +126,22 @@
         "message": "China-linked sites are sites of companies founded in China or run mainly from there, and every site under China's country domain.",
         "description": "Note under the links check box, for both rules above."
     },
+    "ruleAmazon": {
+        "message": "Products on Amazon by sellers based in China",
+        "description": "Options check box."
+    },
+    "ruleAmazonNote": {
+        "message": "For products whose title names no China-based brand, cBlock asks Amazon for the seller's page (address, phone and name). If the seller is based in China, the product is hidden.",
+        "description": "Note under the Amazon check box."
+    },
+    "ruleSteam": {
+        "message": "Games on Steam by studios based in China",
+        "description": "Options check box."
+    },
+    "ruleSteamNote": {
+        "message": "For game cards, cBlock asks Steam for the game's developer and publisher. If either is a China-based studio, the game is hidden. A game's own page needs no request.",
+        "description": "Note under the Steam check box."
+    },
     "ruleAccounts": {
         "message": "Posts on X by accounts based in China",
         "description": "Options check box."

@@ -1,5 +1,6 @@
 // Hides Steam games whose developer or publisher is a China-based studio.
-// Steam shows no developer on its cards, so each game's names are fetched once and cached.
+// Steam shows no developer on its cards, so with the steam rule on, each game's names are
+// fetched once and cached.
 ;(() => {
     // Cards: most carry the app id; the newer front page sections are a link with a picture,
     // or a linkless slot in a scroller, whose app id is only in the picture's address.
@@ -27,6 +28,9 @@
 
     // Cards whose game is by a blocked studio.
     const bad = new WeakSet()
+
+    // Only our own requests have a switch; game pages and cached games are always used
+    const lookupOn = () => active && settings.rules.steam
 
     /**
      * The app id of a card, from its attribute, link or picture; empty for bundles.
@@ -111,7 +115,7 @@
 
     const queue = lookupQueue({
         run: judge,
-        on: () => active,
+        on: lookupOn,
         parallel: PARALLEL,
         pause: PAUSE,
         log,
@@ -123,7 +127,7 @@
         on: () => active,
         // Bundles have no app id, and a card inside another card is skipped
         ready: (card) => Boolean(idOf(card)) && !card.parentElement?.closest(CARD),
-        near: queue.add,
+        near: (card) => lookupOn() && queue.add(card),
         refresh,
         start: cache.loaded,
     })

@@ -1,6 +1,7 @@
 // Hides Amazon products (search results, carousels, deals, product pages) made by
 // China-based brands or sold by sellers based in China.
-// The seller details are read from the seller page and cached in storage.local.
+// With the amazon rule on, seller details are read from the seller page and cached in
+// storage.local.
 ;(() => {
     // What to hide: a search result, a carousel, category or deals page card, or a product page.
     const CARD = [
@@ -48,6 +49,9 @@
 
     // Cards whose seller is in a blocked country.
     const bad = new WeakSet()
+
+    // Only our own requests have a switch; brands and cached sellers are always used
+    const lookupOn = () => active && settings.rules.amazon
 
     /**
      * Fetch a page of this site and parse it; fails if Amazon asks for a captcha.
@@ -266,7 +270,7 @@
     // A captcha fails a lookup, which pauses them all
     const queue = lookupQueue({
         run: judge,
-        on: () => active,
+        on: lookupOn,
         parallel: PARALLEL,
         pause: PAUSE,
         log,
@@ -302,7 +306,7 @@
         on: () => active,
         ready,
         near(card) {
-            if (!bad.has(card)) queue.add(card)
+            if (lookupOn() && !bad.has(card)) queue.add(card)
         },
         refresh,
         start: cache.loaded,

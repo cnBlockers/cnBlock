@@ -1,12 +1,15 @@
 /** @typedef {"hide" | "blur" | "mark" | "empty"} Mode */
 /**
- * What to hide or block: Chinese text, pages of and links to China-linked sites, and posts on X by
- * accounts based in China, and works on Pixiv by artists based in China.
+ * What to hide or block: Chinese text, pages of and links to China-linked sites, and the lookups
+ * that ask a site about items on the page: Amazon sellers, Steam studios, X accounts and Pixiv
+ * artists.
  *
  * @typedef {{
  *     text: boolean
  *     domains: boolean
  *     links: boolean
+ *     amazon: boolean
+ *     steam: boolean
  *     accounts: boolean
  *     pixiv: boolean
  * }} Rules
@@ -47,8 +50,16 @@ const DEFAULTS = {
     modes: {},
     mode: "hide",
     traditional: false,
-    // Off until asked for, since they call non-public web APIs of X and Pixiv
-    rules: { text: true, domains: true, links: true, accounts: false, pixiv: false },
+    // Lookups are off until asked for, since they send ids from the page to the site
+    rules: {
+        text: true,
+        domains: true,
+        links: true,
+        amazon: false,
+        steam: false,
+        accounts: false,
+        pixiv: false,
+    },
     // Off until asked for, since a name hides anything that mentions it
     names: {
         on: false,

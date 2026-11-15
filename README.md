@@ -14,8 +14,9 @@ uses (Simplified: in GB2312 but not in Big5 or Japanese; Traditional: in common 
 GB2312) tells them apart; text with signs of both, or none, counts as Simplified. Traditional
 text from Hong Kong, Macau and some sites in China shows too.
 
-On supported shopping sites, it also hides products from China-based brands and from sellers
-whose registered address or phone number is in China.
+On supported shopping sites, it also hides products from China-based brands. On Amazon, it can
+also hide products from sellers whose registered address or phone number is in China, and on
+Steam, games by China-based studios. These ask the site itself, so they are off by default.
 
 On X, it can hide posts by accounts whose location or app store, as X shows them, is China.
 This uses X's non-public API, so it is off by default. This goes beyond X's
