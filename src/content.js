@@ -1,7 +1,7 @@
 // Whether to hide Chinese on this site right now, and how.
 let active = false
 /** @type {Mode} */
-let mode = "hide"
+let mode = "blur"
 
 // The genres of names to hide, from the settings
 /** @type {Genre[]} */

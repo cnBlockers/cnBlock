@@ -45,7 +45,7 @@ const DEFAULTS = {
     on: true,
     sites: {},
     modes: {},
-    mode: "hide",
+    mode: "blur",
     traditional: false,
     rules: { text: true, domains: true, links: true },
     // Off until asked for, since they send ids from the page to the site
