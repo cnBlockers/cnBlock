@@ -1,36 +1,25 @@
 # cBlock
 
-[日本語](README.ja.md)
+English | [日本語](README.ja.md)
 
-A browser extension that hides Chinese elements.
+cBlock is a browser extension that hides China-related elements on any site.<br>
+For how to use and set it up, see the [docs](https://cbauth.github.io/).
 
-More specifically, it hides text that has kanji (`Unified_Ideograph`) outside JIS X 0208, JIS X
-0212 and Shift_JIS, or Chinese-leaning words, or many rare kanji. Text with kana is kept, unless
-a kana-free part of it has two such kanji. This is a guess from characters and words, so some
-Japanese text, such as names with rare kanji, can be hidden by mistake.
+## Install
 
-The Options page can show Traditional Chinese and hide only Simplified. A char only one script
-uses (Simplified: in GB2312 but not in Big5 or Japanese; Traditional: in common Big5 but not in
-GB2312) tells them apart; text with signs of both, or none, counts as Simplified. Traditional
-text from Hong Kong, Macau and some sites in China shows too.
-
-On supported shopping sites, it also hides products from China-based brands. On Amazon, it can
-also hide products from sellers whose registered address or phone number is in China, and on
-Steam, games by China-based studios. These ask the site itself, so they are off by default.
-
-On X, it can hide posts by accounts whose location or app store, as X shows them, is China.
-On Pixiv, it can hide works by artists whose profile region is China. Both are off by default.
-They go beyond the site's official interfaces, so the site may restrict accounts that use
-them. Use them at your own risk.
-
-It also blocks pages of China-linked sites (every `.cn` host and about 100 named sites) and
-hides links to them.
+| Browser     | URL                                                                                           |
+| ----------- | --------------------------------------------------------------------------------------------- |
+| **Chrome**  | [Chrome Web Store](https://chromewebstore.google.com/detail/oondbgdckgnijklignemhffjlkioodgp) |
+| **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/cblock/)                           |
 
 ## Permissions
 
-- `storage`: store the settings: the per-site switch and mode, and the Options page.
-- `activeTab`: let the popup find the current tab and its site.
-- `declarativeNetRequest`: block access to listed sites.
+| Permission                  | Use                                                      |
+| --------------------------- | -------------------------------------------------------- |
+| `storage`                   | Stores cBlock's settings and the results of site lookups |
+| `activeTab`                 | Lets the popup find the current tab and its site         |
+| `declarativeNetRequest`     | Blocks access to China-linked sites                      |
+| `http://*/*`, `https://*/*` | Finds and hides China-related elements on every site     |
 
 ## Development
 
