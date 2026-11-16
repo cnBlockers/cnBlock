@@ -1,38 +1,38 @@
 {
     "extDescription": {
-        "message": "Hides Chinese-language text on any site, and products from China-based brands and sellers.",
+        "message": "Hides China-related elements on any site.",
         "description": "Extension description in the store and the add-on manager."
     },
     "modeHide": {
         "message": "Hide",
-        "description": "Popup button: hide blocked items."
+        "description": "Popup button: hide blocked elements."
     },
     "modeBlur": {
         "message": "Blur",
-        "description": "Popup button: blur blocked items."
+        "description": "Popup button: blur blocked elements."
     },
     "modeEmpty": {
         "message": "Empty",
-        "description": "Popup button: leave blank space where blocked items were."
+        "description": "Popup button: leave blank space where blocked elements were."
     },
     "modeMark": {
         "message": "Mark",
-        "description": "Popup button: outline blocked items."
+        "description": "Popup button: outline blocked elements."
     },
     "tipHide": {
-        "message": "Hide blocked items",
+        "message": "Hide blocked elements",
         "description": "Tooltip of the Hide button."
     },
     "tipBlur": {
-        "message": "Blur blocked items",
+        "message": "Blur blocked elements",
         "description": "Tooltip of the Blur button."
     },
     "tipEmpty": {
-        "message": "Show blank space",
+        "message": "Leave blocked elements blank",
         "description": "Tooltip of the Empty button."
     },
     "tipMark": {
-        "message": "Outline blocked items",
+        "message": "Outline blocked elements with a dashed line",
         "description": "Tooltip of the Mark button."
     },
     "tipReset": {
@@ -44,19 +44,19 @@
         "description": "Tooltip of the thin bar above the mode that is the global default."
     },
     "tipSetDefault": {
-        "message": "Use $MODE$ as default for all sites",
+        "message": "Use “$MODE$” as default for all sites",
         "description": "Tooltip of the thin bar above a mode button. $MODE$ is the mode name.",
         "placeholders": {
             "mode": { "content": "$1", "example": "Hide" }
         }
     },
     "tipTurnOn": {
-        "message": "Turn on for this site",
-        "description": "Tooltip of the power button while cBlock is off here."
+        "message": "Enable on this site",
+        "description": "Tooltip of the power button while this site's own switch is off."
     },
     "tipTurnOff": {
-        "message": "Turn off for this site",
-        "description": "Tooltip of the power button while cBlock is on here."
+        "message": "Disable on this site",
+        "description": "Tooltip of the power button while this site's own switch is on."
     },
     "tipMaster": {
         "message": "Shift-click to enable or disable on all sites",
@@ -67,16 +67,16 @@
         "description": "Popup status on pages cBlock cannot run on, like browser pages."
     },
     "statusOn": {
-        "message": "cBlock is on",
+        "message": "cBlock is enabled",
         "description": "Popup status when hiding is on for this site."
     },
     "statusOff": {
-        "message": "cBlock is off",
+        "message": "cBlock is disabled",
         "description": "Popup status when hiding is off for this site."
     },
     "statusAllOff": {
-        "message": "cBlock is off on all sites",
-        "description": "Popup status when cBlock is switched off for all sites in Options."
+        "message": "cBlock is disabled on all sites",
+        "description": "Popup status when cBlock is off for all sites, by Shift-click or in Options."
     },
     "options": {
         "message": "Options",
@@ -87,23 +87,23 @@
         "description": "Title of the Options page."
     },
     "optOn": {
-        "message": "Turn on cBlock",
+        "message": "Enable cBlock",
         "description": "Options check box: turn cBlock on or off for all sites."
     },
     "optBadge": {
         "message": "Show the hidden count on the toolbar icon",
-        "description": "Options check box: show the number of hidden items on the icon."
+        "description": "Options check box: show the number of hidden elements on the icon."
     },
     "optMode": {
         "message": "Default mode",
-        "description": "Options heading: how blocked items look on sites without a mode of their own."
+        "description": "Options heading: how blocked elements look on sites without a mode of their own."
     },
     "optTraditional": {
         "message": "Show Traditional Chinese",
         "description": "Options check box."
     },
     "optTraditionalNote": {
-        "message": "Hides only Simplified. Traditional text from Hong Kong, Macau and some sites in China also shows.",
+        "message": "Hides only Simplified Chinese.",
         "description": "Note under the Show Traditional Chinese check box."
     },
     "optRules": {
@@ -127,7 +127,7 @@
         "description": "Options check box."
     },
     "ruleLinksNote": {
-        "message": "China-linked sites are sites of companies founded in China or run mainly from there, and every site under China's country domain.",
+        "message": "China-linked sites are sites of companies founded or based in China, and sites whose domain ends in `.cn`.",
         "description": "Note under the links check box, for both rules above."
     },
     "optInfo": {
@@ -142,12 +142,12 @@
         "description": "Options heading of the switches that ask a site about items on its pages."
     },
     "optLookupsNote": {
-        "message": "When on, cBlock asks the site you are on for details like a seller's address or an author's location, to judge more accurately.",
+        "message": "When enabled, cBlock asks the site you are on about sellers, developers, authors and more, to judge more accurately whether they are based in China.",
         "description": "Note under the Site lookups heading."
     },
     "lookupRisk": {
-        "message": "This goes beyond the site's official interfaces, so the site may restrict accounts that use it. Use it at your own risk.",
-        "description": "Warning added to the notes of lookups that use a site's private API (X, Pixiv)."
+        "message": "This uses a private API, so the site may restrict your account. Use it at your own risk.",
+        "description": "Warning added to the notes of lookups that use a site's private API (X, pixiv)."
     },
     "lookup_amazon": {
         "message": "Amazon",
@@ -186,7 +186,7 @@
         "description": "Note behind the info button: what the check box hides."
     },
     "lookup_pixiv": {
-        "message": "Pixiv",
+        "message": "pixiv",
         "description": "Options check box: the site name."
     },
     "lookup_pixivAsks": {
@@ -198,11 +198,11 @@
         "description": "Note behind the info button: what the check box hides."
     },
     "ruleNames": {
-        "message": "Names of China-linked products",
+        "message": "Names of China-linked companies and products",
         "description": "Options label above the genre check boxes."
     },
     "ruleNamesNote": {
-        "message": "Hides anything that mentions a name tied to China, on every site. Pick the genres to hide.",
+        "message": "Hides elements that mention a China-linked company or product.",
         "description": "Note under the names label."
     },
     "ruleElectronics": {
@@ -234,7 +234,7 @@
         "description": "Options button: turns all the genre check boxes on, or off if all are on."
     },
     "optOffSites": {
-        "message": "Sites to turn off",
+        "message": "Sites to disable",
         "description": "Options heading of the list of sites where cBlock is off."
     },
     "optOffSitesNote": {
@@ -265,7 +265,7 @@
         "description": "Options heading of the list of sites with a mode of their own."
     },
     "optModesNote": {
-        "message": "Choose `hide`, `blur`, `mark` or `empty` for each site. A site that is not listed uses the default mode. Listed sites stay on even if their parent site is turned off.",
+        "message": "Choose `hide`, `blur`, `mark` or `empty` for each site. A site that is not listed uses the default mode. cBlock runs on listed sites even if it is disabled on their parent domain.",
         "description": "Note under the heading of the mode list."
     },
     "optModePlaceholder": {
