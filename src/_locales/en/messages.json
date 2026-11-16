@@ -58,6 +58,10 @@
         "message": "Turn off for this site",
         "description": "Tooltip of the power button while cBlock is on here."
     },
+    "tipMaster": {
+        "message": "Shift-click to enable or disable on all sites",
+        "description": "Second line of the power button's tooltip."
+    },
     "statusUnavailable": {
         "message": "Not available on this page",
         "description": "Popup status on pages cBlock cannot run on, like browser pages."
@@ -73,10 +77,6 @@
     "statusAllOff": {
         "message": "cBlock is off on all sites",
         "description": "Popup status when cBlock is switched off for all sites in Options."
-    },
-    "tipTurnOnAll": {
-        "message": "Turn on for all sites",
-        "description": "Tooltip of the power button while cBlock is off for all sites."
     },
     "options": {
         "message": "Options",

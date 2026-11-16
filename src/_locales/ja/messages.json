@@ -44,6 +44,9 @@
     "tipTurnOff": {
         "message": "このサイトでオフにする"
     },
+    "tipMaster": {
+        "message": "Shift+クリックで全サイトの有効・無効を切り替え"
+    },
     "statusUnavailable": {
         "message": "このページでは利用できません"
     },
@@ -55,9 +58,6 @@
     },
     "statusAllOff": {
         "message": "すべてのサイトでオフです"
-    },
-    "tipTurnOnAll": {
-        "message": "すべてのサイトでオンにする"
     },
     "options": {
         "message": "設定"

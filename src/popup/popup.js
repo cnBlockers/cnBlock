@@ -22,8 +22,12 @@
     }
     options.textContent = t("options")
 
+    /** Whether the site's own switch is on, whatever the master switch says. */
+    const localOn = () => key !== null && siteOn({ ...settings, on: true }, key)
+
     function render() {
-        const hiding = key !== null && siteOn(settings, key)
+        const local = localOn()
+        const hiding = settings.on && local
         host.textContent = key ?? "cBlock"
         modes.disabled = !key
         const own = key !== null && modeHost(settings, key) !== undefined
@@ -41,25 +45,23 @@
             else b.title = t(`tip${cap(/** @type {string} */ (mode))}`)
         }
         on.disabled = !key
-        on.ariaPressed = String(hiding)
-        on.title = on.ariaLabel = t(
-            !settings.on ? "tipTurnOnAll" : hiding ? "tipTurnOff" : "tipTurnOn",
-        )
+        on.ariaPressed = String(local)
+        on.title = on.ariaLabel = `${t(local ? "tipTurnOff" : "tipTurnOn")}\n${t("tipMaster")}`
         kiji.src = `../icons/popup-${hiding ? "on" : "off"}.svg`
         const state = !key ? "Unavailable" : !settings.on ? "AllOff" : hiding ? "On" : "Off"
         status.textContent = t(`status${state}`)
     }
 
-    // While off on all sites, the button turns cBlock back on everywhere
-    on.addEventListener("click", () => {
+    // Shift-click switches all sites; a plain click only this site, even while all are off
+    on.addEventListener("click", (e) => {
         if (!key) return
-        if (!settings.on) settings.on = true
-        else if (siteOn(settings, key)) settings.sites[key] = false
+        if (e.shiftKey) settings.on = !settings.on
+        else if (localOn()) settings.sites[key] = false
         else {
             delete settings.sites[key]
 
             // Under a turned-off parent, a mode line keeps the site on
-            if (!siteOn(settings, key)) settings.modes[key] = siteMode(settings, key)
+            if (!localOn()) settings.modes[key] = siteMode(settings, key)
         }
         api.storage.local.set({ settings })
         render()
