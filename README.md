@@ -2,8 +2,8 @@
 
 English | [日本語](README.ja.md)
 
-cBlock is a browser extension that hides China-related elements on any site.<br>
-For how to use and set it up, see the [docs](https://cbauth.github.io/).
+cBlock is a browser extension that hides China-related elements on any site.<br> For how to use and
+set it up, see the [docs](https://cbauth.github.io/).
 
 ## Install
 
