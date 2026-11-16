@@ -86,6 +86,9 @@
     "ruleText": {
         "message": "中国語のテキスト"
     },
+    "ruleTextNote": {
+        "message": "中国語のテキストを含む投稿や記事などを非表示にします。"
+    },
     "ruleDomains": {
         "message": "中国系サイトのページをブロック"
     },
@@ -175,6 +178,9 @@
     },
     "optOffSites": {
         "message": "オフにするサイト"
+    },
+    "optOffSitesNote": {
+        "message": "`example.com` と入力すると、`www.example.com` も無効になります。"
     },
     "optSitePlaceholder": {
         "message": "1行につき1サイト（例: example.com）"

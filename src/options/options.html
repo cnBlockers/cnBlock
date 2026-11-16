@@ -302,10 +302,13 @@
             <section>
                 <h2 data-i18n="optRules"></h2>
                 <div class="rules">
-                    <label>
-                        <input type="checkbox" data-rule="text" />
-                        <span data-i18n="ruleText"></span>
-                    </label>
+                    <div>
+                        <label>
+                            <input type="checkbox" data-rule="text" />
+                            <span data-i18n="ruleText"></span>
+                        </label>
+                        <p class="note" data-i18n="ruleTextNote"></p>
+                    </div>
                     <div class="sub">
                         <label>
                             <input id="traditional" type="checkbox" />
@@ -400,6 +403,7 @@
 
             <section>
                 <h2 data-i18n="optOffSites"></h2>
+                <p class="note" data-i18n="optOffSitesNote"></p>
                 <form id="off" novalidate>
                     <textarea rows="5" autocomplete="off" spellcheck="false"></textarea>
                     <div class="row">

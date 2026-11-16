@@ -114,6 +114,10 @@
         "message": "Chinese text",
         "description": "Options check box: hide Chinese text on any site."
     },
+    "ruleTextNote": {
+        "message": "Hides posts, articles and other elements with Chinese text.",
+        "description": "Note under the Chinese text check box."
+    },
     "ruleDomains": {
         "message": "Block pages of China-linked sites",
         "description": "Options check box."
@@ -232,6 +236,10 @@
     "optOffSites": {
         "message": "Sites to turn off",
         "description": "Options heading of the list of sites where cBlock is off."
+    },
+    "optOffSitesNote": {
+        "message": "Entering `example.com` also disables `www.example.com`.",
+        "description": "Note under the heading of the site list."
     },
     "optSitePlaceholder": {
         "message": "One site per line, like example.com",
