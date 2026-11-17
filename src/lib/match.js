@@ -144,14 +144,16 @@ function isStudio(names) {
     return names.some((n) => STUDIO_KEYS.has(studioKey(n)))
 }
 
-// Every host under the `cn` top-level domain counts too, so none are listed
-const BLOCKED_DOMAINS = new Set(COMPANIES.flatMap((c) => c.domains ?? []))
+// China's top-level domains (cn, 中国 and 中國), whose every host counts
+const CN_TLDS = ["cn", "xn--fiqs8s", "xn--fiqz9s"]
+
+const BLOCKED_DOMAINS = new Set([...CN_TLDS, ...COMPANIES.flatMap((c) => c.domains ?? [])])
 
 /**
- * Whether a host is under `cn` or is a listed site or a subdomain of one.
+ * Whether a host is under a China top-level domain, or is a listed site or under one.
  *
  * @param {string} host
  */
 function isBlockedHost(host) {
-    return host.endsWith(".cn") || withParents(host).some((h) => BLOCKED_DOMAINS.has(h))
+    return withParents(host).some((h) => BLOCKED_DOMAINS.has(h))
 }

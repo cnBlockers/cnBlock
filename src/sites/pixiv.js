@@ -91,8 +91,8 @@
         xUsers = usersIn(saved.x)
         refresh()
     })
-    api.storage.onChanged.addListener((changes) => {
-        if (!changes.x) return
+    api.storage.onChanged.addListener((changes, area) => {
+        if (area !== "local" || !changes.x) return
         xUsers = usersIn(changes.x.newValue)
         refresh()
     })

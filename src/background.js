@@ -2,8 +2,6 @@
 Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/companies.js", "lib/match.js")
 
 ;(() => {
-    const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)
-
     const TYPES = /** @type {chrome.declarativeNetRequest.ResourceType[]} */ ([
         "main_frame",
         "sub_frame",
@@ -20,19 +18,12 @@ Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/companies.js", 
                 action: { type: "block" },
                 condition: { requestDomains: [...BLOCKED_DOMAINS], resourceTypes: TYPES },
             },
-            {
-                id: 2,
-                action: { type: "block" },
-                condition: {
-                    regexFilter: String.raw`^https?://[^/?#]*\.cn([:/?#]|$)`,
-                    resourceTypes: TYPES,
-                },
-            },
         ]
         const live = on && pick.domains ? rules : []
 
+        const old = await api.declarativeNetRequest.getDynamicRules()
         await api.declarativeNetRequest
-            .updateDynamicRules({ removeRuleIds: [1, 2], addRules: live })
+            .updateDynamicRules({ removeRuleIds: old.map((r) => r.id), addRules: live })
             .catch((e) => console.error("[cBlock] rules failed:", e, live))
     }
 

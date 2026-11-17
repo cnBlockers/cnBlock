@@ -9,6 +9,7 @@ if (target === "chrome") {
     delete manifest.browser_specific_settings
     delete manifest.background.scripts
 } else {
+    delete manifest.minimum_chrome_version
     delete manifest.background.service_worker
 }
 

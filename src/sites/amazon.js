@@ -78,12 +78,13 @@
 
         // The offers panel is far smaller than the product page and has the main offer.
         const doc = await page(`/gp/product/ajax/aodAjaxMain/ref=aod_ext?asin=${asin}&pc=dp`)
-        const link = doc.querySelector('#aod-pinned-offer a[href*="seller="]')
-        const href = link?.getAttribute("href") ?? ""
+        const offer = doc.querySelector("#aod-pinned-offer")
+        const href = offer?.querySelector('a[href*="seller="]')?.getAttribute("href") ?? ""
         const id = new URL(href, location.origin).searchParams.get("seller") ?? ""
 
+        // A panel with no main offer says nothing about the seller, so it is not cached
         log("seller of", asin, "is", id || "(none)")
-        db.asins[asin] = { id, t: Date.now() }
+        if (offer) db.asins[asin] = { id, t: Date.now() }
         return id
     }
 

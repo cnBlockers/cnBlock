@@ -118,8 +118,8 @@ const RULES = {
     "ranking.rakuten.co.jp": RAKUTEN,
     "x.com": {
         unit: 'article[data-testid="tweet"],[data-testid="UserCell"]',
-        // The label line X adds to a post it translated from Chinese, with its link
-        mark: /^\s*中国語からの翻訳\s*原文を表示\s*$|^\s*Translated from Chinese\b/,
+        // The label X adds to a post translated from Chinese (English may be a lone node)
+        mark: /^\s*(中国語からの翻訳\s*原文を表示|Translated from Chinese(\s*Show original)?)\s*$/,
     },
 }
 
@@ -263,7 +263,7 @@ function itemOf(b) {
 }
 
 // Attributes whose values get rendered, like image alt, tooltips and accessible names.
-const ATTRS = ["aria-label", "aria-description", "alt", "title", "placeholder"]
+const ATTRS = ["aria-label", "aria-description", "alt", "title"]
 const ATTR_SEL = ATTRS.map((a) => `[${a}]`).join(",")
 
 /** @param {Element} e */
@@ -469,8 +469,12 @@ let shown = -1
 
 /** Tell the background if hiding is on and how many items are hidden, when it changed. */
 function report() {
-    const count = active && settings.badge ? document.querySelectorAll("[data-hs]").length : 0
-    if (count === shown) return
+    // An item hidden inside a hidden one is not counted again
+    const items = "[data-hs]:not([data-hs] [data-hs])"
+    const count = active && settings.badge ? document.querySelectorAll(items).length : 0
+
+    // A tab still open after cBlock reloaded can no longer reach the background
+    if (count === shown || !api.runtime?.id) return
     shown = count
     api.runtime.sendMessage({ on: active, count }).catch(() => {})
 }

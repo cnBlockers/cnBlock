@@ -154,10 +154,11 @@
         const csrf = /(?:^|;\s*)ct0=([^;]+)/.exec(document.cookie)?.[1]
         if (!csrf) throw new Error("not signed in")
 
-        // Read once per page; on failure read again at the next try
+        // Read once per page; on failure read a fresh page at the next try
         keys ??= readKeys(stale).catch((e) => {
             keys = undefined
             stopped = stale
+            stale = true
             throw e
         })
         const { bearer, id } = await keys
@@ -225,9 +226,9 @@
     function bad(post) {
         const handle = authorOf(post)
         if (ACCOUNTS.has(handle)) return true
-        if (!lookupOn()) return false
 
-        return xInChina(fresh(db.users[handle]))
+        // Saved answers count only while the lookup switch is on
+        return mayLookUp("x") && xInChina(fresh(db.users[handle]))
     }
 
     /** Hide the posts whose author is known to be bad. */

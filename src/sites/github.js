@@ -32,6 +32,10 @@
         return lines.filter(chinese).length * 2 > lines.length
     }
 
+    // The last README judged, with its text length and verdict, so it is judged once
+    /** @type {{ readme?: Element; size?: number; bad?: boolean }} */
+    let last = {}
+
     /** Whether this page's own text is Chinese. */
     function badPage() {
         const title = document.title
@@ -42,7 +46,13 @@
         if (!about) return false
         if (about[1] && chinese(about[1])) return true
         const readme = document.querySelector("article.markdown-body")
-        return Boolean(readme && chineseReadme(readme))
+        if (!readme) return false
+
+        const size = readme.textContent?.length
+        if (last.readme !== readme || last.size !== size) {
+            last = { readme, size, bad: chineseReadme(readme) }
+        }
+        return Boolean(last.bad)
     }
 
     function refresh() {
@@ -71,9 +81,10 @@
     }).observe(document.documentElement, { childList: true, subtree: true })
 
     // content.js shows all hidden items when the settings change
-    api.storage.onChanged.addListener((changes) => {
-        if (!changes.settings) return
+    api.storage.onChanged.addListener((changes, area) => {
+        if (area !== "local" || !changes.settings) return
         hidden = null
+        last = {}
         setTimeout(refresh, 100)
     })
 })()

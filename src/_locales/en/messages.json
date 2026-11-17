@@ -127,7 +127,7 @@
         "description": "Options check box."
     },
     "ruleLinksNote": {
-        "message": "China-linked sites are sites of companies founded or based in China, and sites whose domain ends in `.cn`.",
+        "message": "China-linked sites are sites of companies founded or based in China, and sites whose domain ends in `.cn`, `.中国` or `.中國`.",
         "description": "Note under the links check box, for both rules above."
     },
     "optInfo": {
@@ -178,7 +178,7 @@
         "description": "Options check box: the site name."
     },
     "lookup_xAsks": {
-        "message": "Author's account location and app store",
+        "message": "Author's account location and connection source",
         "description": "What the check box asks the site for, after its name."
     },
     "lookup_xNote": {

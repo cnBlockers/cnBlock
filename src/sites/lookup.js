@@ -11,6 +11,9 @@ const mayLookUp = (name) => active && settings.lookups[name]
 // Cached answers stay valid this long (ms).
 const KEEP = 30 * 24 * 3600 * 1000
 
+// A lookup that failed this many times is dropped, so it does not hold up the rest
+const TRIES = 3
+
 /**
  * A cached answer, if still fresh.
  *
@@ -43,7 +46,9 @@ function lookupCache(name, db) {
         for (const table of Object.keys(db)) Object.assign(db[table], tables?.[table])
     }
 
-    api.storage.onChanged.addListener((changes) => merge(changes[name]?.newValue))
+    api.storage.onChanged.addListener((changes, area) => {
+        if (area === "local") merge(changes[name]?.newValue)
+    })
 
     const loaded = api.storage.local.get(name).then((saved) => {
         merge(saved[name])
@@ -63,7 +68,7 @@ function lookupCache(name, db) {
 
 /**
  * Runs lookups a few at a time while `on`. A failed one goes back to the front, and all wait
- * `pause` ms before the next try.
+ * `pause` ms before the next try; one that failed `TRIES` times is dropped.
  *
  * @template T
  * @param {{
@@ -81,6 +86,8 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
     const todo = []
     /** @type {Set<T>} */
     const busy = new Set()
+    /** @type {Map<T, number>} */
+    const fails = new Map()
     let pausedUntil = 0
     let nextAt = 0
     let timer = 0
@@ -99,11 +106,18 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
             const item = /** @type {T} */ (todo.shift())
             busy.add(item)
             run(item)
-                .catch((e) => {
-                    log("failed", e)
-                    todo.unshift(item)
-                    pausedUntil = Math.max(pausedUntil, Date.now() + pause)
-                })
+                .then(
+                    () => fails.delete(item),
+                    (e) => {
+                        log("failed", e)
+                        const n = (fails.get(item) ?? 0) + 1
+                        if (n < TRIES) {
+                            fails.set(item, n)
+                            todo.unshift(item)
+                        } else fails.delete(item)
+                        pausedUntil = Math.max(pausedUntil, Date.now() + pause)
+                    },
+                )
                 .finally(() => {
                     busy.delete(item)
                     pump()
@@ -188,8 +202,8 @@ function watchCards({ cards, on, ready, near, refresh, start }) {
         })
     }).observe(document.documentElement, { childList: true, subtree: true })
 
-    api.storage.onChanged.addListener((changes) => {
-        if (!changes.settings) return
+    api.storage.onChanged.addListener((changes, area) => {
+        if (area !== "local" || !changes.settings) return
         seenSoon.disconnect()
         known = new WeakSet()
         setTimeout(look, 100)
