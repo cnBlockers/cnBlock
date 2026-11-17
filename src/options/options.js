@@ -1,4 +1,5 @@
 ;(async () => {
+    const version = /** @type {HTMLElement} */ (document.getElementById("version"))
     const on = /** @type {HTMLInputElement} */ (document.getElementById("on"))
     const badge = /** @type {HTMLInputElement} */ (document.getElementById("badge"))
     const mode = /** @type {HTMLFieldSetElement} */ (document.getElementById("mode"))
@@ -277,6 +278,7 @@
     function main() {
         document.documentElement.lang = api.i18n.getUILanguage()
         document.title = t("optTitle")
+        version.textContent = `v${api.runtime.getManifest().version}`
         for (const e of document.querySelectorAll("[data-i18n]")) {
             fill(e, t(/** @type {string} */ (e.getAttribute("data-i18n"))))
         }

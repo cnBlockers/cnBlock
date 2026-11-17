@@ -5,6 +5,7 @@
     const modes = /** @type {HTMLFieldSetElement} */ (document.getElementById("modes"))
     const status = /** @type {HTMLDivElement} */ (document.getElementById("status"))
     const options = /** @type {HTMLButtonElement} */ (document.getElementById("options"))
+    const version = /** @type {HTMLDivElement} */ (document.getElementById("version"))
 
     const [tab] = await api.tabs.query({ active: true, currentWindow: true })
     const key = siteOf(tab?.url)
@@ -21,6 +22,7 @@
         b.textContent = t(`mode${cap(/** @type {string} */ (b.dataset.mode))}`)
     }
     options.textContent = t("options")
+    version.textContent = `v${api.runtime.getManifest().version}`
 
     /** Whether the site's own switch is on, whatever the master switch says. */
     const localOn = () => key !== null && siteOn({ ...settings, on: true }, key)

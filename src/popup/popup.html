@@ -11,6 +11,7 @@
             }
 
             body {
+                position: relative;
                 width: 320px;
                 margin: 0;
                 background: var(--bg);
@@ -153,6 +154,15 @@
                 cursor: pointer;
             }
 
+            #version {
+                position: absolute;
+                right: 10px;
+                bottom: 12px;
+                font-size: 11px;
+                opacity: 0.4;
+                pointer-events: none;
+            }
+
             #options:hover {
                 opacity: 1;
             }
@@ -191,6 +201,7 @@
             </fieldset>
             <button id="options" type="button"></button>
         </main>
+        <div id="version"></div>
 
         <script src="../lib/shared.js"></script>
         <script src="popup.js"></script>
