@@ -2,41 +2,32 @@
     "extDescription": {
         "message": "あらゆるWebサイトで中国に関するコンテンツを非表示にします。"
     },
+    "statusOn": {
+        "message": "cBlockはオンです"
+    },
+    "statusOff": {
+        "message": "cBlockはオフです"
+    },
+    "statusAllOff": {
+        "message": "cBlockはすべてのWebサイトでオフです"
+    },
+    "statusUnavailable": {
+        "message": "このページでは利用できません"
+    },
     "modeHide": {
         "message": "非表示"
     },
     "modeBlur": {
         "message": "ぼかし"
     },
-    "modeEmpty": {
-        "message": "空白"
-    },
     "modeMark": {
         "message": "マーク"
     },
-    "tipHide": {
-        "message": "ブロックした項目を非表示にする"
+    "modeEmpty": {
+        "message": "空白"
     },
-    "tipBlur": {
-        "message": "ブロックした項目をぼかす"
-    },
-    "tipEmpty": {
-        "message": "ブロックした項目を空白にする"
-    },
-    "tipMark": {
-        "message": "ブロックした項目を点線の枠で囲む"
-    },
-    "tipReset": {
-        "message": "このWebサイトをデフォルトに戻す"
-    },
-    "tipDefault": {
-        "message": "すべてのWebサイトのデフォルト"
-    },
-    "tipSetDefault": {
-        "message": "“$MODE$”をすべてのWebサイトのデフォルトにする",
-        "placeholders": {
-            "mode": { "content": "$1", "example": "非表示" }
-        }
+    "options": {
+        "message": "設定"
     },
     "tipTurnOn": {
         "message": "このWebサイトでオンにする"
@@ -47,20 +38,29 @@
     "tipMaster": {
         "message": "Shiftキーを押しながらクリックすると、すべてのWebサイトでオン/オフを切り替えます"
     },
-    "statusUnavailable": {
-        "message": "このページでは利用できません"
+    "tipDefault": {
+        "message": "すべてのWebサイトのデフォルト"
     },
-    "statusOn": {
-        "message": "cBlockはオンです"
+    "tipSetDefault": {
+        "message": "“$MODE$”をすべてのWebサイトのデフォルトにする",
+        "placeholders": {
+            "mode": { "content": "$1", "example": "非表示" }
+        }
     },
-    "statusOff": {
-        "message": "cBlockはオフです"
+    "tipHide": {
+        "message": "ブロックした項目を非表示にする"
     },
-    "statusAllOff": {
-        "message": "cBlockはすべてのWebサイトでオフです"
+    "tipBlur": {
+        "message": "ブロックした項目をぼかす"
     },
-    "options": {
-        "message": "設定"
+    "tipMark": {
+        "message": "ブロックした項目を点線の枠で囲む"
+    },
+    "tipEmpty": {
+        "message": "ブロックした項目を空白にする"
+    },
+    "tipReset": {
+        "message": "このWebサイトをデフォルトに戻す"
     },
     "optTitle": {
         "message": "cBlockの設定"
@@ -74,12 +74,6 @@
     "optMode": {
         "message": "デフォルトの表示方法"
     },
-    "optTraditional": {
-        "message": "繁体字の中国語を表示"
-    },
-    "optTraditionalNote": {
-        "message": "簡体字だけを非表示にします。"
-    },
     "optRules": {
         "message": "非表示にするもの"
     },
@@ -89,65 +83,11 @@
     "ruleTextNote": {
         "message": "中国語のテキストを含む投稿や記事などを非表示にします。"
     },
-    "ruleDomains": {
-        "message": "中国系Webサイトのページをブロック"
+    "optTraditional": {
+        "message": "繁体字の中国語を表示"
     },
-    "ruleLinks": {
-        "message": "中国系Webサイトへのリンク"
-    },
-    "ruleLinksNote": {
-        "message": "中国系Webサイトとは、中国で創業した企業や中国を拠点とする企業のWebサイトと `.cn`、`.中国`、または `.中國` ドメインのWebサイトです。"
-    },
-    "optInfo": {
-        "message": "$NAME$の説明",
-        "placeholders": {
-            "name": { "content": "$1", "example": "Amazon" }
-        }
-    },
-    "optLookups": {
-        "message": "Webサイトへの問い合わせ"
-    },
-    "optLookupsNote": {
-        "message": "オンにすると、出品者、開発元、投稿者などについて表示中のWebサイトに問い合わせ、中国を拠点としているかどうかをより正確に判定します。"
-    },
-    "lookupRisk": {
-        "message": "非公開のAPIを使用するため、アカウントが制限される場合があります。自己責任でご利用ください。"
-    },
-    "lookup_amazon": {
-        "message": "Amazon"
-    },
-    "lookup_amazonAsks": {
-        "message": "出品者の住所、電話番号、および名前"
-    },
-    "lookup_amazonNote": {
-        "message": "中国を拠点とする出品者の商品を非表示にします。"
-    },
-    "lookup_steam": {
-        "message": "Steam"
-    },
-    "lookup_steamAsks": {
-        "message": "ゲームの開発元とパブリッシャー"
-    },
-    "lookup_steamNote": {
-        "message": "中国を拠点とするスタジオのゲームを非表示にします。"
-    },
-    "lookup_x": {
-        "message": "X"
-    },
-    "lookup_xAsks": {
-        "message": "投稿者のアカウントの所在地と接続元"
-    },
-    "lookup_xNote": {
-        "message": "中国を拠点とするアカウントのポストを非表示にします。"
-    },
-    "lookup_pixiv": {
-        "message": "pixiv"
-    },
-    "lookup_pixivAsks": {
-        "message": "作者のプロフィール"
-    },
-    "lookup_pixivNote": {
-        "message": "中国を拠点とする作者の作品を非表示にします。"
+    "optTraditionalNote": {
+        "message": "簡体字だけを非表示にします。"
     },
     "ruleNames": {
         "message": "中国系の企業や製品の名前"
@@ -176,26 +116,59 @@
     "optToggleAll": {
         "message": "すべて切り替え"
     },
-    "optOffSites": {
-        "message": "オフにするWebサイト"
+    "ruleDomains": {
+        "message": "中国系Webサイトのページをブロック"
     },
-    "optOffSitesNote": {
-        "message": "`example.com` と入力すると、`www.example.com` でもオフになります。"
+    "ruleLinks": {
+        "message": "中国系Webサイトへのリンク"
     },
-    "optSitePlaceholder": {
-        "message": "1行に1つずつWebサイトを入力（例: example.com）"
+    "ruleLinksNote": {
+        "message": "中国系Webサイトとは、中国で創業した企業や中国を拠点とする企業のWebサイトと `.cn`、`.中国`、または `.中國` ドメインのWebサイトです。"
     },
-    "optSave": {
-        "message": "保存"
+    "optLookups": {
+        "message": "Webサイトへの問い合わせ"
     },
-    "optSaved": {
-        "message": "保存しました"
+    "optLookupsNote": {
+        "message": "オンにすると、出品者、開発元、投稿者などについて表示中のWebサイトに問い合わせ、中国を拠点としているかどうかをより正確に判定します。"
     },
-    "optBadSite": {
-        "message": "$LINE$行目: `example.com` のようにWebサイトを入力してください。",
-        "placeholders": {
-            "line": { "content": "$1", "example": "3" }
-        }
+    "lookup_amazon": {
+        "message": "Amazon"
+    },
+    "lookup_amazonAsks": {
+        "message": "出品者の住所、電話番号、および名前"
+    },
+    "lookup_amazonNote": {
+        "message": "中国を拠点とする出品者の商品を非表示にします。"
+    },
+    "lookup_steam": {
+        "message": "Steam"
+    },
+    "lookup_steamAsks": {
+        "message": "ゲームの開発元とパブリッシャー"
+    },
+    "lookup_steamNote": {
+        "message": "中国を拠点とするスタジオのゲームを非表示にします。"
+    },
+    "lookup_x": {
+        "message": "X"
+    },
+    "lookup_xAsks": {
+        "message": "投稿者のアカウントの所在地と接続元"
+    },
+    "lookup_xNote": {
+        "message": "中国を拠点とするアカウントのポストを非表示にします。"
+    },
+    "lookupRisk": {
+        "message": "非公開のAPIを使用するため、アカウントが制限される場合があります。自己責任でご利用ください。"
+    },
+    "lookup_pixiv": {
+        "message": "pixiv"
+    },
+    "lookup_pixivAsks": {
+        "message": "作者のプロフィール"
+    },
+    "lookup_pixivNote": {
+        "message": "中国を拠点とする作者の作品を非表示にします。"
     },
     "optModes": {
         "message": "Webサイトごとの表示方法"
@@ -210,6 +183,33 @@
         "message": "$LINE$行目: Webサイトと表示方法（`hide`、`blur`、`mark`、または `empty`）を `example.com blur` のように入力してください。",
         "placeholders": {
             "line": { "content": "$1", "example": "3" }
+        }
+    },
+    "optSave": {
+        "message": "保存"
+    },
+    "optSaved": {
+        "message": "保存しました"
+    },
+    "optOffSites": {
+        "message": "オフにするWebサイト"
+    },
+    "optOffSitesNote": {
+        "message": "`example.com` と入力すると、`www.example.com` でもオフになります。"
+    },
+    "optSitePlaceholder": {
+        "message": "1行に1つずつWebサイトを入力（例: example.com）"
+    },
+    "optBadSite": {
+        "message": "$LINE$行目: `example.com` のようにWebサイトを入力してください。",
+        "placeholders": {
+            "line": { "content": "$1", "example": "3" }
+        }
+    },
+    "optInfo": {
+        "message": "$NAME$の説明",
+        "placeholders": {
+            "name": { "content": "$1", "example": "Amazon" }
         }
     }
 }

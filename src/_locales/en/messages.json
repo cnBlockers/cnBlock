@@ -3,6 +3,22 @@
         "message": "Hides China-related content on any website.",
         "description": "Extension description in the store and the add-on manager."
     },
+    "statusOn": {
+        "message": "cBlock is on",
+        "description": "Popup status when hiding is on for this site."
+    },
+    "statusOff": {
+        "message": "cBlock is off",
+        "description": "Popup status when hiding is off for this site."
+    },
+    "statusAllOff": {
+        "message": "cBlock is off for all websites",
+        "description": "Popup status when cBlock is off for all sites, by Shift-click or in Options."
+    },
+    "statusUnavailable": {
+        "message": "Not available on this page",
+        "description": "Popup status on pages cBlock cannot run on, like browser pages."
+    },
     "modeHide": {
         "message": "Hide",
         "description": "Popup button: hide blocked items."
@@ -11,44 +27,17 @@
         "message": "Blur",
         "description": "Popup button: blur blocked items."
     },
-    "modeEmpty": {
-        "message": "Empty",
-        "description": "Popup button: leave blank space where blocked items were."
-    },
     "modeMark": {
         "message": "Mark",
         "description": "Popup button: outline blocked items."
     },
-    "tipHide": {
-        "message": "Hide blocked items",
-        "description": "Tooltip of the Hide button."
+    "modeEmpty": {
+        "message": "Empty",
+        "description": "Popup button: leave blank space where blocked items were."
     },
-    "tipBlur": {
-        "message": "Blur blocked items",
-        "description": "Tooltip of the Blur button."
-    },
-    "tipEmpty": {
-        "message": "Leave blocked items blank",
-        "description": "Tooltip of the Empty button."
-    },
-    "tipMark": {
-        "message": "Outline blocked items with a dashed line",
-        "description": "Tooltip of the Mark button."
-    },
-    "tipReset": {
-        "message": "Reset this website to default",
-        "description": "Tooltip of the pressed mode button when this site has its own mode."
-    },
-    "tipDefault": {
-        "message": "Default for all websites",
-        "description": "Tooltip of the thin bar above the mode that is the global default."
-    },
-    "tipSetDefault": {
-        "message": "Use “$MODE$” as default for all websites",
-        "description": "Tooltip of the thin bar above a mode button. $MODE$ is the mode name.",
-        "placeholders": {
-            "mode": { "content": "$1", "example": "Hide" }
-        }
+    "options": {
+        "message": "Options",
+        "description": "Popup button that opens the Options page."
     },
     "tipTurnOn": {
         "message": "Turn on for this website",
@@ -62,25 +51,36 @@
         "message": "Shift-click to turn cBlock on or off for all websites",
         "description": "Second line of the power button's tooltip."
     },
-    "statusUnavailable": {
-        "message": "Not available on this page",
-        "description": "Popup status on pages cBlock cannot run on, like browser pages."
+    "tipDefault": {
+        "message": "Default for all websites",
+        "description": "Tooltip of the thin bar above the mode that is the global default."
     },
-    "statusOn": {
-        "message": "cBlock is on",
-        "description": "Popup status when hiding is on for this site."
+    "tipSetDefault": {
+        "message": "Use “$MODE$” as default for all websites",
+        "description": "Tooltip of the thin bar above a mode button. $MODE$ is the mode name.",
+        "placeholders": {
+            "mode": { "content": "$1", "example": "Hide" }
+        }
     },
-    "statusOff": {
-        "message": "cBlock is off",
-        "description": "Popup status when hiding is off for this site."
+    "tipHide": {
+        "message": "Hide blocked items",
+        "description": "Tooltip of the Hide button."
     },
-    "statusAllOff": {
-        "message": "cBlock is off for all websites",
-        "description": "Popup status when cBlock is off for all sites, by Shift-click or in Options."
+    "tipBlur": {
+        "message": "Blur blocked items",
+        "description": "Tooltip of the Blur button."
     },
-    "options": {
-        "message": "Options",
-        "description": "Popup button that opens the Options page."
+    "tipMark": {
+        "message": "Outline blocked items with a dashed line",
+        "description": "Tooltip of the Mark button."
+    },
+    "tipEmpty": {
+        "message": "Leave blocked items blank",
+        "description": "Tooltip of the Empty button."
+    },
+    "tipReset": {
+        "message": "Reset this website to default",
+        "description": "Tooltip of the pressed mode button when this site has its own mode."
     },
     "optTitle": {
         "message": "cBlock Options",
@@ -98,14 +98,6 @@
         "message": "Default mode",
         "description": "Options heading: how blocked items look on sites without a mode of their own."
     },
-    "optTraditional": {
-        "message": "Show Traditional Chinese",
-        "description": "Options check box."
-    },
-    "optTraditionalNote": {
-        "message": "Hides only Simplified Chinese.",
-        "description": "Note under the Show Traditional Chinese check box."
-    },
     "optRules": {
         "message": "What to hide",
         "description": "Options heading of the list of rules that can be turned on or off."
@@ -118,84 +110,13 @@
         "message": "Hides posts, articles, and other items with Chinese text.",
         "description": "Note under the Chinese text check box."
     },
-    "ruleDomains": {
-        "message": "Block pages of China-linked websites",
+    "optTraditional": {
+        "message": "Show Traditional Chinese",
         "description": "Options check box."
     },
-    "ruleLinks": {
-        "message": "Links to China-linked websites",
-        "description": "Options check box."
-    },
-    "ruleLinksNote": {
-        "message": "China-linked websites are websites of companies founded or based in China, and websites whose domain ends in `.cn`, `.中国`, or `.中國`.",
-        "description": "Note under the links check box, for both rules above."
-    },
-    "optInfo": {
-        "message": "About $NAME$",
-        "description": "Screen reader label of the round info button that shows a check box's note. $NAME$ is the check box label.",
-        "placeholders": {
-            "name": { "content": "$1", "example": "Amazon" }
-        }
-    },
-    "optLookups": {
-        "message": "Website lookups",
-        "description": "Options heading of the switches that ask a site about items on its pages."
-    },
-    "optLookupsNote": {
-        "message": "When turned on, cBlock asks the website you’re on about sellers, developers, authors, and more, to tell more accurately whether they’re based in China.",
-        "description": "Note under the Site lookups heading."
-    },
-    "lookupRisk": {
-        "message": "This uses a private API, so the website may restrict your account. Use it at your own risk.",
-        "description": "Warning added to the notes of lookups that use a site's private API (X, pixiv)."
-    },
-    "lookup_amazon": {
-        "message": "Amazon",
-        "description": "Options check box: the site name."
-    },
-    "lookup_amazonAsks": {
-        "message": "Seller’s address, phone, and name",
-        "description": "What the check box asks the site for, after its name."
-    },
-    "lookup_amazonNote": {
-        "message": "Hides products by sellers based in China.",
-        "description": "Note behind the info button: what the check box hides."
-    },
-    "lookup_steam": {
-        "message": "Steam",
-        "description": "Options check box: the site name."
-    },
-    "lookup_steamAsks": {
-        "message": "Game’s developer and publisher",
-        "description": "What the check box asks the site for, after its name."
-    },
-    "lookup_steamNote": {
-        "message": "Hides games by studios based in China.",
-        "description": "Note behind the info button: what the check box hides."
-    },
-    "lookup_x": {
-        "message": "X",
-        "description": "Options check box: the site name."
-    },
-    "lookup_xAsks": {
-        "message": "Author’s account location and connection source",
-        "description": "What the check box asks the site for, after its name."
-    },
-    "lookup_xNote": {
-        "message": "Hides posts by accounts based in China.",
-        "description": "Note behind the info button: what the check box hides."
-    },
-    "lookup_pixiv": {
-        "message": "pixiv",
-        "description": "Options check box: the site name."
-    },
-    "lookup_pixivAsks": {
-        "message": "Artist’s profile",
-        "description": "What the check box asks the site for, after its name."
-    },
-    "lookup_pixivNote": {
-        "message": "Hides works by artists based in China.",
-        "description": "Note behind the info button: what the check box hides."
+    "optTraditionalNote": {
+        "message": "Hides only Simplified Chinese.",
+        "description": "Note under the Show Traditional Chinese check box."
     },
     "ruleNames": {
         "message": "Names of China-linked companies and products",
@@ -233,32 +154,77 @@
         "message": "Toggle All",
         "description": "Options button: turns all the genre check boxes on, or off if all are on."
     },
-    "optOffSites": {
-        "message": "Websites to turn off",
-        "description": "Options heading of the list of sites where cBlock is off."
+    "ruleDomains": {
+        "message": "Block pages of China-linked websites",
+        "description": "Options check box."
     },
-    "optOffSitesNote": {
-        "message": "Entering `example.com` also turns off `www.example.com`.",
-        "description": "Note under the heading of the site list."
+    "ruleLinks": {
+        "message": "Links to China-linked websites",
+        "description": "Options check box."
     },
-    "optSitePlaceholder": {
-        "message": "Enter one website per line (e.g. example.com)",
-        "description": "Placeholder of an empty site list box."
+    "ruleLinksNote": {
+        "message": "China-linked websites are websites of companies founded or based in China, and websites whose domain ends in `.cn`, `.中国`, or `.中國`.",
+        "description": "Note under the links check box, for both rules above."
     },
-    "optSave": {
-        "message": "Save",
-        "description": "Options button: save the sites typed in the list box."
+    "optLookups": {
+        "message": "Website lookups",
+        "description": "Options heading of the switches that ask a site about items on its pages."
     },
-    "optSaved": {
-        "message": "Saved",
-        "description": "Shown next to Save after the list was saved."
+    "optLookupsNote": {
+        "message": "When turned on, cBlock asks the website you’re on about sellers, developers, authors, and more, to tell more accurately whether they’re based in China.",
+        "description": "Note under the Site lookups heading."
     },
-    "optBadSite": {
-        "message": "Line $LINE$: Enter a website, such as `example.com`.",
-        "description": "Error when a line is not a valid host or URL. $LINE$ is its number.",
-        "placeholders": {
-            "line": { "content": "$1", "example": "3" }
-        }
+    "lookup_amazon": {
+        "message": "Amazon",
+        "description": "Options check box: the site name."
+    },
+    "lookup_amazonAsks": {
+        "message": "Seller’s address, phone, and name",
+        "description": "What the check box asks the site for, after its name."
+    },
+    "lookup_amazonNote": {
+        "message": "Hides products by sellers based in China.",
+        "description": "Note behind the info button: what the check box hides."
+    },
+    "lookup_steam": {
+        "message": "Steam",
+        "description": "Options check box: the site name."
+    },
+    "lookup_steamAsks": {
+        "message": "Game’s developer and publisher",
+        "description": "What the check box asks the site for, after its name."
+    },
+    "lookup_steamNote": {
+        "message": "Hides games by studios based in China.",
+        "description": "Note behind the info button: what the check box hides."
+    },
+    "lookup_x": {
+        "message": "X",
+        "description": "Options check box: the site name."
+    },
+    "lookup_xAsks": {
+        "message": "Author’s account location and connection source",
+        "description": "What the check box asks the site for, after its name."
+    },
+    "lookup_xNote": {
+        "message": "Hides posts by accounts based in China.",
+        "description": "Note behind the info button: what the check box hides."
+    },
+    "lookupRisk": {
+        "message": "This uses a private API, so the website may restrict your account. Use it at your own risk.",
+        "description": "Warning added to the notes of lookups that use a site's private API (X, pixiv)."
+    },
+    "lookup_pixiv": {
+        "message": "pixiv",
+        "description": "Options check box: the site name."
+    },
+    "lookup_pixivAsks": {
+        "message": "Artist’s profile",
+        "description": "What the check box asks the site for, after its name."
+    },
+    "lookup_pixivNote": {
+        "message": "Hides works by artists based in China.",
+        "description": "Note behind the info button: what the check box hides."
     },
     "optModes": {
         "message": "Mode per website",
@@ -277,6 +243,40 @@
         "description": "Error when a mode line is bad. $LINE$ is its number.",
         "placeholders": {
             "line": { "content": "$1", "example": "3" }
+        }
+    },
+    "optSave": {
+        "message": "Save",
+        "description": "Options button: save the sites typed in the list box."
+    },
+    "optSaved": {
+        "message": "Saved",
+        "description": "Shown next to Save after the list was saved."
+    },
+    "optOffSites": {
+        "message": "Websites to turn off",
+        "description": "Options heading of the list of sites where cBlock is off."
+    },
+    "optOffSitesNote": {
+        "message": "Entering `example.com` also turns off `www.example.com`.",
+        "description": "Note under the heading of the site list."
+    },
+    "optSitePlaceholder": {
+        "message": "Enter one website per line (e.g. example.com)",
+        "description": "Placeholder of an empty site list box."
+    },
+    "optBadSite": {
+        "message": "Line $LINE$: Enter a website, such as `example.com`.",
+        "description": "Error when a line is not a valid host or URL. $LINE$ is its number.",
+        "placeholders": {
+            "line": { "content": "$1", "example": "3" }
+        }
+    },
+    "optInfo": {
+        "message": "About $NAME$",
+        "description": "Screen reader label of the round info button that shows a check box's note. $NAME$ is the check box label.",
+        "placeholders": {
+            "name": { "content": "$1", "example": "Amazon" }
         }
     }
 }
