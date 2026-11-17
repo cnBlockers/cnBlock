@@ -1,7 +1,7 @@
 {
     "name": "cBlock",
     "private": true,
-    "description": "Hide Chinese elements on any site.",
+    "description": "Hide China-related content on any website.",
     "scripts": {
         "dev": "web-ext run -t chromium",
         "dev:firefox": "web-ext run",

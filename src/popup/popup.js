@@ -50,6 +50,14 @@
         kiji.src = `../icons/popup-${hiding ? "on" : "off"}.svg`
         const state = !key ? "Unavailable" : !settings.on ? "AllOff" : hiding ? "On" : "Off"
         status.textContent = t(`status${state}`)
+
+        // Shrink the font of a long status to fit on one line
+        status.style.fontSize = ""
+        const scale = status.clientWidth / status.scrollWidth
+        if (scale < 1) {
+            const size = parseFloat(getComputedStyle(status).fontSize)
+            status.style.fontSize = `${Math.floor(size * scale * 10) / 10}px`
+        }
     }
 
     // Shift-click switches all sites; a plain click only this site, even while all are off

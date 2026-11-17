@@ -2,8 +2,8 @@
 
 English | [日本語](README.ja.md)
 
-cBlock is a browser extension that hides China-related elements on any site.<br> For how to use and
-set it up, see the [docs](https://cbauth.github.io/).
+cBlock is a browser extension that hides China-related content on any website.<br> For how to use
+and set it up, see the [docs](https://cbauth.github.io/).
 
 ## Install
 
@@ -14,12 +14,12 @@ set it up, see the [docs](https://cbauth.github.io/).
 
 ## Permissions
 
-| Permission                  | Use                                                      |
-| --------------------------- | -------------------------------------------------------- |
-| `storage`                   | Stores cBlock's settings and the results of site lookups |
-| `activeTab`                 | Lets the popup find the current tab and its site         |
-| `declarativeNetRequest`     | Blocks access to China-linked sites                      |
-| `http://*/*`, `https://*/*` | Finds and hides China-related elements on every site     |
+| Permission                  | Use                                                         |
+| --------------------------- | ----------------------------------------------------------- |
+| `storage`                   | Stores cBlock’s settings and the results of website lookups |
+| `activeTab`                 | Lets the popup find the current tab and its website         |
+| `declarativeNetRequest`     | Blocks access to China-linked websites                      |
+| `http://*/*`, `https://*/*` | Finds and hides China-related content on all websites       |
 
 ## Development
 
