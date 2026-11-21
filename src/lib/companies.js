@@ -86,8 +86,28 @@ const COMPANIES = [
             "doubao.com",
         ],
         studios: ["Nuverse"],
-        ai: ["doubao", "seedance", "seedream", "豆包"],
-        social: ["tiktok", "douyin", "capcut", "lemon8", "抖音", "ティックトック"],
+        ai: [
+            "doubao",
+            "seedance",
+            "seedream",
+            "豆包",
+            "coze",
+            "gauth",
+            // Also a Spanish word and a given name
+            { name: "Trae", caps: true, weak: true },
+            { name: "Cici", caps: true, weak: true },
+        ],
+        social: [
+            "tiktok",
+            "douyin",
+            "capcut",
+            "lemon8",
+            "hypic",
+            "抖音",
+            "ティックトック",
+            // Also a bird
+            { name: "Lark", caps: true, weak: true },
+        ],
         companies: ["bytedance", "バイトダンス"],
     },
     {
@@ -153,6 +173,8 @@ const COMPANIES = [
             "荒野行動",
             "第五人格",
             "シー オブ レムナンツ",
+            "marvel rivals",
+            "where winds meet",
             // A whole word, so a version like Identity V2 does not match
             { name: "Identity V", caps: true },
         ],
@@ -177,6 +199,7 @@ const COMPANIES = [
     { company: "Sohu", domains: ["sohu.com"] },
     { company: "BIGO", domains: ["bigo.tv", "likee.video"] },
     { company: "China Media Group", domains: ["cctv.com", "cgtn.com"] },
+    { company: "Meitu", domains: ["meitu.com"], social: ["meitu", "beautyplus", "beautycam"] },
 
     // AI
     {
@@ -199,11 +222,9 @@ const COMPANIES = [
     { company: "Baichuan", ai: ["baichuan"] },
     { company: "Shanghai AI Laboratory", ai: ["internlm"] },
     { company: "StepFun", ai: ["stepfun"] },
-    {
-        company: "Notta",
-        note: "Tokyo and Singapore units, but a China-born CEO and development in Shenzhen",
-        ai: ["notta"],
-    },
+    { company: "Notta", ai: ["notta"] },
+    { company: "ShengShu", ai: ["vidu"] },
+    { company: "AIsphere", ai: ["pixverse"] },
 
     // Shopping and services
     { company: "JD.com", domains: ["jd.com"] },
@@ -230,7 +251,30 @@ const COMPANIES = [
     { company: "Hello Group", domains: ["immomo.com"] },
     { company: "Cheetah Mobile", domains: ["cmcm.com"] },
     { company: "Kingsoft", domains: ["wps.com", "kingsoft.jp"] },
-    { company: "Wondershare", domains: ["wondershare.com", "wondershare.jp", "wondershare.co.jp"] },
+    {
+        company: "Wondershare",
+        domains: ["wondershare.com", "wondershare.jp", "wondershare.co.jp"],
+        companies: [
+            "wondershare",
+            "filmora",
+            "フィモーラ",
+            "pdfelement",
+            "recoverit",
+            "uniconverter",
+        ],
+    },
+
+    // Software that writes many Japanese how-to pages
+    { company: "EaseUS", domains: ["easeus.com"], companies: ["easeus", "イーザス"] },
+    { company: "AOMEI", domains: ["aomeitech.com", "aomei.jp"], companies: ["aomei"] },
+    { company: "iMyFone", domains: ["imyfone.com"], companies: ["imyfone"] },
+    {
+        company: "Apowersoft",
+        domains: ["apowersoft.com", "apowersoft.jp"],
+        companies: ["apowersoft"],
+    },
+    { company: "DVDFab", companies: ["dvdfab"] },
+    { company: "Digiarty", domains: ["digiarty.com"], companies: ["digiarty", "videoproc"] },
 
     // Phones and computers
     {
@@ -267,11 +311,27 @@ const COMPANIES = [
     { company: "Chuwi", electronics: ["chuwi"] },
     { company: "Teclast", electronics: ["teclast"] },
     { company: "Lenovo", domains: ["lenovo.com"], electronics: ["lenovo", "レノボ"] },
+    { company: "Unihertz", electronics: ["unihertz"] },
+    { company: "MINISFORUM", electronics: ["minisforum", "ミニスフォーラム"] },
+    { company: "Beelink", electronics: ["beelink", { name: "ビーリンク", weak: true }] },
+    { company: "GMKtec", electronics: ["gmktec"] },
+    { company: "AYANEO", electronics: ["ayaneo", "アヤネオ"] },
+    { company: "GPD", electronics: [{ name: "GPD", caps: true, weak: true }] },
+    { company: "Anbernic", electronics: ["anbernic"] },
+    { company: "8BitDo", electronics: ["8bitdo"] },
+    { company: "GameSir", electronics: ["gamesir"] },
+    { company: "XPPen", electronics: ["xp-pen", "xppen"] },
+    { company: "Huion", electronics: ["huion"] },
+    { company: "NuPhy", electronics: ["nuphy"] },
+    { company: "Royal Kludge", electronics: ["royal kludge"] },
+    { company: "Redragon", electronics: ["redragon"] },
+    { company: "Tenda", electronics: [{ name: "tenda", weak: true }] },
+    { company: "ORICO", electronics: [{ name: "ORICO", caps: true, weak: true }] },
 
     // Chargers, audio and accessories
     {
         company: "Anker",
-        note: "Has recalled power banks in Japan since 2024 over fire risk",
+        note: "Since 2023, more than 5 recalls in Japan, most over fire risk",
         domains: ["anker.com", "anker-in.com", "ankerjapan.com", "soundcore.com", "eufy.com"],
         electronics: ["anker", "soundcore", "eufy"],
     },
@@ -288,6 +348,12 @@ const COMPANIES = [
     { company: "Tronsmart", electronics: ["tronsmart"] },
     { company: "Haylou", electronics: ["haylou"] },
     { company: "1MORE", electronics: ["1more"] },
+    { company: "EarFun", electronics: ["earfun"] },
+    { company: "Oladance", electronics: ["oladance"] },
+    { company: "FiiO", electronics: ["fiio", "フィーオ"] },
+    { company: "Zepp Health", electronics: ["amazfit", "アマズフィット"] },
+    { company: "XGIMI", electronics: ["xgimi"] },
+    { company: "Dangbei", electronics: ["dangbei", "ダンベイ"] },
 
     // Cameras, drones and mobility
     { company: "DJI", domains: ["dji.com"], electronics: [{ name: "DJI", caps: true }] },
@@ -300,13 +366,21 @@ const COMPANIES = [
     { company: "Kingsmith", electronics: ["kingsmith", "walkingpad"] },
     { company: "BYD", electronics: [{ name: "BYD", caps: true }] },
     { company: "Zeekr", electronics: ["zeekr"] },
+    { company: "Xpeng", electronics: ["xpeng"] },
+    { company: "NIO", electronics: [{ name: "NIO", caps: true, weak: true }] },
+    { company: "Li Auto", electronics: ["li auto"] },
+    { company: "Yadea", electronics: ["yadea"] },
+    { company: "NIU", electronics: [{ name: "NIU", caps: true, weak: true }] },
+    { company: "Ulanzi", electronics: ["ulanzi"] },
+    { company: "Neewer", electronics: ["neewer"] },
+    { company: "SmallRig", electronics: ["smallrig", "スモールリグ"] },
+    { company: "Godox", electronics: ["godox", "ゴドックス"] },
 
     // Home and appliances
     { company: "TCL", electronics: [{ name: "TCL", caps: true }] },
     { company: "Hisense", electronics: ["hisense", "ハイセンス"] },
     {
         company: "Haier",
-        note: "AQUA is its Japan unit, listed on purpose",
         electronics: ["haier", "ハイアール", { name: "AQUA", caps: true, weak: true }],
     },
     { company: "Midea", electronics: ["midea"] },
@@ -321,6 +395,9 @@ const COMPANIES = [
     { company: "HOTO", electronics: [{ name: "hoto", weak: true }] },
     { company: "SwitchBot", electronics: ["switchbot"] },
     { company: "Meross", electronics: ["meross"] },
+    { company: "Viomi", electronics: ["viomi"] },
+    { company: "Dreo", electronics: ["dreo", { name: "ドレオ", weak: true }] },
+    { company: "Ulike", electronics: ["ulike"] },
     {
         company: "Kumori",
         note: "Rakuten's cross-border notice names China as its location",
@@ -338,6 +415,9 @@ const COMPANIES = [
     { company: "Creality", electronics: ["creality"] },
     { company: "Elegoo", electronics: ["elegoo"] },
     { company: "Bambu Lab", electronics: ["bambu lab"] },
+    { company: "Flashforge", electronics: ["flashforge"] },
+    { company: "Snapmaker", electronics: ["snapmaker"] },
+    { company: "xTool", electronics: [{ name: "xTool", caps: true }] },
 
     // Games
     {
@@ -364,7 +444,7 @@ const COMPANIES = [
         company: "Kuro Games",
         domains: ["kurogames.com"],
         studios: ["Kuro Games"],
-        games: ["kuro games", "wuthering waves", "鳴潮"],
+        games: ["kuro games", "wuthering waves", "鳴潮", "グレイレイヴン"],
     },
     {
         company: "Hypergryph",
@@ -376,13 +456,20 @@ const COMPANIES = [
     {
         company: "Perfect World",
         studios: ["Perfect World", "Perfect World Games", "Hotta Studio"],
-        games: ["tower of fantasy"],
+        games: ["tower of fantasy", "幻塔", "neverness to everness"],
     },
     {
         company: "Papergames",
         studios: ["Papergames", "Infold Games"],
-        games: ["love and deepspace", "infinity nikki"],
+        games: ["love and deepspace", "infinity nikki", "恋と深空", "インフィニティニキ"],
     },
+    { company: "Sunborn", games: ["ドールズフロントライン", "少女前線"] },
+    { company: "Bluepoch", games: ["リバース：1999", "リバース:1999"] },
+    { company: "Cat Food Studio", games: ["mahjong soul", "雀魂", "じゃんたま"] },
+    { company: "FirstFun", games: ["ラストウォー"] },
+    { company: "Aurogon", games: ["ash echoes", "アッシュエコーズ"] },
+    { company: "iDreamSky", games: ["strinova", "ストリノヴァ"] },
+    { company: "Pan Studio", games: ["duet night abyss", "デュエットナイトアビス"] },
     {
         company: "Moonton",
         domains: ["moonton.com", "mobilelegends.com"],
@@ -400,9 +487,14 @@ const COMPANIES = [
         company: "Lilith Games",
         domains: ["lilith.com", "lilithgames.com"],
         studios: ["Lilith Games"],
+        games: ["rise of kingdoms", "afk arena", "afk journey"],
     },
-    { company: "Farlight Games", studios: ["Farlight Games"] },
-    { company: "IGG", domains: ["igg.com", "igg.jp"] },
+    { company: "Farlight Games", studios: ["Farlight Games"], games: ["farlight 84"] },
+    {
+        company: "IGG",
+        domains: ["igg.com", "igg.jp"],
+        games: ["lords mobile", "ロードモバイル"],
+    },
     { company: "Yostar", studios: ["Yostar"] },
     { company: "XD", studios: ["XD"] },
     { company: "Shengqu Games", studios: ["Shengqu Games", "Shanda Games"] },

@@ -284,6 +284,11 @@
         }
         infoButtons()
 
+        // The company list lives on the website, in the UI language; it trails the names row
+        const listLink = /** @type {HTMLAnchorElement} */ (document.getElementById("listLink"))
+        listLink.href = t("optListUrl")
+        namesOn.closest(".check")?.append(listLink)
+
         on.addEventListener("change", () => {
             settings.on = on.checked
             save()

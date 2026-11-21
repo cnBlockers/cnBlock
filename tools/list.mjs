@@ -1,0 +1,38 @@
+// Writes the company table as JSON for the company list page on the website.
+// Usage: node tools/list.mjs [out], by default into the site repo next to this one.
+
+import { readFileSync, writeFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+import { runInNewContext } from "node:vm"
+
+const out =
+    process.argv[2] ??
+    fileURLToPath(new URL("../../cbauth.github.io/docs/companies.json", import.meta.url))
+const code = readFileSync(new URL("../src/lib/companies.js", import.meta.url), "utf8")
+
+// The file is a classic script, so its last expression hands back what we need
+const { COMPANIES, GENRES } = runInNewContext(`${code}\n;({ COMPANIES, GENRES })`)
+
+/** A company's names: store names first, as they keep their capitals, without repeats. */
+function namesOf(c) {
+    const all = [...(c.studios ?? []), ...GENRES.flatMap((g) => c[g] ?? [])].map((s) => {
+        // Drop the regex part of a spelling, such as a lookahead
+        const name = (typeof s === "string" ? s : s.name).replace(/\(\?.*$/, "")
+        return name.toLowerCase() === c.company.toLowerCase() ? c.company : name
+    })
+    const seen = new Set()
+    return all.filter((n) => !seen.has(n.toLowerCase()) && seen.add(n.toLowerCase()))
+}
+
+/** A company's genres in table order; Steam studio names count as games. */
+const genresOf = (c) => GENRES.filter((g) => c[g]?.length || (g === "games" && c.studios))
+
+const list = COMPANIES.map((c) => ({
+    company: c.company,
+    genres: genresOf(c),
+    domains: c.domains ?? [],
+    names: namesOf(c),
+    note: c.note ?? "",
+}))
+writeFileSync(out, `${JSON.stringify(list, null, 4)}\n`)
+console.log(`${list.length} companies to ${out}`)

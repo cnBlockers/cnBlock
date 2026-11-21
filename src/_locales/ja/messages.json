@@ -95,6 +95,12 @@
     "ruleNamesNote": {
         "message": "中国系の企業や製品の名前が出てくる項目を非表示にします。"
     },
+    "optListLink": {
+        "message": "一覧を見る"
+    },
+    "optListUrl": {
+        "message": "https://cbauth.github.io/ja/companies"
+    },
     "ruleElectronics": {
         "message": "家電・電子機器"
     },

@@ -126,6 +126,14 @@
         "message": "Hides items that mention a China-linked company or product.",
         "description": "Note under the names label."
     },
+    "optListLink": {
+        "message": "See the list",
+        "description": "Options link after the names check box: opens the company list on the website in a new tab."
+    },
+    "optListUrl": {
+        "message": "https://cbauth.github.io/companies",
+        "description": "Address of the company list page in this language."
+    },
     "ruleElectronics": {
         "message": "Electronics",
         "description": "Options check box: brands like Anker and TP-Link."
