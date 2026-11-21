@@ -73,7 +73,7 @@ function hasManyRare(t) {
 
 // Chars and words that lean Chinese, as Japanese hardly uses them
 const ZH_WORDS =
-    /[哦呀很麼們耶欸嘛]|謝謝|這個|什麼|怎麼|沒有|因為|如果|喜歡|真的|頻道|資訊|電視|隨選|寰宇|吐槽|全網|網友|訂閱|關注|台灣|臺灣|繁體|簡體|正體|毛澤東|江澤民|中共|共產黨|央視|川普|有限公司|有限責任公司|股份/
+    /[哦呀很麼們耶欸嘛嘅]|謝謝|這個|什麼|怎麼|沒有|因為|如果|喜歡|真的|頻道|資訊|電視|隨選|寰宇|吐槽|全網|網友|訂閱|關注|台灣|臺灣|繁體|簡體|正體|毛澤東|江澤民|中共|共產黨|央視|川普|有限公司|有限責任公司|股份/
 
 // Taiwan pages are let through
 const TAIWAN = /^zh[-_](hant[-_])?tw$/i
@@ -81,8 +81,9 @@ const TAIWAN = /^zh[-_](hant[-_])?tw$/i
 const KANA = /[\u3040-\u30ff\uff65-\uff9f]/
 
 /**
- * True if the text without kana has a Chinese-only char, a Chinese-leaning word or many rare kanji;
- * or text with kana has a kana-free run with two Chinese-only chars; or a zh lang.
+ * True if the text without kana has a Chinese-only char, a Chinese-leaning word, a full-width comma
+ * or many rare kanji; or text with kana has a kana-free run with two Chinese-only chars; or a zh
+ * lang.
  *
  * @param {string} t
  * @param {string} [lang]
@@ -92,7 +93,8 @@ function isChinese(t, lang = "") {
     if (!HAN.test(t)) return false
     if (/^zh/i.test(lang)) return true
     if (KANA.test(t)) return t.split(KANA).some((run) => hasChineseOnly(run, 2))
-    return hasChineseOnly(t) || ZH_WORDS.test(t) || hasManyRare(t)
+    // Japanese writes 、 where Chinese writes ，
+    return hasChineseOnly(t) || ZH_WORDS.test(t) || t.includes("，") || hasManyRare(t)
 }
 
 // Big5 trail bytes
@@ -119,9 +121,16 @@ function scriptHan() {
 const HANT = /^zh[-_](hant|tw|hk|mo)\b/i
 const HANS = /^zh[-_](hans|cn|sg)\b/i
 
+// Bopomofo and Cantonese chars, written in Taiwan and Hong Kong only
+const TW_HK = /[ㄅ-ㄯㆠ-ㆿ嘅咗喺啲]/
+
+// Mainland words Taiwan writes otherwise (網路, 資訊, 影片, 軟體, 品質)
+const MAINLAND = /網絡|信息|視頻|軟件|質量/
+
 /**
- * True if Chinese text is Traditional: a Traditional lang, or a Traditional-only char and no
- * Simplified-only one. Text with neither counts as Simplified.
+ * True if Chinese text is Traditional: a Traditional lang, a Taiwan or Hong Kong sign, or a
+ * Traditional-only char and no Simplified-only one or mainland word. Text with none counts as
+ * Simplified.
  *
  * @param {string} t
  * @param {string} [lang]
@@ -129,6 +138,8 @@ const HANS = /^zh[-_](hans|cn|sg)\b/i
 function isTraditional(t, lang = "") {
     if (HANT.test(lang)) return true
     if (HANS.test(lang)) return false
+    if (TW_HK.test(t)) return true
+    if (MAINLAND.test(t)) return false
 
     const { simplified, traditional } = scriptHan()
     const chars = [...new Set(t)]
