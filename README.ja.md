@@ -3,7 +3,7 @@
 [English](README.md) | 日本語
 
 cBlockはあらゆるWebサイトで中国語・中国系のコンテンツを非表示にするブラウザ拡張機能です。<br>
-使い方と設定は[ドキュメント](https://cbauth.github.io/)をご覧ください。
+使い方と設定は[ドキュメント](https://cblockdesu.github.io/)をご覧ください。
 
 ## インストール
 

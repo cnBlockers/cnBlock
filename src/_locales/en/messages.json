@@ -131,7 +131,7 @@
         "description": "Options link after the names check box: opens the company list on the website in a new tab."
     },
     "optListUrl": {
-        "message": "https://cbauth.github.io/companies",
+        "message": "https://cblockdesu.github.io/companies",
         "description": "Address of the company list page in this language."
     },
     "ruleElectronics": {

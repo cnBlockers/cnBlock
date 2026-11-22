@@ -7,7 +7,7 @@ import { runInNewContext } from "node:vm"
 
 const out =
     process.argv[2] ??
-    fileURLToPath(new URL("../../cbauth.github.io/docs/companies.json", import.meta.url))
+    fileURLToPath(new URL("../../cblockdesu.github.io/docs/companies.json", import.meta.url))
 const code = readFileSync(new URL("../src/lib/companies.js", import.meta.url), "utf8")
 
 // The file is a classic script, so its last expression hands back what we need
