@@ -57,6 +57,7 @@ const DEFAULTS = {
         on: false,
         genres: {
             electronics: true,
+            pc: true,
             games: true,
             ai: true,
             social: true,

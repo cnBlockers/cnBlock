@@ -54,20 +54,24 @@ function allSpellings(genre, weak) {
 // A second sign for any weak name: a word for China or a name that counts alone
 const SIGN_TEST = matcher([...CHINA, ...GENRES.flatMap((g) => allSpellings(g, false))])
 
-// Per genre: the names that count alone, all the weak names, and each company's weak
-// names with its own signs
+// Per genre: the names that count alone, all the weak names, each company's weak names
+// with its own signs, and all those signs
 const NAME_TESTS = Object.fromEntries(
-    GENRES.map((g) => [
-        g,
-        {
-            strong: matcher(allSpellings(g, false)),
-            weak: matcher(allSpellings(g, true)),
-            backed: COMPANIES.filter((c) => spellings(c, g, true).length).map((c) => ({
-                name: matcher(spellings(c, g, true)),
-                sign: matcher(c.signs ?? []),
-            })),
-        },
-    ]),
+    GENRES.map((g) => {
+        const backed = COMPANIES.filter((c) => spellings(c, g, true).length)
+        return [
+            g,
+            {
+                strong: matcher(allSpellings(g, false)),
+                weak: matcher(allSpellings(g, true)),
+                backed: backed.map((c) => ({
+                    name: matcher(spellings(c, g, true)),
+                    sign: matcher(c.signs ?? []),
+                })),
+                signs: matcher(backed.flatMap((c) => c.signs ?? [])),
+            },
+        ]
+    }),
 )
 
 /**
@@ -86,8 +90,6 @@ function isName(text, genres) {
     })
 }
 
-const OWN_SIGNS = matcher(COMPANIES.flatMap((c) => c.signs ?? []))
-
 /**
  * A cheap check before a whole block is judged: whether a piece of text has any name of the genres,
  * weak ones too, or a sign for them, as a page can add either part later.
@@ -99,12 +101,12 @@ function mayName(text, genres) {
     const tests = genres.map((g) => NAME_TESTS[g])
     return (
         tests.some((t) => t.strong(text) || t.weak(text)) ||
-        (tests.some((t) => t.backed.length > 0) && (SIGN_TEST(text) || OWN_SIGNS(text)))
+        tests.some((t) => t.backed.length > 0 && (SIGN_TEST(text) || t.signs(text)))
     )
 }
 
 const BRAND_TEST = matcher(
-    /** @type {Genre[]} */ (["electronics", "shopping"]).flatMap((g) => [
+    /** @type {Genre[]} */ (["electronics", "pc", "shopping"]).flatMap((g) => [
         ...allSpellings(g, false),
         ...allSpellings(g, true),
     ]),

@@ -16,8 +16,11 @@ const { COMPANIES, GENRES } = runInNewContext(`${code}\n;({ COMPANIES, GENRES })
 /** A company's names: store names first, as they keep their capitals, without repeats. */
 function namesOf(c) {
     const all = [...(c.studios ?? []), ...GENRES.flatMap((g) => c[g] ?? [])].map((s) => {
-        // Drop the regex part of a spelling, such as a lookahead
-        const name = (typeof s === "string" ? s : s.name).replace(/\(\?.*$/, "")
+        // Drop the regex parts of a spelling: a lookbehind, a lookahead and escapes
+        const name = (typeof s === "string" ? s : s.name)
+            .replace(/^\(\?<[=!][^)]*\)/, "")
+            .replace(/\(\?.*$/, "")
+            .replace(/\\(.)/g, "$1")
         return name.toLowerCase() === c.company.toLowerCase() ? c.company : name
     })
     const seen = new Set()

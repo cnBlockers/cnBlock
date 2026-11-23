@@ -136,7 +136,11 @@
     },
     "ruleElectronics": {
         "message": "Electronics",
-        "description": "Options check box: brands like Anker and TP-Link."
+        "description": "Options check box: everyday gadgets like Anker chargers and DJI drones."
+    },
+    "rulePc": {
+        "message": "PCs and peripherals",
+        "description": "Options check box: PCs, parts, keyboards and routers like Lenovo and TP-Link."
     },
     "ruleGames": {
         "message": "Games",

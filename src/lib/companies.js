@@ -3,12 +3,13 @@
 // Each entry lists what the checks in match.js look for: its sites, its names per genre
 // and the names game stores show for it.
 
-/** @typedef {"electronics" | "games" | "ai" | "social" | "shopping" | "companies"} Genre */
+/** @typedef {"electronics" | "pc" | "games" | "ai" | "social" | "shopping" | "companies"} Genre */
 /** @typedef {Record<Genre, boolean>} Genres */
 
 /** The genres, in the order the options list them. */
 const GENRES = /** @type {Genre[]} */ ([
     "electronics",
+    "pc",
     "games",
     "ai",
     "social",
@@ -182,7 +183,8 @@ const COMPANIES = [
         company: "Baidu",
         domains: ["baidu.com", "baidu.jp", "baidu.co.jp", "simeji.me"],
         ai: ["文心一言", { name: "ERNIE", caps: true }],
-        companies: ["baidu", "百度", "バイドゥ"],
+        // Not the shrine visits お百度 and 百度参り
+        companies: ["baidu", "(?<!お)百度(?!参|詣)", "バイドゥ"],
     },
     {
         company: "NetEase",
@@ -377,8 +379,9 @@ const COMPANIES = [
     },
     { company: "FonePaw", domains: ["fonepaw.com"], companies: ["fonepaw"] },
     { company: "Leawo", domains: ["leawo.org"], companies: ["leawo", "cleverget"] },
+    { company: "ZWSOFT", domains: ["zwsoft.com", "zwsoft.co.jp"], companies: ["zwsoft", "zwcad"] },
 
-    // Phones and computers
+    // Phones, tablets and screens
     {
         company: "Xiaomi",
         domains: ["mi.com", "xiaomi.com", "po.co"],
@@ -413,6 +416,8 @@ const COMPANIES = [
         electronics: [
             { name: "ZTE", caps: true },
             { name: "nubia", weak: true },
+            "redmagic",
+            "レッドマジック",
         ],
     },
     {
@@ -426,40 +431,151 @@ const COMPANIES = [
             { name: "itel", weak: true },
         ],
     },
+    { company: "UMIDIGI", domains: ["umidigi.com"], electronics: ["umidigi"] },
+    {
+        company: "Black Shark",
+        domains: ["blackshark.gg", "blackshark.cc"],
+        electronics: [
+            { name: "Black Shark", caps: true, weak: true },
+            { name: "ブラックシャーク", weak: true },
+        ],
+    },
     { company: "Ulefone", domains: ["ulefone.com"], electronics: ["ulefone"] },
     { company: "Doogee", domains: ["doogee.com"], electronics: ["doogee"] },
     { company: "Blackview", domains: ["blackview.hk"], electronics: ["blackview"] },
-    { company: "Chuwi", domains: ["chuwi.com"], electronics: ["chuwi"] },
-    { company: "Teclast", domains: ["teclast.com"], electronics: ["teclast"] },
-    { company: "Lenovo", domains: ["lenovo.com"], electronics: ["lenovo", "レノボ"] },
     { company: "Unihertz", domains: ["unihertz.com"], electronics: ["unihertz"] },
+    { company: "Onyx", domains: ["boox.com"], electronics: ["boox", { name: "文石", weak: true }] },
+    {
+        company: "XREAL",
+        domains: ["xreal.com"],
+        electronics: ["xreal", "nreal", "エックスリアル"],
+    },
+    { company: "Rokid", domains: ["rokid.com"], electronics: ["rokid", "ロキッド"] },
+    { company: "INMO", electronics: [{ name: "INMO", caps: true, weak: true }] },
+    { company: "DPVR", domains: ["dpvr.com"], electronics: [{ name: "DPVR", caps: true }] },
+    { company: "GOOVIS", domains: ["goovis.com", "goovis.cn"], electronics: ["goovis"] },
+    { company: "JMGO", domains: ["jmgo.com"], electronics: ["jmgo"] },
+    { company: "Yaber", domains: ["yaber.com"], electronics: ["yaber"] },
+    { company: "Divoom", domains: ["divoom.com"], electronics: ["divoom", "ディブーム"] },
+    { company: "NIIMBOT", domains: ["niimbot.com"], electronics: ["niimbot"] },
+    { company: "Phomemo", domains: ["phomemo.com"], electronics: ["phomemo"] },
+    {
+        company: "Vention",
+        domains: ["ventiontech.com"],
+        // Also a robot maker in Canada
+        electronics: [{ name: "VENTION", weak: true }, "ベンション"],
+    },
+
+    // PCs, parts and peripherals
+    { company: "Chuwi", domains: ["chuwi.com"], pc: ["chuwi"] },
+    { company: "Teclast", domains: ["teclast.com"], pc: ["teclast"] },
+    { company: "Lenovo", domains: ["lenovo.com"], pc: ["lenovo", "レノボ"] },
     {
         company: "MINISFORUM",
         domains: ["minisforum.com", "minisforum.jp"],
-        electronics: ["minisforum", "ミニスフォーラム"],
+        pc: ["minisforum", "ミニスフォーラム"],
     },
-    { company: "Beelink", electronics: ["beelink", { name: "ビーリンク", weak: true }] },
-    { company: "GMKtec", domains: ["gmktec.com"], electronics: ["gmktec"] },
-    { company: "AYANEO", domains: ["ayaneo.com"], electronics: ["ayaneo", "アヤネオ"] },
+    { company: "Beelink", pc: ["beelink", { name: "ビーリンク", weak: true }] },
+    { company: "GMKtec", domains: ["gmktec.com"], pc: ["gmktec"] },
+    {
+        company: "AYANEO",
+        domains: ["ayaneo.com"],
+        pc: ["ayaneo", "aya neo", "アヤネオ"],
+    },
+    {
+        company: "One-Netbook",
+        domains: ["onexplayer.com"],
+        pc: ["one-netbook", "onexplayer", "aokzoe", "エーオーケー・ゾーイ"],
+    },
+    {
+        company: "MeLE",
+        domains: ["mele.cn"],
+        pc: [{ name: "MeLE", caps: true, weak: true }, "ハイメレ"],
+    },
     {
         company: "GPD",
         domains: ["gpd.hk"],
-        electronics: [{ name: "GPD", caps: true, weak: true }],
+        pc: [{ name: "GPD", caps: true, weak: true }],
     },
-    { company: "Anbernic", domains: ["anbernic.com"], electronics: ["anbernic"] },
-    { company: "8BitDo", domains: ["8bitdo.com"], electronics: ["8bitdo"] },
-    { company: "GameSir", domains: ["gamesir.com"], electronics: ["gamesir"] },
-    { company: "XPPen", domains: ["xp-pen.com"], electronics: ["xp-pen", "xppen"] },
-    { company: "Huion", domains: ["huion.com"], electronics: ["huion"] },
-    { company: "NuPhy", domains: ["nuphy.com"], electronics: ["nuphy"] },
-    { company: "Royal Kludge", domains: ["rkgaming.com"], electronics: ["royal kludge"] },
-    { company: "Redragon", electronics: ["redragon"] },
-    { company: "Tenda", electronics: [{ name: "tenda", weak: true }] },
+    { company: "Anbernic", domains: ["anbernic.com"], pc: ["anbernic"] },
+    {
+        company: "KTC",
+        domains: ["ktc.cn"],
+        // Also Kyoto Tool's brand
+        pc: [{ name: "KTC", caps: true, weak: true }],
+    },
+    { company: "HKC", pc: [{ name: "HKC", caps: true, weak: true }] },
+    { company: "INNOCN", domains: ["innocn.com"], pc: ["innocn"] },
+    {
+        company: "Titan Army",
+        domains: ["titanarmy.com"],
+        pc: [{ name: "titan army", weak: true }, "タイタンアーミー"],
+    },
+    { company: "XPPen", domains: ["xp-pen.com"], pc: ["xp-pen", "xppen"] },
+    { company: "Huion", domains: ["huion.com"], pc: ["huion"] },
+    { company: "Xencelabs", domains: ["xencelabs.com"], pc: ["xencelabs"] },
+    { company: "8BitDo", domains: ["8bitdo.com"], pc: ["8bitdo"] },
+    { company: "GameSir", domains: ["gamesir.com"], pc: ["gamesir"] },
+    { company: "GuliKit", domains: ["gulikit.com"], pc: ["gulikit", "グリキット"] },
+    { company: "Flydigi", domains: ["flydigi.com"], pc: ["flydigi"] },
+    { company: "NuPhy", domains: ["nuphy.com"], pc: ["nuphy"] },
+    { company: "Royal Kludge", domains: ["rkgaming.com"], pc: ["royal kludge"] },
+    { company: "Redragon", pc: ["redragon"] },
+    { company: "Varmilo", domains: ["varmilo.com"], pc: ["varmilo"] },
+    { company: "EPOMAKER", domains: ["epomaker.com", "epomaker.jp"], pc: ["epomaker"] },
+    { company: "MCHOSE", domains: ["mchose.store"], pc: ["mchose"] },
+    { company: "MelGeek", domains: ["melgeek.com"], pc: ["melgeek"] },
+    { company: "ONIKUMA", domains: ["onikuma.com"], pc: ["onikuma"] },
+    { company: "Lofree", domains: ["lofree.co"], pc: ["lofree"] },
+    {
+        company: "Akko",
+        domains: ["akkogear.com", "monsgeek.com"],
+        // Also a given name
+        pc: [{ name: "Akko", caps: true, weak: true }, "monsgeek"],
+    },
+    { company: "VGN", domains: ["vgnlab.com"], pc: [{ name: "VGN", caps: true }] },
+    {
+        company: "ATTACK SHARK",
+        domains: ["attackshark.com"],
+        pc: [{ name: "attack shark", weak: true }],
+    },
+    { company: "EMEET", domains: ["emeet.com"], pc: ["emeet"] },
+    { company: "PCCOOLER", domains: ["pccooler.com"], pc: ["pccooler"] },
+    { company: "JONSBO", domains: ["jonsbo.com"], pc: ["jonsbo"] },
+    { company: "Ocypus", domains: ["ocypus.com"], pc: ["ocypus"] },
+    { company: "DeepCool", domains: ["deepcool.com"], pc: ["deepcool"] },
+    { company: "ID-COOLING", domains: ["idcooling.com"], pc: ["id-cooling"] },
+    {
+        company: "Colorful",
+        domains: ["colorful.cn", "segotep.com"],
+        pc: [{ name: "Colorful", caps: true, weak: true }, "segotep"],
+    },
+    { company: "Huntkey", domains: ["huntkey.com"], pc: ["huntkey"] },
+    { company: "BIWIN", domains: ["biwin.com.cn"], pc: ["biwin"] },
     {
         company: "ORICO",
         domains: ["orico.cc"],
-        electronics: [{ name: "ORICO", caps: true, weak: true }],
+        pc: [{ name: "ORICO", caps: true, weak: true }],
     },
+    {
+        company: "TerraMaster",
+        domains: ["terra-master.com"],
+        pc: ["terramaster", "テラマスター"],
+    },
+    {
+        company: "TP-Link",
+        domains: ["tp-link.com", "tapo.com", "kasasmart.com", "omadanetworks.com"],
+        pc: ["tp-link", "tapo"],
+    },
+    {
+        company: "GL.iNet",
+        domains: ["gl-inet.com"],
+        pc: [{ name: "GL\\.iNet", caps: true }],
+    },
+    { company: "Ruijie", domains: ["ruijie.com", "ruijie.com.cn"], pc: ["ruijie"] },
+    { company: "Tenda", pc: [{ name: "tenda", weak: true }] },
+    { company: "Pantum", domains: ["pantum.com"], pc: ["pantum", "パンタム"] },
+    { company: "CZUR", domains: ["czur.com"], pc: [{ name: "CZUR", caps: true }] },
 
     // Chargers, audio and accessories
     {
@@ -492,11 +608,6 @@ const COMPANIES = [
     { company: "Sharge", domains: ["sharge.com"], electronics: ["sharge", "shargeek"] },
     { company: "Charmast", domains: ["charmast.com"], electronics: ["charmast"] },
     {
-        company: "TP-Link",
-        domains: ["tp-link.com", "tapo.com", "kasasmart.com", "omadanetworks.com"],
-        electronics: ["tp-link", "tapo"],
-    },
-    {
         company: "QCY",
         domains: ["qcy.com", "qcyjapan.com"],
         electronics: [{ name: "QCY", caps: true }],
@@ -514,9 +625,72 @@ const COMPANIES = [
     { company: "Oladance", electronics: ["oladance"] },
     { company: "FiiO", domains: ["fiio.com", "fiio.eu"], electronics: ["fiio", "フィーオ"] },
     {
+        company: "MoonDrop",
+        domains: ["moondrop.co.jp"],
+        electronics: ["moondrop", "水月雨"],
+    },
+    { company: "Shanling", domains: ["shanling.com"], electronics: ["shanling"] },
+    { company: "Fosi Audio", domains: ["fosiaudio.com"], electronics: ["fosi audio"] },
+    { company: "HiBy", domains: ["hiby.com"], electronics: ["hiby"] },
+    {
+        company: "SIVGA",
+        domains: ["sivgaaudio.com", "sendyaudio.com"],
+        electronics: ["sivga", "シブガ", "sendy audio"],
+    },
+    { company: "HiFiMAN", domains: ["hifiman.com"], electronics: ["hifiman", "ハイファイマン"] },
+    { company: "TANCHJIM", domains: ["tanchjim.com"], electronics: ["tanchjim", "タンジジム"] },
+    { company: "TFZ", electronics: [{ name: "TFZ", caps: true }] },
+    { company: "AFUL", domains: ["afulaudio.com"], electronics: [{ name: "AFUL", caps: true }] },
+    { company: "ZiiGaat", domains: ["ziigaat.com"], electronics: ["ziigaat", "ジーガート"] },
+    { company: "Softears", domains: ["softears.store"], electronics: ["softears"] },
+    { company: "TRUTHEAR", domains: ["truthear.com"], electronics: ["truthear"] },
+    { company: "JUZEAR", electronics: ["juzear"] },
+    { company: "BQEYZ", domains: ["bqeyz.com"], electronics: ["bqeyz"] },
+    {
+        company: "LETSHUOER",
+        domains: ["letshuoer.net"],
+        electronics: ["letshuoer", "レットシュオワー"],
+    },
+    { company: "ddHiFi", domains: ["ddhifi.com"], electronics: ["ddhifi"] },
+    { company: "BGVP", domains: ["bgvp-hifi.com"], electronics: [{ name: "BGVP", caps: true }] },
+    {
+        company: "SMSL",
+        domains: ["smsl-audio.com"],
+        electronics: [
+            { name: "SMSL", caps: true },
+            { name: "S\\.M\\.S\\.L", caps: true },
+        ],
+    },
+    { company: "Questyle", domains: ["questyle.com"], electronics: ["questyle"] },
+    {
+        company: "TOPPING",
+        domains: ["toppingaudio.com"],
+        electronics: [{ name: "TOPPING", caps: true, weak: true }],
+    },
+    { company: "SIMGOT", domains: ["simgot.com"], electronics: ["simgot", "シムゴット"] },
+    { company: "xDuoo", domains: ["xduoo.net"], electronics: ["xduoo"] },
+    {
+        company: "Shokz",
+        domains: ["shokz.com", "shokz.com.cn"],
+        electronics: ["shokz", "ショックス"],
+    },
+    {
         company: "Zepp Health",
         domains: ["amazfit.com", "zepp.com"],
         electronics: ["amazfit", "アマズフィット"],
+    },
+    { company: "Mibro", domains: ["mibrofit.com"], electronics: ["mibro", "ミブロ"] },
+    {
+        company: "iGPSPORT",
+        domains: ["igpsport.com"],
+        electronics: ["igpsport", "アイジーピースポーツ"],
+    },
+    { company: "RingConn", domains: ["ringconn.com", "ringconn.jp"], electronics: ["ringconn"] },
+    {
+        company: "RLX",
+        domains: ["relxtech.com", "relxnow.com", "relxjapan.com"],
+        // Also a data company in London
+        electronics: [{ name: "RELX", caps: true, weak: true }],
     },
     { company: "XGIMI", domains: ["xgimi.com"], electronics: ["xgimi"] },
     { company: "Dangbei", domains: ["dangbei.com"], electronics: ["dangbei", "ダンベイ"] },
@@ -532,6 +706,69 @@ const COMPANIES = [
         ],
     },
     { company: "Insta360", domains: ["insta360.com"], electronics: ["insta360"] },
+    { company: "SJCAM", domains: ["sjcam.com"], electronics: ["sjcam"] },
+    { company: "REMO TECH", domains: ["obsbot.com", "obsbot.jp"], pc: ["obsbot"] },
+    { company: "Kandao", domains: ["kandaovr.com"], electronics: ["kandao"] },
+    { company: "Ryze Tech", domains: ["ryzerobotics.com"], electronics: ["ryze tech"] },
+    { company: "QYSEA", domains: ["qysea.com"], electronics: ["qysea"] },
+    { company: "HIKMICRO", domains: ["hikmicrotech.com"], electronics: ["hikmicro"] },
+    { company: "MILESEEY", domains: ["mileseey.com", "mileseey.jp"], electronics: ["mileseey"] },
+    {
+        company: "APEXEL",
+        domains: ["apexelmacrolens.com", "shopapexel.com"],
+        electronics: ["apexel"],
+    },
+    {
+        company: "Viltrox",
+        domains: ["viltrox.com", "viltrox.com.cn"],
+        electronics: ["viltrox", "ビルトロックス"],
+    },
+    { company: "TTArtisan", domains: ["ttartisan.com"], electronics: ["ttartisan", "銘匠光学"] },
+    { company: "7artisans", domains: ["7artisans.com"], electronics: ["7artisans", "七工匠"] },
+    {
+        company: "DZO Optics",
+        domains: ["dzoptics.com", "thypoch.com"],
+        electronics: ["dzofilm", "thypoch", "タイポッシュ"],
+    },
+    { company: "AstrHori", domains: ["astrhori.com", "astrhori.cn"], electronics: ["astrhori"] },
+    { company: "Brightin Star", domains: ["brightinstar.com"], electronics: ["brightin star"] },
+    {
+        company: "Venus Optics",
+        domains: ["venuslens.net", "laowacine.com"],
+        electronics: ["laowa", "ラオワ", "venus optics"],
+    },
+    { company: "Zhongyi Optics", domains: ["zyoptics.net"], electronics: ["mitakon", "中一光学"] },
+    { company: "KIPON", domains: ["kipon.com"], electronics: [{ name: "KIPON", caps: true }] },
+    { company: "Leofoto", domains: ["leofoto.cn"], electronics: ["leofoto", "レオフォト"] },
+    { company: "SIRUI", domains: ["sirui.com"], electronics: ["sirui", "シルイ"] },
+    { company: "Benro", domains: ["benro.com", "benro.jp"], electronics: ["benro", "ベンロ"] },
+    { company: "JJC", domains: ["jjc.cc"], electronics: [{ name: "JJC", caps: true }] },
+    { company: "PGYTECH", domains: ["pgytech.com"], electronics: ["pgytech"] },
+    { company: "ZWO", domains: ["zwoastro.com"], electronics: [{ name: "ZWO", caps: true }] },
+    {
+        company: "Nanlite",
+        domains: ["nanlite.com", "nanlite.jp"],
+        electronics: ["nanlite", "nanguang", "ナンライト"],
+    },
+    { company: "Aputure", domains: ["aputure.com", "aputureus.com"], electronics: ["aputure"] },
+    { company: "Jinbei", domains: ["jinbei-sh.cn"], electronics: [{ name: "JINBEI", caps: true }] },
+    {
+        company: "Hollyland",
+        domains: ["hollyland.com"],
+        electronics: ["hollyland", "ホーリーランド"],
+    },
+    { company: "Hohem", domains: ["hohem.com"], electronics: ["hohem", "ホーヘム"] },
+    {
+        company: "FeiyuTech",
+        domains: ["feiyu-tech.com"],
+        electronics: ["feiyutech", "フェイユーテック"],
+    },
+    {
+        company: "Gudsen",
+        domains: ["gudsen.com"],
+        // Also a coffee and a given name
+        electronics: [{ name: "MOZA", caps: true, weak: true }, "gudsen"],
+    },
     { company: "Zhiyun", domains: ["zhiyun-tech.com"], electronics: ["zhiyun"] },
     {
         company: "Hikvision",
@@ -590,7 +827,25 @@ const COMPANIES = [
         domains: ["haier.com", "haier.co.jp", "aqua-has.com"],
         electronics: ["haier", "ハイアール", { name: "AQUA", caps: true, weak: true }],
     },
-    { company: "Midea", electronics: ["midea"] },
+    { company: "Midea", electronics: ["midea", "comfee", { name: "コンフィー", weak: true }] },
+    { company: "Skyworth", domains: ["skyworth.com"], electronics: ["skyworth", "スカイワース"] },
+    { company: "Konka", domains: ["konka.com"], electronics: ["konka"] },
+    {
+        company: "ILIFE",
+        domains: ["iliferobot.com"],
+        electronics: [{ name: "ILIFE", caps: true, weak: true }],
+    },
+    { company: "Laifen", domains: ["laifen.com"], electronics: ["laifen", "ライフェン"] },
+    { company: "Soocas", domains: ["soocas.com"], electronics: ["soocas", "ソーカス"] },
+    {
+        company: "AMIRO",
+        domains: ["amiro.jp"],
+        electronics: [
+            { name: "AMIRO", caps: true, weak: true },
+            { name: "アミロ", weak: true },
+        ],
+    },
+    { company: "Yuwell", domains: ["yuwell.com"], electronics: ["yuwell", "ユーウェル"] },
     {
         company: "Roborock",
         domains: ["roborock.com"],
@@ -599,7 +854,8 @@ const COMPANIES = [
     {
         company: "Dreame",
         domains: ["dreametech.com", "dreametech.jp", "dreame.tech"],
-        electronics: ["dreame"],
+        // MOVA is also a dance and a theater
+        electronics: ["dreame", { name: "MOVA", caps: true, weak: true }],
     },
     {
         company: "Ecovacs",
@@ -652,6 +908,7 @@ const COMPANIES = [
     { company: "Bambu Lab", domains: ["bambulab.com"], electronics: ["bambu lab"] },
     { company: "Flashforge", domains: ["flashforge.com"], electronics: ["flashforge"] },
     { company: "Snapmaker", domains: ["snapmaker.com"], electronics: ["snapmaker"] },
+    { company: "Tiertime", domains: ["tiertime.com", "tiertime.net"], electronics: ["tiertime"] },
     { company: "xTool", domains: ["xtool.com"], electronics: [{ name: "xTool", caps: true }] },
 
     // Games

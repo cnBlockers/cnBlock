@@ -104,6 +104,9 @@
     "ruleElectronics": {
         "message": "家電・電子機器"
     },
+    "rulePc": {
+        "message": "PC・周辺機器"
+    },
     "ruleGames": {
         "message": "ゲーム"
     },
