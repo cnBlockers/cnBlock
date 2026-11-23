@@ -11,7 +11,7 @@
     // README lines that are prose, not code
     const LINES = "p,li,h1,h2,h3,h4,h5,h6,td"
 
-    // The page part hidden, and the address it was hidden for
+    // The page part hidden, and the address and title it was hidden for
     /** @type {Element | null} */
     let hidden = null
     let at = ""
@@ -55,9 +55,12 @@
         return Boolean(last.bad)
     }
 
+    // The page as it is now: the title changes a moment after the address on in-page moves
+    const page = () => `${location.href}\n${document.title}`
+
     function refresh() {
-        // In-page moves reuse the page, so show it again on a new address
-        if (hidden && (at !== location.href || !hidden.isConnected || !active)) {
+        // In-page moves reuse the page, so show it again on a new address or title
+        if (hidden && (at !== page() || !hidden.isConnected || !active)) {
             show(hidden)
             hidden = null
         }
@@ -67,7 +70,7 @@
         if (!main || !badPage()) return
         hide(main)
         hidden = main
-        at = location.href
+        at = page()
     }
 
     let waiting = false
