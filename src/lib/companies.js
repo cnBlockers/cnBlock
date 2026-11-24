@@ -71,10 +71,43 @@ const COMPANIES = [
             "TiMi Studio Group",
             "LightSpeed Studios",
         ],
-        games: ["tencent games", "honor of kings"],
+        games: [
+            "tencent games",
+            "honor of kings",
+            "monster hunter outlanders",
+            "モンスターハンター アウトランダーズ",
+            "モンハンアウトランダーズ",
+            "arena breakout",
+            "Call of Duty: Mobile",
+            "morefun studios",
+        ],
         ai: ["hunyuan", "yuanbao", "腾讯元宝"],
-        social: ["wechat", "weixin", "微信", "ウィーチャット", "joox"],
-        companies: ["tencent", "腾讯", "騰訊", "テンセント"],
+        social: [
+            "wechat",
+            "weixin",
+            "微信",
+            "ウィーチャット",
+            "joox",
+            "腾讯视频",
+            "wetv",
+            "qq music",
+            "QQ音乐",
+            // Also a plain phrase
+            { name: "Webnovel", weak: true },
+        ],
+        companies: [
+            "tencent",
+            "腾讯",
+            "騰訊",
+            "テンセント",
+            "tdesign",
+            "ncnn",
+            "mmkv",
+            "sogou",
+            "搜狗",
+            "china literature",
+            "阅文集团",
+        ],
     },
     {
         company: "ByteDance",
@@ -97,9 +130,13 @@ const COMPANIES = [
             "picoxr.com",
             "fanqienovel.com",
             "fizzo.org",
+            "lynxjs.org",
         ],
         studios: ["Nuverse"],
         ai: [
+            "ui-tars",
+            "deerflow",
+            "Midscene\\.js",
             "doubao",
             "seedance",
             "seedream",
@@ -127,7 +164,19 @@ const COMPANIES = [
             // Also a bird
             { name: "Lark", caps: true, weak: true },
         ],
-        companies: ["bytedance", "バイトダンス"],
+        companies: [
+            "bytedance",
+            "バイトダンス",
+            "rspack",
+            "rsbuild",
+            "rspress",
+            "rsdoctor",
+            "rslib",
+            "rstest",
+            "Modern\\.js",
+            "arco design",
+            "cloudwego",
+        ],
     },
     {
         company: "Alibaba",
@@ -147,10 +196,40 @@ const COMPANIES = [
             "cainiao.com",
             "youku.com",
             "ucweb.com",
+            "goofish.com",
         ],
-        ai: ["qwen", "tongyi", "通义千问", "通義千問"],
-        shopping: ["aliexpress", "taobao", "tmall", "淘宝", "淘寶", "タオバオ"],
+        ai: ["qwen", "tongyi", "通义千问", "通義千問", "通义万相"],
+        shopping: [
+            "aliexpress",
+            "taobao",
+            "tmall",
+            "淘宝",
+            "淘寶",
+            "タオバオ",
+            "xianyu",
+            "goofish",
+            "闲鱼",
+            "Ele\\.me",
+            "饿了么",
+            "fliggy",
+            "飞猪",
+            "cainiao",
+            "菜鸟",
+        ],
+        social: ["youku", "优酷"],
         companies: [
+            "apache dubbo",
+            "nacos",
+            "rocketmq",
+            "seata",
+            "ahooks",
+            "formily",
+            "element ui",
+            "elemefe",
+            "gaode",
+            "高德地图",
+            // Also a short form used by others
+            { name: "Amap", weak: true },
             "alibaba",
             "阿里巴巴",
             "アリババグループ",
@@ -178,20 +257,32 @@ const COMPANIES = [
         company: "Ant Group",
         domains: ["antgroup.com", "alipay.com"],
         shopping: ["alipay", "支付宝"],
+        companies: ["ant design", "oceanbase", "umijs", "Egg\\.js"],
     },
     {
         company: "Baidu",
         domains: ["baidu.com", "baidu.jp", "baidu.co.jp", "simeji.me"],
-        ai: ["文心一言", { name: "ERNIE", caps: true }],
-        // Not the shrine visits お百度 and 百度参り
-        companies: ["baidu", "(?<!お)百度(?!参|詣)", "バイドゥ"],
+        ai: ["文心一言", { name: "ERNIE", caps: true }, "paddlepaddle", "paddleocr", "飞桨"],
+        social: ["simeji", "facemoji"],
+        companies: [
+            "baidu",
+            // Not the shrine visits お百度 and 百度参り
+            "(?<!お)百度(?!参|詣)",
+            "バイドゥ",
+            "echarts",
+            "apollo go",
+            "萝卜快跑",
+        ],
     },
     {
         company: "NetEase",
         domains: ["netease.com", "neteasegames.com", "163.com", "youdao.com", "lofter.com"],
-        studios: ["NetEase", "NetEase Games"],
+        studios: ["NetEase", "NetEase Games", "Everstone Studio"],
         games: [
             "netease",
+            "eggy party",
+            "蛋仔派对",
+            "everstone studio",
             "naraka bladepoint",
             "sea of remnants",
             "ネットイース",
@@ -206,6 +297,7 @@ const COMPANIES = [
             // Also a Sanskrit word and a given name
             { name: "Ananta", caps: true, weak: true },
         ],
+        social: ["网易云音乐"],
         companies: ["网易", "網易"],
     },
     {
@@ -216,7 +308,8 @@ const COMPANIES = [
     {
         company: "Kuaishou",
         domains: ["kuaishou.com", "kling.ai", "klingai.com"],
-        ai: ["kling ai"],
+        // Kolors is also a word and a band name
+        ai: ["kling ai", { name: "Kolors", caps: true, weak: true }],
         // Also a word for quick
         social: ["kuaishou", { name: "快手", weak: true }],
     },
@@ -238,6 +331,12 @@ const COMPANIES = [
         domains: ["meitu.com", "meituxiuxiu.com", "wink.ai", "designkit.com", "roboneo.com"],
         social: ["meitu", "beautyplus", "beautycam", "美图秀秀"],
     },
+    { company: "Mango TV", social: ["mango tv", "芒果TV"] },
+    { company: "Dianzhong", social: ["dramabox", "dianzhong", "点众科技"] },
+    { company: "HUYA", domains: ["huya.com"], social: [{ name: "HUYA", caps: true }, "虎牙直播"] },
+    { company: "DouYu", social: ["douyu", "斗鱼"] },
+    { company: "Douban", social: ["douban", "豆瓣"] },
+    { company: "Ximalaya", domains: ["ximalaya.com"], social: ["ximalaya", "喜马拉雅"] },
 
     // AI
     {
@@ -254,7 +353,7 @@ const COMPANIES = [
     {
         company: "Zhipu",
         domains: ["z.ai"],
-        ai: ["chatglm", "glm-4", "glm-5", "zhipu", "智谱"],
+        ai: ["chatglm", "glm-4", "glm-5", "zhipu", "智谱", "cogvideox"],
     },
     {
         company: "MiniMax",
@@ -285,6 +384,15 @@ const COMPANIES = [
         // Also a Latin word and a given name
         ai: [{ name: "Manus", caps: true, weak: true }],
     },
+    { company: "ModelBest", ai: ["modelbest", "minicpm", "openbmb", "面壁智能"] },
+    { company: "Labring", ai: ["fastgpt", "环界云计算"] },
+    {
+        company: "Kunlun Tech",
+        domains: ["kunlun.com", "skywork.ai"],
+        // Also a plain word
+        ai: [{ name: "Skywork", caps: true, weak: true }],
+        companies: ["kunlun tech", "昆仑万维"],
+    },
 
     // Shopping and services
     { company: "JD.com", domains: ["jd.com"], shopping: ["京东", "京東"] },
@@ -295,7 +403,6 @@ const COMPANIES = [
     },
     { company: "SHEIN", domains: ["shein.com", "romwe.com"], shopping: ["shein", "希音"] },
     { company: "Cider", domains: ["shopcider.com"] },
-    { company: "YesStyle", domains: ["yesstyle.com"] },
     { company: "Halara", domains: ["halara.com", "thehalara.jp"] },
     { company: "DHgate", domains: ["dhgate.com"], shopping: ["dhgate", "敦煌网"] },
     { company: "Banggood", domains: ["banggood.com"], shopping: ["banggood"] },
@@ -304,7 +411,20 @@ const COMPANIES = [
         domains: ["meituan.com", "dianping.com", "keeta.com"],
         shopping: ["meituan", "美团"],
     },
-    { company: "Trip.com", domains: ["trip.com", "ctrip.com"], shopping: ["ctrip", "携程"] },
+    {
+        company: "Trip.com",
+        domains: ["trip.com", "ctrip.com"],
+        shopping: ["ctrip", "携程", "qunar", "去哪儿"],
+    },
+    { company: "Tongcheng Travel", shopping: ["tongcheng travel", "同程旅行"] },
+    { company: "Dewu", shopping: ["dewu", "poizon", "得物"] },
+    { company: "UnionPay", shopping: ["unionpay", "银联", "銀聯"] },
+    {
+        company: "DiDi",
+        domains: ["didiglobal.com"],
+        // DiDi alone is also a given name
+        companies: ["didi global", "滴滴"],
+    },
     {
         company: "Futu",
         domains: ["futunn.com", "moomoo.com"],
@@ -316,16 +436,23 @@ const COMPANIES = [
         companies: ["tiger brokers", "老虎證券", "老虎证券"],
     },
     { company: "Kanzhun", domains: ["zhipin.com"], companies: ["BOSS直聘"] },
-    { company: "Hello Group", domains: ["immomo.com", "hellogroup.com"] },
-    { company: "Cheetah Mobile", domains: ["cmcm.com"] },
+    { company: "Hello Group", domains: ["immomo.com", "hellogroup.com"], social: ["探探"] },
+    { company: "Cheetah Mobile", domains: ["cmcm.com", "cleanmasterofficial.com"] },
     {
         company: "Kingsoft",
-        domains: ["wps.com", "wps365.jp", "kingsoft.jp"],
-        companies: ["kingsoft", "キングソフト", "wps office"],
+        domains: ["wps.com", "wps365.jp", "kingsoft.jp", "kingsoft.com"],
+        companies: ["kingsoft", "キングソフト", "wps office", "金山云"],
     },
     {
         company: "Wondershare",
-        domains: ["wondershare.com", "wondershare.jp", "wondershare.co.jp"],
+        domains: [
+            "wondershare.com",
+            "wondershare.jp",
+            "wondershare.co.jp",
+            "edrawsoft.com",
+            "tomoviee.ai",
+            "media.io",
+        ],
         companies: [
             "wondershare",
             "filmora",
@@ -333,8 +460,30 @@ const COMPANIES = [
             "pdfelement",
             "recoverit",
             "uniconverter",
+            "Dr\\.Fone",
+            "democreator",
+            "virbo",
+            "mobiletrans",
+            "edrawmax",
+            "edrawmind",
+            "Edraw\\.AI",
         ],
     },
+    {
+        company: "Qihoo 360",
+        domains: ["360.cn", "360totalsecurity.com"],
+        companies: ["qihoo", "奇虎"],
+    },
+    {
+        company: "PingCAP",
+        domains: ["pingcap.com"],
+        companies: ["pingcap", { name: "TiDB", caps: true }, { name: "TiKV", caps: true }],
+    },
+    { company: "QingCloud", companies: ["qingcloud", "kubesphere", "青云"] },
+    { company: "UnionTech", companies: ["uniontech software", "deepin", "统信"] },
+    { company: "Kylin Software", companies: ["openkylin", "麒麟软件"] },
+    // Vant is also a word in some languages
+    { company: "Youzan", companies: ["youzan", "有赞", { name: "Vant", caps: true, weak: true }] },
 
     // Software that writes many Japanese how-to pages
     {
@@ -354,7 +503,7 @@ const COMPANIES = [
     },
     {
         company: "Apowersoft",
-        domains: ["apowersoft.com", "apowersoft.jp"],
+        domains: ["apowersoft.com", "apowersoft.jp", "letsview.com"],
         companies: ["apowersoft", "gitmind"],
     },
     {
@@ -364,13 +513,13 @@ const COMPANIES = [
     },
     {
         company: "Digiarty",
-        domains: ["digiarty.com", "videoproc.com", "aiarty.com"],
+        domains: ["digiarty.com", "videoproc.com", "aiarty.com", "macxdvd.com", "winxdvd.com"],
         companies: ["digiarty", "videoproc", "aiarty"],
     },
     {
         company: "Tenorshare",
-        domains: ["tenorshare.com", "tenorshare.net", "tenorshare.jp"],
-        companies: ["tenorshare", "4ddig", "reiboot", "4ukey", "ultdata"],
+        domains: ["tenorshare.com", "tenorshare.net", "tenorshare.jp", "tenorshare.tw"],
+        companies: ["tenorshare", "4ddig", "reiboot", "4ukey", "ultdata", "icarefone"],
     },
     {
         company: "Aiseesoft",
@@ -378,8 +527,24 @@ const COMPANIES = [
         companies: ["aiseesoft", "fonelab"],
     },
     { company: "FonePaw", domains: ["fonepaw.com"], companies: ["fonepaw"] },
-    { company: "Leawo", domains: ["leawo.org"], companies: ["leawo", "cleverget"] },
-    { company: "ZWSOFT", domains: ["zwsoft.com", "zwsoft.co.jp"], companies: ["zwsoft", "zwcad"] },
+    { company: "Leawo", domains: ["leawo.org", "leawo.com"], companies: ["leawo", "cleverget"] },
+    {
+        company: "ZWSOFT",
+        domains: ["zwsoft.com", "zwsoft.co.jp", "zwcad.com"],
+        companies: ["zwsoft", "zwcad"],
+    },
+    {
+        company: "Everimaging",
+        domains: ["fotor.com", "everimaging.com", "pxbee.com", "facewow.ai"],
+        companies: ["everimaging", "fotor"],
+    },
+    { company: "Coolmuster", domains: ["coolmuster.com"], companies: ["coolmuster"] },
+    {
+        company: "iMobie",
+        domains: ["imobie.com"],
+        companies: ["imobie", "anytrans", "phonerescue", "droidkit"],
+    },
+    { company: "Gihosoft", domains: ["gihosoft.com"], companies: ["gihosoft"] },
 
     // Phones, tablets and screens
     {
@@ -393,7 +558,13 @@ const COMPANIES = [
             { name: "POCO", caps: true, weak: true },
         ],
     },
-    { company: "Huawei", domains: ["huawei.com"], electronics: ["huawei", "ファーウェイ"] },
+    {
+        company: "Huawei",
+        domains: ["huawei.com"],
+        electronics: ["huawei", "ファーウェイ", "harmonyos", "openharmony"],
+        ai: ["mindspore"],
+        companies: ["openeuler", "kubeedge", "opengemini"],
+    },
     {
         company: "Honor",
         domains: ["honor.com", "hihonor.com"],
@@ -444,6 +615,13 @@ const COMPANIES = [
     { company: "Doogee", domains: ["doogee.com"], electronics: ["doogee"] },
     { company: "Blackview", domains: ["blackview.hk"], electronics: ["blackview"] },
     { company: "Unihertz", domains: ["unihertz.com"], electronics: ["unihertz"] },
+    { company: "Oukitel", domains: ["oukitel.com"], electronics: ["oukitel"] },
+    { company: "Cubot", domains: ["cubot.net"], electronics: ["cubot"] },
+    { company: "BOE", electronics: ["boe technology", "京东方"] },
+    { company: "Tianma", electronics: ["tianma microelectronics", "天马微电子"] },
+    { company: "Goodix", electronics: ["goodix", "汇顶"] },
+    { company: "Quectel", domains: ["quectel.com"], electronics: ["quectel", "移远"] },
+    { company: "Fibocom", domains: ["fibocom.com"], electronics: ["fibocom", "广和通"] },
     { company: "Onyx", domains: ["boox.com"], electronics: ["boox", { name: "文石", weak: true }] },
     {
         company: "XREAL",
@@ -469,7 +647,8 @@ const COMPANIES = [
     // PCs, parts and peripherals
     { company: "Chuwi", domains: ["chuwi.com"], pc: ["chuwi"] },
     { company: "Teclast", domains: ["teclast.com"], pc: ["teclast"] },
-    { company: "Lenovo", domains: ["lenovo.com"], pc: ["lenovo", "レノボ"] },
+    { company: "Lenovo", domains: ["lenovo.com"], pc: ["lenovo", "レノボ", "thinkpad"] },
+    { company: "ACEMAGIC", pc: ["acemagic", "nipogi", "cyx industrial"] },
     {
         company: "MINISFORUM",
         domains: ["minisforum.com", "minisforum.jp"],
@@ -498,6 +677,8 @@ const COMPANIES = [
         pc: [{ name: "GPD", caps: true, weak: true }],
     },
     { company: "Anbernic", domains: ["anbernic.com"], pc: ["anbernic"] },
+    { company: "Miyoo", pc: ["miyoo"] },
+    { company: "Powkiddy", pc: ["powkiddy"] },
     {
         company: "KTC",
         domains: ["ktc.cn"],
@@ -513,6 +694,7 @@ const COMPANIES = [
     },
     { company: "XPPen", domains: ["xp-pen.com"], pc: ["xp-pen", "xppen"] },
     { company: "Huion", domains: ["huion.com"], pc: ["huion"] },
+    { company: "VEIKK", pc: ["veikk"] },
     { company: "Xencelabs", domains: ["xencelabs.com"], pc: ["xencelabs"] },
     { company: "8BitDo", domains: ["8bitdo.com"], pc: ["8bitdo"] },
     { company: "GameSir", domains: ["gamesir.com"], pc: ["gamesir"] },
@@ -552,6 +734,11 @@ const COMPANIES = [
     },
     { company: "Huntkey", domains: ["huntkey.com"], pc: ["huntkey"] },
     { company: "BIWIN", domains: ["biwin.com.cn"], pc: ["biwin"] },
+    { company: "Longsys", pc: ["longsys", "江波龙"] },
+    { company: "Netac", pc: ["netac", "朗科"] },
+    { company: "Fanxiang", pc: ["fanxiang"] },
+    { company: "KingBank", pc: ["kingbank", "金百达"] },
+    { company: "Powev", pc: ["gloway", "光威"] },
     {
         company: "ORICO",
         domains: ["orico.cc"],
@@ -576,6 +763,40 @@ const COMPANIES = [
     { company: "Tenda", pc: [{ name: "tenda", weak: true }] },
     { company: "Pantum", domains: ["pantum.com"], pc: ["pantum", "パンタム"] },
     { company: "CZUR", domains: ["czur.com"], pc: [{ name: "CZUR", caps: true }] },
+    { company: "H3C", domains: ["h3c.com"], pc: [{ name: "H3C", caps: true }, "新华三"] },
+    { company: "Inspur", pc: ["inspur", "浪潮"] },
+    { company: "Sugon", pc: ["sugon", "中科曙光"] },
+
+    // Chips, memory and boards
+    { company: "YMTC", pc: [{ name: "YMTC", caps: true }, "yangtze memory", "长江存储"] },
+    { company: "CXMT", pc: [{ name: "CXMT", caps: true }, "changxin memory", "长鑫存储"] },
+    { company: "Loongson", pc: ["loongson", "龙芯"] },
+    { company: "Zhaoxin", pc: ["zhaoxin", "兆芯"] },
+    { company: "Hygon", pc: ["hygon", "海光信息"] },
+    { company: "Moore Threads", pc: ["moore threads", "摩尔线程"] },
+    { company: "Cambricon", pc: ["cambricon", "寒武纪"] },
+    { company: "CIX Technology", pc: ["cix p1", "此芯"] },
+    { company: "Rockchip", pc: ["rockchip", "瑞芯微"] },
+    { company: "Allwinner", pc: ["allwinner", "全志科技"] },
+    {
+        company: "SMIC",
+        // Also the French minimum wage
+        pc: [{ name: "SMIC", caps: true, weak: true }, "中芯国际"],
+    },
+    { company: "Hua Hong", pc: ["hua hong semiconductor", "华虹半导体"] },
+    {
+        company: "Espressif",
+        domains: ["espressif.com"],
+        pc: ["espressif", "esp32", "esp8266", "乐鑫"],
+    },
+    { company: "GigaDevice", domains: ["gigadevice.com"], pc: ["gigadevice", "gd32", "兆易创新"] },
+    { company: "WCH", pc: ["ch340", "ch343", "qinheng"] },
+    { company: "Shenzhen Xunlong", pc: ["orange pi", "shenzhen xunlong"] },
+    { company: "JLC", domains: ["jlcpcb.com", "lcsc.com"], pc: ["jlcpcb", "lcsc", "easyeda"] },
+    { company: "PCBWay", domains: ["pcbway.com"], pc: ["pcbway"] },
+    { company: "Seeed Studio", pc: ["seeed studio", "seeed"] },
+    { company: "M5Stack", pc: ["m5stack"] },
+    { company: "Waveshare", domains: ["waveshare.com"], pc: ["waveshare"] },
 
     // Chargers, audio and accessories
     {
@@ -604,7 +825,23 @@ const COMPANIES = [
     },
     { company: "Baseus", domains: ["baseus.com"], electronics: ["baseus"] },
     { company: "Aukey", domains: ["aukey.com"], electronics: ["aukey"] },
-    { company: "RAVPower", domains: ["ravpower.jp"], electronics: ["ravpower"] },
+    {
+        company: "RAVPower",
+        domains: ["ravpower.jp"],
+        electronics: [
+            "ravpower",
+            "taotronics",
+            "hootoo",
+            "sunvalley group",
+            // Also a short word and a given name
+            { name: "VAVA", caps: true, weak: true },
+        ],
+    },
+    { company: "Joyroom", electronics: ["joyroom", "机乐堂"] },
+    { company: "LDNIO", electronics: [{ name: "LDNIO", caps: true }] },
+    { company: "Essager", electronics: ["essager"] },
+    { company: "Nillkin", domains: ["nillkin.com"], electronics: ["nillkin"] },
+    { company: "Benks", electronics: ["benks"] },
     { company: "Sharge", domains: ["sharge.com"], electronics: ["sharge", "shargeek"] },
     { company: "Charmast", domains: ["charmast.com"], electronics: ["charmast"] },
     {
@@ -669,6 +906,17 @@ const COMPANIES = [
     },
     { company: "SIMGOT", domains: ["simgot.com"], electronics: ["simgot", "シムゴット"] },
     { company: "xDuoo", domains: ["xduoo.net"], electronics: ["xduoo"] },
+    { company: "iBasso Audio", electronics: ["ibasso"] },
+    {
+        company: "Zidoo",
+        domains: ["eversolo.com", "luxsinaudio.com"],
+        electronics: ["zidoo", "eversolo", "luxsin"],
+    },
+    { company: "KZ Acoustics", electronics: ["kz acoustics", "knowledge zenith"] },
+    { company: "Hidizs", electronics: ["hidizs"] },
+    { company: "Aune", electronics: ["aune audio"] },
+    { company: "TINHIFI", electronics: ["tinhifi"] },
+    { company: "TANGZU", electronics: ["tangzu"] },
     {
         company: "Shokz",
         domains: ["shokz.com", "shokz.com.cn"],
@@ -680,6 +928,7 @@ const COMPANIES = [
         electronics: ["amazfit", "アマズフィット"],
     },
     { company: "Mibro", domains: ["mibrofit.com"], electronics: ["mibro", "ミブロ"] },
+    { company: "KOSPET", electronics: ["kospet", "amazwear"] },
     {
         company: "iGPSPORT",
         domains: ["igpsport.com"],
@@ -777,6 +1026,22 @@ const COMPANIES = [
     },
     { company: "Dahua", domains: ["imou.com"], electronics: ["dahua", "imou"] },
     { company: "Autel", electronics: [{ name: "autel", weak: true }] },
+    { company: "Yongnuo", electronics: ["yongnuo", "永诺"] },
+    { company: "Accsoon", electronics: ["accsoon"] },
+    { company: "Hubsan", electronics: ["hubsan"] },
+    { company: "Potensic", electronics: ["potensic"] },
+    {
+        company: "Zero Zero Robotics",
+        domains: ["hoverair.com"],
+        electronics: ["hoverair", "zero zero robotics"],
+    },
+    { company: "Unitree", electronics: ["unitree", "宇树"] },
+    { company: "AgiBot", electronics: ["agibot", "智元机器人"] },
+    { company: "Megvii", electronics: ["megvii", "Face\\+\\+", "旷视"] },
+    { company: "CloudWalk", electronics: ["cloudwalk technology", "云从科技"] },
+    { company: "Horizon Robotics", electronics: ["horizon robotics", "地平线机器人"] },
+    { company: "Pony.ai", electronics: ["Pony\\.ai", "小马智行"] },
+    { company: "WeRide", electronics: ["weride", "文远知行"] },
     {
         company: "Segway-Ninebot",
         domains: ["ninebot.com", "segway.com", "navimow.com"],
@@ -796,6 +1061,56 @@ const COMPANIES = [
         electronics: [{ name: "NIO", caps: true, weak: true }, "onvo"],
     },
     { company: "Li Auto", domains: ["lixiang.com"], electronics: ["li auto"] },
+    { company: "Geely", domains: ["geely.com"], electronics: ["geely", "吉利汽车", "Lynk & Co"] },
+    {
+        company: "Chery",
+        domains: ["cheryinternational.com"],
+        electronics: [
+            "omoda",
+            "jaecoo",
+            "exeed",
+            "jetour",
+            "奇瑞",
+            "オモダ",
+            "ジェイクー",
+            // Also a common typo of cherry
+            { name: "Chery", caps: true, weak: true },
+        ],
+    },
+    {
+        company: "Great Wall Motor",
+        domains: ["gwm-global.com"],
+        electronics: [{ name: "GWM", caps: true }, "great wall motor", "haval", "长城汽车"],
+    },
+    { company: "SAIC Motor", domains: ["saicmotor.com"], electronics: ["saic motor", "上汽"] },
+    {
+        company: "Changan",
+        domains: ["globalchangan.com", "changan.com.cn"],
+        // Also an old name of Xi'an
+        electronics: [{ name: "Changan", caps: true, weak: true }, "deepal", "avatr", "长安汽车"],
+    },
+    {
+        company: "GAC",
+        domains: ["gacgroup.com", "gac.com.cn"],
+        electronics: [{ name: "GAC", caps: true, weak: true }, "hyptec", "广汽", "広州汽車"],
+    },
+    { company: "Leapmotor", domains: ["leapmotor.net"], electronics: ["leapmotor", "零跑"] },
+    {
+        company: "Dongfeng",
+        domains: ["dongfeng-global.com"],
+        electronics: ["dongfeng", "东风汽车", "東風汽車", "ドンフェン"],
+    },
+    {
+        company: "FAW",
+        electronics: [{ name: "FAW", caps: true }, "hongqi", "一汽", "红旗汽车"],
+    },
+    {
+        company: "Seres",
+        // AITO is also a Finnish word
+        electronics: [{ name: "AITO", caps: true, weak: true }, "seres group", "赛力斯"],
+    },
+    { company: "Wuling", electronics: ["wuling", "五菱"] },
+    { company: "ENGWE", domains: ["engwe.com"], electronics: ["engwe"] },
     { company: "Yadea", domains: ["yadea.com"], electronics: ["yadea"] },
     {
         company: "NIU",
@@ -816,7 +1131,15 @@ const COMPANIES = [
     },
 
     // Home and appliances
-    { company: "TCL", domains: ["tcl.com"], electronics: [{ name: "TCL", caps: true }] },
+    {
+        company: "TCL",
+        domains: ["tcl.com"],
+        electronics: [{ name: "TCL", caps: true }, { name: "CSOT", caps: true }, "华星光电"],
+    },
+    { company: "Galanz", domains: ["galanz.com"], electronics: ["galanz", "格兰仕"] },
+    { company: "Joyoung", electronics: ["joyoung", "九阳"] },
+    { company: "Deerma", domains: ["deerma.com"], electronics: ["deerma", "德尔玛"] },
+    { company: "yeedi", domains: ["yeedi.com"], electronics: ["yeedi"] },
     {
         company: "Hisense",
         domains: ["hisense.com", "hisense.co.jp"],
@@ -890,7 +1213,7 @@ const COMPANIES = [
         ],
     },
 
-    // Power stations and 3D printers
+    // Power, batteries, solar and 3D printers
     { company: "Jackery", domains: ["jackery.com"], electronics: ["jackery"] },
     { company: "EcoFlow", domains: ["ecoflow.com"], electronics: ["ecoflow"] },
     {
@@ -910,6 +1233,32 @@ const COMPANIES = [
     { company: "Snapmaker", domains: ["snapmaker.com"], electronics: ["snapmaker"] },
     { company: "Tiertime", domains: ["tiertime.com", "tiertime.net"], electronics: ["tiertime"] },
     { company: "xTool", domains: ["xtool.com"], electronics: [{ name: "xTool", caps: true }] },
+    { company: "AtomStack", domains: ["atomstack.com"], electronics: ["atomstack"] },
+    { company: "Sculpfun", electronics: ["sculpfun"] },
+    { company: "TwoTrees", electronics: ["twotrees"] },
+    {
+        company: "CATL",
+        domains: ["catl.com"],
+        electronics: [{ name: "CATL", caps: true }, "宁德时代"],
+    },
+    {
+        company: "LONGi",
+        domains: ["longi.com"],
+        electronics: [{ name: "LONGi", caps: true }, "隆基"],
+    },
+    {
+        company: "JinkoSolar",
+        domains: ["jinkosolar.com"],
+        electronics: ["jinkosolar", "jinko solar", "晶科能源"],
+    },
+    {
+        company: "Trina Solar",
+        domains: ["trinasolar.com"],
+        electronics: ["trina solar", "trinasolar", "天合光能"],
+    },
+    { company: "Growatt", domains: ["growatt.com"], electronics: ["growatt"] },
+    { company: "Gotion", electronics: ["gotion", "国轩高科"] },
+    { company: "EVE Energy", electronics: ["eve energy", "亿纬锂能"] },
 
     // Games
     {
@@ -1001,8 +1350,11 @@ const COMPANIES = [
     {
         company: "Aurogon",
         domains: ["aurogon.com", "gujiangame.com"],
-        games: ["ash echoes", "アッシュエコーズ", "古剑奇谭"],
+        games: ["ash echoes", "アッシュエコーズ", "古剑奇谭", "swords of legends"],
     },
+    { company: "AISNO Games", games: ["aisno games", "无期迷途"] },
+    { company: "Ultizero Games", games: ["ultizero games", "lost soul aside"] },
+    { company: "SPARK NEXA", games: ["spark nexa", "プロジェクト夢遊"] },
     {
         company: "iDreamSky",
         domains: ["idreamsky.com", "strinova.com"],
@@ -1107,4 +1459,96 @@ const COMPANIES = [
         games: ["dyson sphere program"],
     },
     { company: "Gamirror Games", studios: ["Gamirror Games"] },
+
+    // Brands that look Japanese
+    {
+        company: "MINISO",
+        note: "Apologized in 2022 for marketing itself as a Japanese brand",
+        domains: ["miniso.com"],
+        shopping: ["miniso", "名创优品", "名創優品", "メイソウ"],
+    },
+    {
+        company: "Chi Forest",
+        note: "Formerly Genki Forest, with a Japanese-style name and label",
+        companies: ["chi forest", "genki forest", "元气森林", "元気森林"],
+    },
+    {
+        company: "Nayuki",
+        note: "Dropped the Japanese の from its Chinese name in 2022",
+        companies: ["naixue", "奈雪的茶", "奈雪の茶"],
+    },
+    { company: "Marubi", companies: ["marubi"] },
+    {
+        company: "Florasis",
+        domains: ["florasis.com"],
+        companies: ["florasis", "花西子", "フローラシス"],
+    },
+    { company: "Judydoll", companies: ["judydoll", "橘朵"] },
+    {
+        company: "Flower Knows",
+        domains: ["flowerknows.co"],
+        // Also a plain phrase
+        companies: [{ name: "Flower Knows", caps: true, weak: true }, "flowerknows", "花知晓"],
+    },
+    {
+        company: "Yatsen",
+        domains: ["yatsenglobal.com"],
+        companies: ["yatsen holding", "perfect diary", "完美日记", "パーフェクトダイアリー"],
+    },
+    { company: "Focallure", companies: ["focallure", "pinkflash"] },
+    { company: "O.TWO.O", companies: [{ name: "O\\.TWO\\.O", caps: true }] },
+    { company: "Girlcult", companies: ["girlcult"] },
+    { company: "INTO YOU", companies: ["intoyou"] },
+    { company: "Urban Revivo", domains: ["urbanrevivo.com"], companies: ["urban revivo"] },
+
+    // Food, drink, goods and clothes
+    {
+        company: "Pop Mart",
+        companies: ["pop mart", "泡泡玛特", "ポップマート", "labubu", "ラブブ"],
+    },
+    { company: "Mixue", domains: ["mxbc.com"], companies: ["mixue", "蜜雪冰城"] },
+    { company: "Luckin Coffee", domains: ["lkcoffee.com"], companies: ["luckin", "瑞幸咖啡"] },
+    { company: "Chagee", companies: ["chagee", "霸王茶姬"] },
+    { company: "HeyTea", companies: ["heytea", "喜茶"] },
+    { company: "Haidilao", companies: ["haidilao", "海底捞", "海底撈"] },
+    // Wahaha is also a laugh
+    { company: "Wahaha", companies: [{ name: "Wahaha", caps: true, weak: true }, "娃哈哈"] },
+    { company: "Nongfu Spring", companies: ["nongfu spring", "农夫山泉"] },
+    {
+        company: "Tsingtao Brewery",
+        // Also an old name of Qingdao
+        companies: [{ name: "Tsingtao", caps: true, weak: true }, "青岛啤酒"],
+    },
+    { company: "Yili", companies: ["yili group", "伊利集团"] },
+    { company: "Li-Ning", domains: ["lining.com"], companies: ["li-ning", "李宁"] },
+    { company: "ANTA Sports", companies: ["anta sports", "安踏"] },
+    { company: "Bosideng", domains: ["bosideng.com"], companies: ["bosideng", "波司登"] },
+
+    // Telecom, travel, banks and logistics
+    { company: "China Mobile", companies: ["china mobile", "中国移动", "cmlink"] },
+    { company: "China Unicom", companies: ["china unicom", "中国联通"] },
+    { company: "China Telecom", companies: ["china telecom", "中国电信"] },
+    { company: "Air China", companies: ["air china", "中国国际航空"] },
+    { company: "China Eastern Airlines", companies: ["china eastern airlines", "中国东方航空"] },
+    { company: "China Southern Airlines", companies: ["china southern airlines", "中国南方航空"] },
+    { company: "Hainan Airlines", companies: ["hainan airlines", "海南航空"] },
+    { company: "Spring Airlines", domains: ["ch.com"], companies: ["spring airlines", "春秋航空"] },
+    {
+        company: "H World Group",
+        // No Latin Hanting, as it is also a name
+        companies: ["h world group", "huazhu", "华住", "汉庭"],
+    },
+    { company: "SF Express", companies: ["sf express", "顺丰"] },
+    { company: "COSCO Shipping", companies: [{ name: "COSCO", caps: true }, "中远海运"] },
+    { company: "ICBC", companies: [{ name: "ICBC", caps: true }, "中国工商银行"] },
+    { company: "Bank of China", companies: ["bank of china", "中国银行"] },
+
+    // Film, health and science
+    { company: "Haoliners", companies: ["haoliners", "绘梦"] },
+    { company: "Light Chaser Animation", companies: ["light chaser animation", "追光动画"] },
+    { company: "Chengdu Coco Cartoon", companies: ["coco cartoon", "ne zha 2", "哪吒之魔童闹海"] },
+    { company: "Enlight Media", companies: ["enlight media", "光线传媒"] },
+    { company: "Mindray", companies: ["mindray", "迈瑞"] },
+    { company: "BGI", companies: ["bgi group", "bgi genomics", "华大基因"] },
+    { company: "WuXi AppTec", companies: ["wuxi apptec", "药明康德"] },
 ]
