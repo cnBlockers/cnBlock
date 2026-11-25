@@ -34,11 +34,22 @@ function fresh(entry) {
 function lookupCache(name, db) {
     let timer = 0
 
-    /** Save the cache shortly after the last change. */
+    /** Save the cache now if a change is waiting. */
+    function flush() {
+        if (!timer) return
+        clearTimeout(timer)
+        timer = 0
+        api.storage.local.set({ [name]: db })
+    }
+
+    /** Save the cache, debounced by 1 s, since each save writes all of it. */
     function save() {
         clearTimeout(timer)
-        timer = setTimeout(() => api.storage.local.set({ [name]: db }), 1000)
+        timer = setTimeout(flush, 1000)
     }
+
+    // Leaving the page must not lose the answers still waiting for the debounce
+    addEventListener("pagehide", flush)
 
     /** @param {unknown} saved */
     function merge(saved) {
