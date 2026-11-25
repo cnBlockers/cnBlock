@@ -456,7 +456,6 @@
     // was off get looked up once it is on, as all units are watched again then
     watchCards({
         cards: CARD,
-        on: () => active,
         near(el) {
             // Units content.js already hid need no lookup
             const id = authorOf(el)

@@ -329,7 +329,7 @@ function linkUnit(a) {
 }
 
 /** @param {Element} root */
-function scanGeneric(root) {
+function scan(root) {
     // Blocks already checked in this pass, since text is often split by tags like <em>
     const judged = new Set()
     // Hide after the loops, so reading layout does not rerun after every change
@@ -392,16 +392,26 @@ function scanGeneric(root) {
     }
 }
 
-/** @param {Element} root */
-function scan(root) {
-    if (active) scanGeneric(root)
-}
-
 // Defaults until storage answers, so pages never flash content that should hide
 let settings = DEFAULTS
 
 // The settings the last scan hid by, besides the mode
 let basis = ""
+
+/**
+ * Whether text is Chinese that the settings hide: the text rule is on, and Traditional is not let
+ * through.
+ *
+ * @param {string} t
+ * @param {string} [lang]
+ */
+function hidesChinese(t, lang = "") {
+    return (
+        settings.rules.text &&
+        isChinese(t, lang) &&
+        !(settings.traditional && isTraditional(t, lang))
+    )
+}
 
 /**
  * Whether a block's text with its attributes is Chinese that the settings hide, or its text names
@@ -412,12 +422,7 @@ let basis = ""
  * @param {string} lang
  */
 function blocked(text, attrs, lang) {
-    const t = `${text} ${attrs}`
-    const chinese =
-        settings.rules.text &&
-        isChinese(t, lang) &&
-        !(settings.traditional && isTraditional(t, lang))
-    return chinese || isName(text, genres)
+    return hidesChinese(`${text} ${attrs}`, lang) || isName(text, genres)
 }
 
 /**
@@ -459,7 +464,7 @@ function apply() {
     document.querySelectorAll("[data-hs]").forEach(show)
     seen = new WeakSet()
     own = new WeakSet()
-    scan(document.documentElement)
+    if (active) scan(document.documentElement)
     shown = -1
     report()
 }
@@ -497,9 +502,27 @@ api.storage.onChanged.addListener((changes, area) => {
 
 /** @type {Set<Element>} */
 let q = new Set()
-let queued = false
 
 // Rescan added nodes once per frame, since pages can change many times per frame
+const rescan = perFrame(() => {
+    const batch = q
+    q = new Set()
+    if (!active) return
+
+    // A hidden unit that changed inside is shown and judged again, since pages reuse
+    // elements for new items
+    const units = new Set([...batch].map((el) => el.closest("[data-hs]")))
+    for (const unit of units) {
+        if (!unit || !own.has(unit)) continue
+        own.delete(unit)
+        show(unit)
+        for (const e of [unit, ...unit.querySelectorAll("*")]) seen.delete(e)
+        batch.add(unit)
+    }
+    batch.forEach(scan)
+    report()
+})
+
 new MutationObserver((ms) => {
     if (!active) return
 
@@ -522,27 +545,7 @@ new MutationObserver((ms) => {
             q.add(el)
         }
     }
-    if (queued) return
-
-    queued = true
-    requestAnimationFrame(() => {
-        queued = false
-        const batch = q
-        q = new Set()
-
-        // A hidden unit that changed inside is shown and judged again, since pages reuse
-        // elements for new items
-        const units = new Set([...batch].map((el) => el.closest("[data-hs]")))
-        for (const unit of units) {
-            if (!unit || !own.has(unit)) continue
-            own.delete(unit)
-            show(unit)
-            for (const e of [unit, ...unit.querySelectorAll("*")]) seen.delete(e)
-            batch.add(unit)
-        }
-        batch.forEach(scan)
-        report()
-    })
+    rescan()
 }).observe(document.documentElement, {
     childList: true,
     characterData: true,

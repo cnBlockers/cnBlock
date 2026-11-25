@@ -12,7 +12,6 @@
         '[data-testid="product-card"]',
         "#dp-container",
     ].join(",")
-    const COUNTRIES = new Set(["CN"])
 
     // A phone number with the calling code of China.
     const PHONE = /\+\s?86[\s-]?\d/
@@ -93,24 +92,12 @@
      *
      * @param {string} id
      */
-    async function infoOf(id) {
+    function infoOf(id) {
         const hit = fresh(db.sellers[id])
-        if (hit && hit.zh !== undefined) return hit
-
-        // Cards of one seller asking together share a single request.
-        let lookup = lookups.get(id)
-        if (!lookup) {
-            lookup = readInfo(id).finally(() => lookups.delete(id))
-            lookups.set(id, lookup)
-        }
-        return lookup
+        return hit && hit.zh !== undefined ? hit : readInfo(id)
     }
 
-    /** @type {Map<string, Promise<Seller>>} */
-    const lookups = new Map()
-
-    /** @param {string} id */
-    async function readInfo(id) {
+    const readInfo = sharedLookup(async (id) => {
         const doc = await page(`/sp?seller=${id}`)
         const lines = doc.querySelectorAll("#page-section-detail-seller-info .indent-left")
         const texts = [...lines].map((e) => e.textContent?.trim() ?? "")
@@ -143,7 +130,7 @@
 
         log("seller", id, "country", cc || "(none)", "phone", tel, "zh", zh, rows, texts)
         return (db.sellers[id] = { cc, tel, zh, t: Date.now() })
-    }
+    })
 
     // Regions where Chinese names are normal, so a name alone does not count
     const ALLOWED_REGIONS = new Set(["TW", "HK", "MO"])
@@ -155,8 +142,7 @@
      * @param {Seller} seller
      */
     const blocked = (seller) =>
-        COUNTRIES.has(seller.cc) ||
-        Boolean(seller.tel || (seller.zh && !ALLOWED_REGIONS.has(seller.cc)))
+        seller.cc === "CN" || Boolean(seller.tel || (seller.zh && !ALLOWED_REGIONS.has(seller.cc)))
 
     /**
      * Whether a seller id is already cached as blocked, so no queue or request is needed.
@@ -303,7 +289,6 @@
     // Judge a card by its seller only when it is about to be seen, since the pages are big
     watchCards({
         cards: CARD,
-        on: () => active,
         ready,
         near(card) {
             if (lookupOn() && !bad.has(card)) queue.add(card)

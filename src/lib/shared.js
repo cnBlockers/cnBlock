@@ -40,6 +40,35 @@ function withParents(host) {
     return host.split(".").map((_, i, p) => p.slice(i).join("."))
 }
 
+/**
+ * A function that runs fn on the next frame, once however often it is called before then.
+ *
+ * @param {() => void} fn
+ */
+function perFrame(fn) {
+    let queued = false
+    return () => {
+        if (queued) return
+        queued = true
+        requestAnimationFrame(() => {
+            queued = false
+            fn()
+        })
+    }
+}
+
+/**
+ * Runs fn once per frame while elements are added or removed on the page.
+ *
+ * @param {() => void} fn
+ */
+function onPageChange(fn) {
+    new MutationObserver(perFrame(fn)).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+    })
+}
+
 /** @type {Settings} */
 const DEFAULTS = {
     on: true,

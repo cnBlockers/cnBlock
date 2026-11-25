@@ -42,29 +42,14 @@
         /\/steam\/apps\/(\d+)\//.exec(card.querySelector("img")?.src ?? "")?.[1] ??
         ""
 
-    /** @type {Map<string, Promise<string[]>>} */
-    const lookups = new Map()
-
     /**
      * The developer and publisher names of a game, from the cache or Steam.
      *
      * @param {string} id
      */
-    async function namesOf(id) {
-        const hit = fresh(db.apps[id])
-        if (hit) return hit.names
+    const namesOf = (id) => fresh(db.apps[id])?.names ?? readNames(id)
 
-        // Cards of one game asking together share a single request.
-        let lookup = lookups.get(id)
-        if (!lookup) {
-            lookup = readNames(id).finally(() => lookups.delete(id))
-            lookups.set(id, lookup)
-        }
-        return lookup
-    }
-
-    /** @param {string} id */
-    async function readNames(id) {
+    const readNames = sharedLookup(async (id) => {
         const res = await fetch(`/api/appdetails?appids=${id}&l=english`, {
             credentials: "same-origin",
         })
@@ -77,7 +62,7 @@
         log("names of", id, names)
         db.apps[id] = { names, t: Date.now() }
         return names
-    }
+    })
 
     // On curator pages a card sits in a row or slide with the curator's text; hide all of it.
     const ROW = ".recommendation,.curator_featured .capsule"
@@ -123,7 +108,6 @@
     // Judge a card by its game's developer and publisher when it is about to be seen
     watchCards({
         cards: CARD,
-        on: () => active,
         // Bundles have no app id, and a card inside another card is skipped
         ready: (card) => Boolean(idOf(card)) && !card.parentElement?.closest(CARD),
         near: (card) => lookupOn() && queue.add(card),

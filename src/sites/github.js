@@ -16,9 +16,6 @@
     let hidden = null
     let at = ""
 
-    /** @param {string} t */
-    const chinese = (t) => isChinese(t) && !(settings.traditional && isTraditional(t))
-
     /**
      * Whether the README is mostly Chinese, so a line like 简体中文 in an English one does not count.
      *
@@ -29,7 +26,7 @@
             .filter((e) => !e.closest("pre") && !e.querySelector(LINES))
             .map((e) => e.textContent?.trim() ?? "")
             .filter(Boolean)
-        return lines.filter(chinese).length * 2 > lines.length
+        return lines.filter((l) => hidesChinese(l)).length * 2 > lines.length
     }
 
     // The last README judged, with its text length and verdict, so it is judged once
@@ -40,11 +37,11 @@
     function badPage() {
         const title = document.title
         const own = ISSUE.exec(title)?.[1] ?? DISCUSSION.exec(title)?.[1]
-        if (own) return chinese(own)
+        if (own) return hidesChinese(own)
 
         const about = REPO.exec(title)
         if (!about) return false
-        if (about[1] && chinese(about[1])) return true
+        if (about[1] && hidesChinese(about[1])) return true
         const readme = document.querySelector("article.markdown-body")
         if (!readme) return false
 
@@ -73,15 +70,7 @@
         at = page()
     }
 
-    let waiting = false
-    new MutationObserver(() => {
-        if (waiting) return
-        waiting = true
-        requestAnimationFrame(() => {
-            waiting = false
-            refresh()
-        })
-    }).observe(document.documentElement, { childList: true, subtree: true })
+    onPageChange(refresh)
 
     // content.js may have shown all hidden items after new settings; judge the page again
     afterSettings.push(() => {

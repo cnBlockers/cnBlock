@@ -100,6 +100,13 @@
     // Fresh keys failed too, so stop lookups on this page.
     let stopped = false
 
+    /** Drop keys that failed: read a fresh page next time, or stop if that failed too. */
+    function dropKeys() {
+        keys = undefined
+        stopped = stale
+        stale = true
+    }
+
     /** Whether lookups and their hiding are on. */
     const lookupOn = () => mayLookUp("x") && !stopped
 
@@ -156,9 +163,7 @@
 
         // Read once per page; on failure read a fresh page at the next try
         keys ??= readKeys(stale).catch((e) => {
-            keys = undefined
-            stopped = stale
-            stale = true
+            dropKeys()
             throw e
         })
         const { bearer, id } = await keys
@@ -181,11 +186,7 @@
         if (res.status === 429 || left <= RESERVE) queue.hold(reset || Date.now() + PAUSE)
 
         // A rotated query ID answers 400 or 404: read fresh keys once, then give up
-        if (res.status === 400 || res.status === 404) {
-            stopped = stale
-            stale = true
-            keys = undefined
-        }
+        if (res.status === 400 || res.status === 404) dropKeys()
         if (!res.ok) throw new Error(`status ${res.status} for ${handle}`)
 
         const body = await res.json()
@@ -243,7 +244,6 @@
     // was off get looked up once it is on, as all posts are watched again then
     watchCards({
         cards: POST,
-        on: () => active,
         near(post) {
             // Only posts content.js let through but may be Chinese need a lookup
             if (!lookupOn() || post.closest("[data-hs]") || !unsure(post)) return

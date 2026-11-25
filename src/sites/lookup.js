@@ -148,13 +148,31 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
 }
 
 /**
- * Watches the page for cards while `on`: hands each one to `near` when it is about to be seen, and
- * calls `refresh` after every look. Starts after `start` and the settings, and looks at all cards
- * again when the settings change, as content.js may show all hidden items then.
+ * A lookup by id that cards asking together share, so one request serves them all.
+ *
+ * @template T
+ * @param {(id: string) => Promise<T>} read
+ */
+function sharedLookup(read) {
+    /** @type {Map<string, Promise<T>>} */
+    const busy = new Map()
+    return (/** @type {string} */ id) => {
+        let lookup = busy.get(id)
+        if (!lookup) {
+            lookup = read(id).finally(() => busy.delete(id))
+            busy.set(id, lookup)
+        }
+        return lookup
+    }
+}
+
+/**
+ * Watches the page for cards while hiding is on: hands each one to `near` when it is about to be
+ * seen, and calls `refresh` after every look. Starts after `start` and the settings, and looks at
+ * all cards again when the settings change, as content.js may show all hidden items then.
  *
  * @param {{
  *     cards: string
- *     on: () => boolean
  *     ready?: (card: HTMLElement) => boolean
  *     near: (card: HTMLElement) => void
  *     refresh: () => void
@@ -162,14 +180,14 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
  * }} o
  *   A card that is not `ready` is asked again on the next change.
  */
-function watchCards({ cards, on, ready, near, refresh, start }) {
+function watchCards({ cards, ready, near, refresh, start }) {
     // Cards already handed to the observer
     let known = new WeakSet()
 
     // A lookup waits until its card is about to be seen, since lists load more on scroll
     const seenSoon = new IntersectionObserver(
         (entries) => {
-            if (!on()) return
+            if (!active) return
             for (const e of entries) {
                 if (!e.isIntersecting) continue
                 seenSoon.unobserve(e.target)
@@ -180,7 +198,7 @@ function watchCards({ cards, on, ready, near, refresh, start }) {
     )
 
     function look() {
-        if (!on()) return
+        if (!active) return
         for (const card of document.querySelectorAll(cards)) {
             if (known.has(card) || !(card instanceof HTMLElement)) continue
             if (ready && !ready(card)) continue
@@ -190,17 +208,8 @@ function watchCards({ cards, on, ready, near, refresh, start }) {
         refresh()
     }
 
-    let waiting = false
-
     // Look for new cards once per frame, since the page changes often
-    new MutationObserver(() => {
-        if (waiting) return
-        waiting = true
-        requestAnimationFrame(() => {
-            waiting = false
-            look()
-        })
-    }).observe(document.documentElement, { childList: true, subtree: true })
+    onPageChange(look)
 
     afterSettings.push(() =>
         start.then(() => {
