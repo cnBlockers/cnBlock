@@ -74,7 +74,7 @@ async function loadSettings() {
         await api.storage.local.get("settings")
     )
     const fresh = structuredClone(DEFAULTS)
-    const all = {
+    return {
         ...fresh,
         ...settings,
         rules: { ...fresh.rules, ...settings?.rules },
@@ -85,12 +85,70 @@ async function loadSettings() {
             genres: { ...fresh.names.genres, ...settings?.names?.genres },
         },
     }
+}
 
-    // Old versions saved "on" entries; one under a turned-off site becomes a mode line
-    const old = Object.keys(all.sites).filter((h) => all.sites[h])
-    for (const h of old) delete all.sites[h]
-    for (const h of old) if (!siteOn({ ...all, on: true }, h)) all.modes[h] ??= siteMode(all, h)
-    return all
+/**
+ * Changes to settings, each a path and its new value; null drops the value.
+ *
+ * @typedef {[string[], unknown][]} Patch
+ */
+
+/**
+ * The changes that turn settings `a` into `b`.
+ *
+ * @param {any} a
+ * @param {any} b
+ * @param {string[]} [path] Where `a` and `b` sit in the settings
+ * @returns {Patch}
+ */
+function diff(a, b, path = []) {
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap((k) => {
+        const [x, y, at] = [a[k], b[k], [...path, k]]
+        if (typeof x === "object" && typeof y === "object") return diff(x, y, at)
+        return x === y ? [] : [/** @type {[string[], unknown]} */ ([at, y ?? null])]
+    })
+}
+
+/**
+ * Applies changes to settings.
+ *
+ * @param {Settings} settings
+ * @param {Patch} patch
+ */
+function applyPatch(settings, patch) {
+    for (const [path, value] of patch) {
+        const name = /** @type {string} */ (path.at(-1))
+        const parent = path.slice(0, -1).reduce((o, k) => o[k], /** @type {any} */ (settings))
+        if (value === null) delete parent[name]
+        else parent[name] = value
+    }
+}
+
+/**
+ * The settings of the popup or Options page, read once.
+ *
+ * `save` sends what changed since the last read or save to the background, the only writer, so
+ * pages never undo each other's changes. `reload` reads them again.
+ */
+async function pageSettings() {
+    const settings = await loadSettings()
+    let saved = structuredClone(settings)
+
+    function save() {
+        const patch = diff(saved, settings)
+        saved = structuredClone(settings)
+        if (!patch.length) return
+        api.runtime
+            .sendMessage({ save: patch })
+            .catch((e) => console.error("[cBlock] saving settings failed:", e, patch))
+    }
+
+    async function reload() {
+        Object.assign(settings, await loadSettings())
+        saved = structuredClone(settings)
+    }
+
+    return { settings, save, reload }
 }
 
 /**

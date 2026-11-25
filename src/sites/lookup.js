@@ -149,8 +149,8 @@ function lookupQueue({ run, on, parallel, pause, gap = 0, log }) {
 
 /**
  * Watches the page for cards while `on`: hands each one to `near` when it is about to be seen, and
- * calls `refresh` after every look. Starts after `start`, and looks at all cards again when the
- * settings change, as content.js shows all hidden items then.
+ * calls `refresh` after every look. Starts after `start` and the settings, and looks at all cards
+ * again when the settings change, as content.js may show all hidden items then.
  *
  * @param {{
  *     cards: string
@@ -202,14 +202,13 @@ function watchCards({ cards, on, ready, near, refresh, start }) {
         })
     }).observe(document.documentElement, { childList: true, subtree: true })
 
-    api.storage.onChanged.addListener((changes, area) => {
-        if (area !== "local" || !changes.settings) return
-        seenSoon.disconnect()
-        known = new WeakSet()
-        setTimeout(look, 100)
-    })
-
-    start.then(look)
+    afterSettings.push(() =>
+        start.then(() => {
+            seenSoon.disconnect()
+            known = new WeakSet()
+            look()
+        }),
+    )
 }
 
 // A place, or the country of an app store like "China App Store" or "China Android App"

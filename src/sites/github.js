@@ -83,11 +83,10 @@
         })
     }).observe(document.documentElement, { childList: true, subtree: true })
 
-    // content.js shows all hidden items when the settings change
-    api.storage.onChanged.addListener((changes, area) => {
-        if (area !== "local" || !changes.settings) return
+    // content.js may have shown all hidden items after new settings; judge the page again
+    afterSettings.push(() => {
         hidden = null
         last = {}
-        setTimeout(refresh, 100)
+        refresh()
     })
 })()

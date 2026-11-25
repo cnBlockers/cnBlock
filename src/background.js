@@ -27,12 +27,42 @@ Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/companies.js", 
             .catch((e) => console.error("[cBlock] rules failed:", e, live))
     }
 
+    // Saves and rule updates run one at a time, so none works from a stale read
+    let queue = Promise.resolve()
+    const enqueue = (/** @type {() => Promise<void>} */ fn) => {
+        queue = queue.then(fn).catch((e) => console.error("[cBlock] background task failed:", e))
+    }
+
+    /**
+     * Saves the changes a page made to its settings.
+     *
+     * @param {Patch} patch
+     */
+    async function save(patch) {
+        const settings = await loadSettings()
+        applyPatch(settings, patch)
+        await api.storage.local.set({ settings })
+    }
+
     api.storage.onChanged.addListener((changes, area) => {
-        if (area === "local" && changes.settings) syncRules()
+        if (area === "local" && changes.settings) enqueue(syncRules)
     })
 
+    /** Turns old "on" entries into mode lines where a turned-off parent needs one. */
+    async function migrate() {
+        const settings = await loadSettings()
+        const old = Object.keys(settings.sites).filter((h) => settings.sites[h])
+        if (!old.length) return
+        for (const h of old) delete settings.sites[h]
+        for (const h of old) {
+            if (!siteOn({ ...settings, on: true }, h)) settings.modes[h] ??= siteMode(settings, h)
+        }
+        await api.storage.local.set({ settings })
+    }
+
     api.runtime.onInstalled.addListener((details) => {
-        syncRules()
+        enqueue(migrate)
+        enqueue(syncRules)
 
         // DEBUG only: hard reload tabs to run the content script
         if (Reflect.get(details, "temporary")) {
@@ -45,6 +75,8 @@ Reflect.get(globalThis, "importScripts")?.("lib/shared.js", "lib/companies.js", 
     // A page reports whether hiding is on there and how many items it hid:
     // show the off icon if not, and the count as the badge
     api.runtime.onMessage.addListener((msg, sender) => {
+        // The popup and Options send their settings changes here
+        if (msg.save) return enqueue(() => save(msg.save))
         const tabId = sender.tab?.id
         if (tabId === undefined) return
         const name = msg.on ? "icon" : "off"

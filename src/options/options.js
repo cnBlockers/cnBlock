@@ -13,7 +13,7 @@
     )
     const toggleGenres = /** @type {HTMLButtonElement} */ (document.getElementById("toggleGenres"))
 
-    const settings = await loadSettings()
+    const { settings, save: send, reload } = await pageSettings()
 
     /** @type {Mode[]} */
     const MODES = ["hide", "blur", "mark", "empty"]
@@ -67,7 +67,7 @@
     }
 
     function save() {
-        api.storage.local.set({ settings })
+        send()
         render()
     }
 
@@ -335,13 +335,8 @@
             save()
         })
 
-        // The popup changes settings too; use the full new value, as a read may be stale
-        api.storage.onChanged.addListener((changes, area) => {
-            const next = changes.settings?.newValue
-            if (area !== "local" || !next) return
-            Object.assign(settings, next)
-            render()
-        })
+        // The popup changes settings while this tab is behind; read them again on return
+        addEventListener("focus", () => reload().then(render))
 
         render()
     }

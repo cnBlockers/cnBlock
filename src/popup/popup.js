@@ -9,7 +9,8 @@
 
     const [tab] = await api.tabs.query({ active: true, currentWindow: true })
     const key = siteOf(tab?.url)
-    const settings = await loadSettings()
+    // Read once: the popup closes when the user goes elsewhere to change settings
+    const { settings, save } = await pageSettings()
 
     /** Localized text for a key in `_locales`. */
     const t = (/** @type {string} */ key, /** @type {string} */ sub = "") =>
@@ -73,7 +74,7 @@
             // Under a turned-off parent, a mode line keeps the site on
             if (!localOn()) settings.modes[key] = siteMode(settings, key)
         }
-        api.storage.local.set({ settings })
+        save()
         render()
     })
 
@@ -98,7 +99,7 @@
                 if (held && !siteOn(all, key)) settings.modes[saved] = was
             } else settings.modes[key] = /** @type {Mode} */ (mode)
         } else return
-        api.storage.local.set({ settings })
+        save()
         render()
     })
 

@@ -479,9 +479,14 @@ function report() {
     api.runtime.sendMessage({ on: active, count }).catch(() => {})
 }
 
+// What the site scripts redo once the first settings come and after each change
+/** @type {(() => void)[]} */
+const afterSettings = []
+
 async function reload() {
     settings = await loadSettings()
     apply()
+    for (const fn of afterSettings) fn()
 }
 
 apply()
