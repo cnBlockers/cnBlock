@@ -2,9 +2,10 @@
 #
 # Builds release copies of src in dist/ and sends them to the stores.
 #
-# Usage: release.sh build | chrome | firefox | firefox-dev
-#   build          makes dist/chrome and dist/firefox, with a zip each
+# Usage: release.sh build | chrome | edge | firefox | firefox-dev
+#   build          makes dist/chrome, dist/edge and dist/firefox, with a zip each
 #   chrome         sends the Chrome zip to the Chrome Web Store for review
+#   edge           sends the Edge zip to Edge Add-ons for review
 #   firefox        sends the Firefox zip to AMO for review
 #   firefox-dev    signs cBlock Dev (an unlisted add-on) into a xpi in dist
 #
@@ -13,6 +14,8 @@
 #   cws_id, cws_secret, cws_refresh (OAuth client and refresh token)
 #   cws_publisher, cws_item
 #     https://developer.chrome.com/docs/webstore/using-api
+#   edge_product, edge_client, edge_key (product ID, API client ID and key)
+#     https://learn.microsoft.com/microsoft-edge/extensions/update/api/using-addons-api
 #   amo_api_key (JWT issuer), amo_secret (JWT secret)
 #     https://addons.mozilla.org/developers/addon/api/key/
 #
@@ -89,6 +92,45 @@ function chrome() {
     echo
 }
 
+# Waits for the Edge operation at path $1 to end and fails unless it succeeded
+function edge_wait() {
+    local body state=InProgress
+    while [[ $state == InProgress ]]; do
+        sleep 5
+        body=$(curl -sS --fail-with-body "${auth[@]}" "$api/$1")
+        state=$(json status <<< "$body")
+        echo "Edge: $state"
+    done
+    [[ $state == Succeeded ]] || {
+        echo "$body" >&2
+        return 1
+    }
+}
+
+# Uploads the Edge zip to Edge Add-ons and submits it for review
+function edge() {
+    confirm "Edge Add-ons for review"
+    # Seen by edge_wait too, as bash locals reach called functions
+    local api auth op
+    api=https://api.addons.microsoftedge.microsoft.com/v1/products/$(secret edge_product)
+    auth=(-H "Authorization: ApiKey $(secret edge_key)" -H "X-ClientID: $(secret edge_client)")
+
+    # The body goes to stderr so errors show; the Location header holds the operation ID
+    op=$(
+        curl -sS --fail-with-body "${auth[@]}" -H "Content-Type: application/zip" \
+            --data-binary @"dist/cblock-edge-$VERSION.zip" \
+            -o /dev/stderr -w '%header{location}' "$api/submissions/draft/package"
+    )
+    edge_wait "submissions/draft/package/operations/$op"
+
+    op=$(
+        curl -sS --fail-with-body "${auth[@]}" -H "Content-Type: application/json" \
+            -d "{\"notes\": \"cBlock $VERSION\"}" \
+            -o /dev/stderr -w '%header{location}' "$api/submissions"
+    )
+    edge_wait "submissions/operations/$op"
+}
+
 # Signs dist/$1 on AMO in channel $2, with any web-ext sign options after it
 function sign() {
     local dir=dist/$1
@@ -112,9 +154,9 @@ function firefox-dev() {
 # Main
 case ${1-} in
     build)
-        build chrome && build firefox
+        build chrome && build edge && build firefox
         ;;
-    chrome | firefox | firefox-dev)
+    chrome | edge | firefox | firefox-dev)
         build "$1" && $1
         ;;
     *)

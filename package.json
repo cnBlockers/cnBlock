@@ -8,6 +8,7 @@
         "dev:plain": "web-ext run",
         "build": "tools/release.sh build",
         "publish:chrome": "tools/release.sh chrome",
+        "publish:edge": "tools/release.sh edge",
         "publish:firefox": "tools/release.sh firefox",
         "publish:firefox-dev": "tools/release.sh firefox-dev",
         "companies": "node tools/list.mjs",

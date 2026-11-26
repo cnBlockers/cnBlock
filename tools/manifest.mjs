@@ -1,11 +1,12 @@
-// Prints the release manifest for chrome, firefox or firefox-dev without $schema
+// Prints the release manifest for chrome, edge, firefox or firefox-dev without $schema
 // and keys of the other browser.
 import manifest from "../src/manifest.json" with { type: "json" }
 
 const target = process.argv[2]
 delete manifest.$schema
 
-if (target === "chrome") {
+// Edge runs on Chromium, so it takes the Chrome manifest
+if (target === "chrome" || target === "edge") {
     delete manifest.browser_specific_settings
     delete manifest.background.scripts
 } else {
