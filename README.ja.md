@@ -7,10 +7,11 @@ cBlockはあらゆるWebサイトで中国語・中国系のコンテンツを�
 
 ## インストール
 
-| ブラウザ    | URL                                                                                           |
-| ----------- | --------------------------------------------------------------------------------------------- |
-| **Chrome**  | [Chrome Web Store](https://chromewebstore.google.com/detail/oondbgdckgnijklignemhffjlkioodgp) |
-| **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/cblock/)                           |
+| ブラウザ    | URL                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------- |
+| **Chrome**  | [Chrome Web Store](https://chromewebstore.google.com/detail/oondbgdckgnijklignemhffjlkioodgp)      |
+| **Edge**    | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/cfjhbdjkjeapgmhgaljakgeppkhfhlaa) |
+| **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/cblock/)                                |
 
 ## 必要な権限
 

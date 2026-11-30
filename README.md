@@ -7,10 +7,11 @@ it up, see the [docs](https://cblockdesu.github.io/).
 
 ## Install
 
-| Browser     | URL                                                                                           |
-| ----------- | --------------------------------------------------------------------------------------------- |
-| **Chrome**  | [Chrome Web Store](https://chromewebstore.google.com/detail/oondbgdckgnijklignemhffjlkioodgp) |
-| **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/cblock/)                           |
+| Browser     | URL                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------- |
+| **Chrome**  | [Chrome Web Store](https://chromewebstore.google.com/detail/oondbgdckgnijklignemhffjlkioodgp)      |
+| **Edge**    | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/cfjhbdjkjeapgmhgaljakgeppkhfhlaa) |
+| **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/cblock/)                                |
 
 ## Permissions
 
