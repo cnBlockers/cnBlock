@@ -6,6 +6,7 @@
                 "src/lib/shared.js",
                 "src/lib/text.js",
                 "src/lib/companies.js",
+                "src/lib/shop-brands.js",
                 "src/lib/match.js",
                 "src/sites/lookup.js"
             ],

@@ -105,12 +105,13 @@ function mayName(text, genres) {
     )
 }
 
-const BRAND_TEST = matcher(
-    /** @type {Genre[]} */ (["electronics", "pc", "shopping"]).flatMap((g) => [
+const BRAND_TEST = matcher([
+    .../** @type {Genre[]} */ (["electronics", "pc", "shopping"]).flatMap((g) => [
         ...allSpellings(g, false),
         ...allSpellings(g, true),
     ]),
-)
+    ...SHOP_BRANDS.flatMap((b) => b.names),
+])
 
 /**
  * Whether a product title names a China-based brand or shop; weak names count here.

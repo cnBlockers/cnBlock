@@ -29,7 +29,13 @@
     },
     "permissions": ["storage", "activeTab", "declarativeNetRequest"],
     "background": {
-        "scripts": ["lib/shared.js", "lib/companies.js", "lib/match.js", "background.js"],
+        "scripts": [
+            "lib/shared.js",
+            "lib/companies.js",
+            "lib/shop-brands.js",
+            "lib/match.js",
+            "background.js"
+        ],
         "service_worker": "background.js"
     },
     "content_scripts": [
@@ -39,6 +45,7 @@
                 "lib/shared.js",
                 "lib/text.js",
                 "lib/companies.js",
+                "lib/shop-brands.js",
                 "lib/match.js",
                 "content.js"
             ],

@@ -8,10 +8,14 @@ import { runInNewContext } from "node:vm"
 const out =
     process.argv[2] ??
     fileURLToPath(new URL("../../cblockdesu.github.io/docs/companies.json", import.meta.url))
-const code = readFileSync(new URL("../src/lib/companies.js", import.meta.url), "utf8")
+const code =
+    readFileSync(new URL("../src/lib/companies.js", import.meta.url), "utf8") +
+    readFileSync(new URL("../src/lib/shop-brands.js", import.meta.url), "utf8")
 
 // The file is a classic script, so its last expression hands back what we need
-const { COMPANIES, GENRES } = runInNewContext(`${code}\n;({ COMPANIES, GENRES })`)
+const { COMPANIES, GENRES, SHOP_BRANDS } = runInNewContext(
+    `${code}\n;({ COMPANIES, GENRES, SHOP_BRANDS })`,
+)
 
 /** A company's names: store names first, as they keep their capitals, without repeats. */
 function namesOf(c) {
@@ -30,12 +34,24 @@ function namesOf(c) {
 /** A company's genres in table order; Steam studio names count as games. */
 const genresOf = (c) => GENRES.filter((g) => c[g]?.length || (g === "games" && c.studios))
 
-const list = COMPANIES.map((c) => ({
-    company: c.company,
-    genres: genresOf(c),
-    domains: c.domains ?? [],
-    names: namesOf(c),
-    note: c.note ?? "",
-}))
+const list = [
+    ...COMPANIES.map((c) => ({
+        company: c.company,
+        genres: genresOf(c),
+        domains: c.domains ?? [],
+        names: namesOf(c),
+        seenOn: c.seenOn ?? [],
+        note: c.note ?? "",
+    })),
+    // Shop brands: names that count in shop product titles only
+    ...SHOP_BRANDS.map((b) => ({
+        company: b.brand,
+        genres: ["shop"],
+        domains: [],
+        names: b.names.map((n) => (typeof n === "string" ? n : n.name)),
+        seenOn: b.seenOn,
+        note: b.note,
+    })),
+]
 writeFileSync(out, `${JSON.stringify(list, null, 4)}\n`)
 console.log(`${list.length} companies to ${out}`)
