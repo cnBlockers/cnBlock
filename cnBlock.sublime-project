@@ -6,42 +6,42 @@
     ],
     "build_systems": [
         {
-            "name": "cblock: dev",
+            "name": "cnblock: dev",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm dev",
         },
         {
-            "name": "cblock: dev:firefox",
+            "name": "cnblock: dev:firefox",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm dev:firefox",
         },
         {
-            "name": "cblock: build",
+            "name": "cnblock: build",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm build",
         },
         {
-            "name": "cblock: format",
+            "name": "cnblock: format",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm format",
         },
         {
-            "name": "cblock: lint",
+            "name": "cnblock: lint",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm lint",
         },
         {
-            "name": "cblock: lint:fix",
+            "name": "cnblock: lint:fix",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm lint:fix",
         },
         {
-            "name": "cblock: typecheck",
+            "name": "cnblock: typecheck",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm typecheck",
         },
         {
-            "name": "cblock: all",
+            "name": "cnblock: all",
             "working_dir": "$project_path",
             "shell_cmd": "pnpm all",
         },

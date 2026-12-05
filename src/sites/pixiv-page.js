@@ -8,7 +8,7 @@
      * @param {string} text
      */
     const send = (url, text) =>
-        document.dispatchEvent(new CustomEvent("cblock-pixiv", { detail: `${url}\n${text}` }))
+        document.dispatchEvent(new CustomEvent("cnblock-pixiv", { detail: `${url}\n${text}` }))
 
     const ours = (/** @type {string} */ url) =>
         url.startsWith(`${location.origin}/ajax/`) ||

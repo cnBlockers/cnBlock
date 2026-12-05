@@ -3,13 +3,13 @@
         "message": "あらゆるWebサイトで中国語・中国系のコンテンツを非表示にします。"
     },
     "statusOn": {
-        "message": "cBlockはオンです"
+        "message": "cnBlockはオンです"
     },
     "statusOff": {
-        "message": "cBlockはオフです"
+        "message": "cnBlockはオフです"
     },
     "statusAllOff": {
-        "message": "cBlockはすべてのWebサイトでオフです"
+        "message": "cnBlockはすべてのWebサイトでオフです"
     },
     "statusUnavailable": {
         "message": "このページでは利用できません"
@@ -63,10 +63,10 @@
         "message": "このWebサイトをデフォルトに戻す"
     },
     "optTitle": {
-        "message": "cBlockの設定"
+        "message": "cnBlockの設定"
     },
     "optOn": {
-        "message": "cBlockをオンにする"
+        "message": "cnBlockをオンにする"
     },
     "optBadge": {
         "message": "非表示にした数をツールバーアイコンに表示"
@@ -99,7 +99,7 @@
         "message": "一覧を見る"
     },
     "optListUrl": {
-        "message": "https://cblockdesu.github.io/ja/companies"
+        "message": "https://cnblockers.github.io/cnblock/ja/companies"
     },
     "ruleElectronics": {
         "message": "家電・電子機器"

@@ -4,20 +4,20 @@
         "description": "Extension description in the store and the add-on manager."
     },
     "statusOn": {
-        "message": "cBlock is on",
+        "message": "cnBlock is on",
         "description": "Popup status when hiding is on for this site."
     },
     "statusOff": {
-        "message": "cBlock is off",
+        "message": "cnBlock is off",
         "description": "Popup status when hiding is off for this site."
     },
     "statusAllOff": {
-        "message": "cBlock is off for all websites",
-        "description": "Popup status when cBlock is off for all sites, by Shift-click or in Options."
+        "message": "cnBlock is off for all websites",
+        "description": "Popup status when cnBlock is off for all sites, by Shift-click or in Options."
     },
     "statusUnavailable": {
         "message": "Not available on this page",
-        "description": "Popup status on pages cBlock cannot run on, like browser pages."
+        "description": "Popup status on pages cnBlock cannot run on, like browser pages."
     },
     "modeHide": {
         "message": "Hide",
@@ -48,7 +48,7 @@
         "description": "Tooltip of the power button while this site's own switch is on."
     },
     "tipMaster": {
-        "message": "Shift-click to turn cBlock on or off for all websites",
+        "message": "Shift-click to turn cnBlock on or off for all websites",
         "description": "Second line of the power button's tooltip."
     },
     "tipDefault": {
@@ -83,12 +83,12 @@
         "description": "Tooltip of the pressed mode button when this site has its own mode."
     },
     "optTitle": {
-        "message": "cBlock Options",
+        "message": "cnBlock Options",
         "description": "Title of the Options page."
     },
     "optOn": {
-        "message": "Turn on cBlock",
-        "description": "Options check box: turn cBlock on or off for all sites."
+        "message": "Turn on cnBlock",
+        "description": "Options check box: turn cnBlock on or off for all sites."
     },
     "optBadge": {
         "message": "Show the hidden count on the toolbar icon",
@@ -131,7 +131,7 @@
         "description": "Options link after the names check box: opens the company list on the website in a new tab."
     },
     "optListUrl": {
-        "message": "https://cblockdesu.github.io/companies",
+        "message": "https://cnblockers.github.io/cnblock/companies",
         "description": "Address of the company list page in this language."
     },
     "ruleElectronics": {
@@ -183,7 +183,7 @@
         "description": "Options heading of the switches that ask a site about items on its pages."
     },
     "optLookupsNote": {
-        "message": "When turned on, cBlock asks the website you’re on about sellers, developers, authors, and more, to tell more accurately whether they’re based in China.",
+        "message": "When turned on, cnBlock asks the website you’re on about sellers, developers, authors, and more, to tell more accurately whether they’re based in China.",
         "description": "Note under the Site lookups heading."
     },
     "lookup_amazon": {
@@ -267,7 +267,7 @@
     },
     "optOffSites": {
         "message": "Websites to turn off",
-        "description": "Options heading of the list of sites where cBlock is off."
+        "description": "Options heading of the list of sites where cnBlock is off."
     },
     "optOffSitesNote": {
         "message": "Entering `example.com` also turns off `www.example.com`.",

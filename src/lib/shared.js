@@ -169,7 +169,7 @@ async function pageSettings() {
         if (!patch.length) return
         api.runtime
             .sendMessage({ save: patch })
-            .catch((e) => console.error("[cBlock] saving settings failed:", e, patch))
+            .catch((e) => console.error("[cnBlock] saving settings failed:", e, patch))
     }
 
     async function reload() {

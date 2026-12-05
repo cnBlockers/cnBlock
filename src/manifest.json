@@ -1,7 +1,7 @@
 {
     "$schema": "https://www.schemastore.org/webextension.json",
     "manifest_version": 3,
-    "name": "cBlock",
+    "name": "cnBlock",
     "version": "2026.11.23",
     "description": "__MSG_extDescription__",
     "default_locale": "en",
@@ -15,7 +15,7 @@
         "128": "icons/icon-128.png"
     },
     "action": {
-        "default_title": "cBlock",
+        "default_title": "cnBlock",
         "default_icon": {
             "16": "icons/icon-16.png",
             "32": "icons/icon-32.png",

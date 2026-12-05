@@ -31,7 +31,7 @@
     function render() {
         const local = localOn()
         const hiding = settings.on && local
-        host.textContent = key ?? "cBlock"
+        host.textContent = key ?? "cnBlock"
         modes.disabled = !key
         const own = key !== null && modeHost(settings, key) !== undefined
         for (const b of modes.querySelectorAll("button")) {
