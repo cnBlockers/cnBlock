@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 #
-# Builds release copies of src in dist/ and sends them to the stores.
+# Sends the release zips built by CI to the stores, or builds copies of src in dist/.
 #
 # Usage: release.sh build | chrome | edge | firefox | firefox-dev
 #   build          makes dist/chrome, dist/edge and dist/firefox, with a zip each
-#   chrome         sends the Chrome zip to the Chrome Web Store for review
-#   edge           sends the Edge zip to Edge Add-ons for review
-#   firefox        sends the Firefox zip to AMO for review
-#   firefox-dev    signs cnBlock Dev (an unlisted add-on) into a xpi in dist
+#   chrome         sends the release's Chrome zip to the Chrome Web Store for review
+#   edge           sends the release's Edge zip to Edge Add-ons for review
+#   firefox        sends the release's Firefox zip to AMO for review
+#   firefox-dev    builds and signs cnBlock Dev (an unlisted add-on) into a xpi in dist
 #
-# Manifests come from tools/manifest.mjs.
+# Store commands send the CI zip for tag v<version> once the tag and zip are verified.
+# Downloaded zips go to dist/release. Manifests come from tools/manifest.mjs.
+#
 # Secrets come from the macOS Keychain; missing ones are asked and saved:
 #   cws_id, cws_secret, cws_refresh (OAuth client and refresh token)
 #   cws_publisher, cws_item
@@ -51,6 +53,35 @@ function build() {
     echo "Built $zip"
 }
 
+# Prints owner/name of the GitHub repo that the github remote points to
+function github_repo() {
+    local url
+    url=$(git remote get-url github) || return
+    [[ $url =~ ^(https://|ssh://git@|git@)github\.com[:/]([^/]+/[^/]+)$ ]] || {
+        echo "The github remote is not a GitHub URL: $url" >&2
+        return 1
+    }
+    echo "${BASH_REMATCH[2]%.git}"
+}
+
+# Downloads the CI zip of target $1 as $ZIP, checks it and sets VERSION
+function fetch() {
+    local repo
+    repo=$(github_repo)
+    VERSION=$(json version < src/manifest.json)
+    local tag=v$VERSION
+    ZIP=dist/release/cnblock-$1-$VERSION.zip
+    git verify-tag "$tag"
+    mkdir -p dist/release
+    # A zip kept from before is not fetched again, but it is checked like a new one
+    gh release download "$tag" -R "$repo" -p "${ZIP##*/}" -D dist/release --skip-existing
+    gh attestation verify "$ZIP" -R "$repo" \
+        --signer-workflow "$repo/.github/workflows/release.yml" \
+        --source-ref "refs/tags/$tag" \
+        --source-digest "$(git rev-parse "$tag^{commit}")" \
+        --deny-self-hosted-runners
+}
+
 # Waits for Enter before sending to $1; Ctrl+C quits
 function confirm() {
     read -rp "Send cnBlock $VERSION to $1? Press Enter: "
@@ -72,7 +103,7 @@ function chrome() {
 
     state=$(
         curl -sS --fail-with-body -X POST -H "$auth" -H "Content-Type: application/zip" \
-            --data-binary @"dist/cnblock-chrome-$VERSION.zip" \
+            --data-binary @"$ZIP" \
             "$api/upload/v2/$item:upload" |
             json uploadState
     )
@@ -118,7 +149,7 @@ function edge() {
     # The body goes to stderr so errors show; the Location header holds the operation ID
     op=$(
         curl -sS --fail-with-body "${auth[@]}" -H "Content-Type: application/zip" \
-            --data-binary @"dist/cnblock-edge-$VERSION.zip" \
+            --data-binary @"$ZIP" \
             -o /dev/stderr -w '%header{location}' "$api/submissions/draft/package"
     )
     edge_wait "submissions/draft/package/operations/$op"
@@ -131,9 +162,9 @@ function edge() {
     edge_wait "submissions/operations/$op"
 }
 
-# Signs dist/$1 on AMO in channel $2, with any web-ext sign options after it
+# Signs folder $1 on AMO in channel $2, with any web-ext sign options after it
 function sign() {
-    local dir=dist/$1
+    local dir=$1
     shift
     WEB_EXT_API_KEY=$(secret amo_api_key) WEB_EXT_API_SECRET=$(secret amo_secret) \
         pnpm exec web-ext sign -s "$dir" -a dist --channel "$@"
@@ -142,13 +173,16 @@ function sign() {
 # Uploads the Firefox zip to AMO and submits it for review
 function firefox() {
     confirm "AMO for review"
-    sign firefox listed --approval-timeout 0
+    # web-ext sends a folder, so the checked zip is unpacked and packed again
+    rm -rf dist/release/firefox
+    unzip -q "$ZIP" -d dist/release/firefox
+    sign dist/release/firefox listed --approval-timeout 0
 }
 
 # Signs the unlisted add-on cnBlock Dev on AMO and saves its xpi in dist
 function firefox-dev() {
     confirm "AMO to sign as the unlisted cnBlock Dev"
-    sign firefox-dev unlisted
+    sign dist/firefox-dev unlisted
 }
 
 # Main
@@ -156,8 +190,14 @@ case ${1-} in
     build)
         build chrome && build edge && build firefox
         ;;
-    chrome | edge | firefox | firefox-dev)
-        build "$1" && $1
+    # Not joined with &&, which would turn off set -e inside the functions
+    chrome | edge | firefox)
+        fetch "$1"
+        "$1"
+        ;;
+    firefox-dev)
+        build "$1"
+        "$1"
         ;;
     *)
         # The file header comment, without its # marks
