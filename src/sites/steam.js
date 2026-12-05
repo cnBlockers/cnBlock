@@ -18,7 +18,7 @@
     const DEBUG = false
 
     /** @param {unknown[]} args */
-    const log = (...args) => DEBUG && console.debug("[cBlock steam]", ...args)
+    const log = (...args) => DEBUG && console.debug("[cnBlock steam]", ...args)
 
     /** @typedef {{ names: string[]; t: number }} App */
 

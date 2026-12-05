@@ -14,7 +14,7 @@ if (target === "chrome" || target === "edge") {
     delete manifest.background.service_worker
 }
 
-// cBlock Dev is a separate unlisted add-on; a fourth version part counts minutes
+// cnBlock Dev is a separate unlisted add-on; a fourth version part counts minutes
 if (target === "firefox-dev") {
     const base = manifest.version.split(".").slice(0, 3).join(".")
     manifest.name += " Dev"

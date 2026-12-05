@@ -32,7 +32,7 @@
     const DEBUG = false
 
     /** @param {unknown[]} args */
-    const log = (...args) => DEBUG && console.debug("[cBlock amazon]", ...args)
+    const log = (...args) => DEBUG && console.debug("[cnBlock amazon]", ...args)
 
     /** @typedef {{ cc: string; tel?: boolean; zh?: boolean; t: number }} Seller */
 

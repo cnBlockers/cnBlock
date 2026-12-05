@@ -61,7 +61,7 @@
     const DEBUG = false
 
     /** @param {unknown[]} args */
-    const log = (...args) => DEBUG && console.debug("[cBlock pixiv]", ...args)
+    const log = (...args) => DEBUG && console.debug("[cnBlock pixiv]", ...args)
 
     /**
      * `zh` and `hant` tell whether the profile text is mostly Chinese and Traditional; `link`
@@ -358,7 +358,7 @@
     })
 
     // Pixiv's own answers: works' tags, and profiles the page fetched, which save a lookup
-    document.addEventListener("cblock-pixiv", (e) => {
+    document.addEventListener("cnblock-pixiv", (e) => {
         if (!active) return
         const detail = String(/** @type {CustomEvent} */ (e).detail)
         const cut = detail.indexOf("\n")

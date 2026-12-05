@@ -83,7 +83,7 @@
     const DEBUG = false
 
     /** @param {unknown[]} args */
-    const log = (...args) => DEBUG && console.debug("[cBlock x]", ...args)
+    const log = (...args) => DEBUG && console.debug("[cnBlock x]", ...args)
 
     /** @typedef {{ place: string; source?: string; t: number }} User */
 

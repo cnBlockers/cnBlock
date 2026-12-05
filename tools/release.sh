@@ -7,7 +7,7 @@
 #   chrome         sends the Chrome zip to the Chrome Web Store for review
 #   edge           sends the Edge zip to Edge Add-ons for review
 #   firefox        sends the Firefox zip to AMO for review
-#   firefox-dev    signs cBlock Dev (an unlisted add-on) into a xpi in dist
+#   firefox-dev    signs cnBlock Dev (an unlisted add-on) into a xpi in dist
 #
 # Manifests come from tools/manifest.mjs.
 # Secrets come from the macOS Keychain; missing ones are asked and saved:
@@ -29,11 +29,11 @@ function json() {
 
 # Prints Keychain secret $1; a missing one is typed once (hidden) and saved
 function secret() {
-    security find-generic-password -w -a cblock -s "$1" 2> /dev/null && return
+    security find-generic-password -w -a cnblock -s "$1" 2> /dev/null && return
     read -rsp "Missing $1, type it: " value
     echo >&2
     # Sent on stdin, so the value never shows in the process list
-    printf 'add-generic-password -a cblock -s %s -w "%s"\n' "$1" "$value" | security -i
+    printf 'add-generic-password -a cnblock -s %s -w "%s"\n' "$1" "$value" | security -i
     echo "$value"
 }
 
@@ -45,7 +45,7 @@ function build() {
     cp -R src/. "$dir"
     node tools/manifest.mjs "$1" > "$dir/manifest.json"
     VERSION=$(json version < "$dir/manifest.json")
-    local zip=dist/cblock-$1-$VERSION.zip
+    local zip=dist/cnblock-$1-$VERSION.zip
     rm -f "$zip"
     (cd "$dir" && zip -qr "../../$zip" . -x '*.DS_Store')
     echo "Built $zip"
@@ -53,7 +53,7 @@ function build() {
 
 # Waits for Enter before sending to $1; Ctrl+C quits
 function confirm() {
-    read -rp "Send cBlock $VERSION to $1? Press Enter: "
+    read -rp "Send cnBlock $VERSION to $1? Press Enter: "
 }
 
 # Uploads the Chrome zip to the Chrome Web Store and submits it for review
@@ -72,7 +72,7 @@ function chrome() {
 
     state=$(
         curl -sS --fail-with-body -X POST -H "$auth" -H "Content-Type: application/zip" \
-            --data-binary @"dist/cblock-chrome-$VERSION.zip" \
+            --data-binary @"dist/cnblock-chrome-$VERSION.zip" \
             "$api/upload/v2/$item:upload" |
             json uploadState
     )
@@ -118,14 +118,14 @@ function edge() {
     # The body goes to stderr so errors show; the Location header holds the operation ID
     op=$(
         curl -sS --fail-with-body "${auth[@]}" -H "Content-Type: application/zip" \
-            --data-binary @"dist/cblock-edge-$VERSION.zip" \
+            --data-binary @"dist/cnblock-edge-$VERSION.zip" \
             -o /dev/stderr -w '%header{location}' "$api/submissions/draft/package"
     )
     edge_wait "submissions/draft/package/operations/$op"
 
     op=$(
         curl -sS --fail-with-body "${auth[@]}" -H "Content-Type: application/json" \
-            -d "{\"notes\": \"cBlock $VERSION\"}" \
+            -d "{\"notes\": \"cnBlock $VERSION\"}" \
             -o /dev/stderr -w '%header{location}' "$api/submissions"
     )
     edge_wait "submissions/operations/$op"
@@ -145,9 +145,9 @@ function firefox() {
     sign firefox listed --approval-timeout 0
 }
 
-# Signs the unlisted add-on cBlock Dev on AMO and saves its xpi in dist
+# Signs the unlisted add-on cnBlock Dev on AMO and saves its xpi in dist
 function firefox-dev() {
-    confirm "AMO to sign as the unlisted cBlock Dev"
+    confirm "AMO to sign as the unlisted cnBlock Dev"
     sign firefox-dev unlisted
 }
 

@@ -12,7 +12,7 @@ Reflect.get(globalThis, "importScripts")?.(
         "sub_frame",
     ])
 
-    /** Block pages of blocked sites; none if cBlock or the domain rule is off. */
+    /** Block pages of blocked sites; none if cnBlock or the domain rule is off. */
     async function syncRules() {
         const { on, rules: pick } = await loadSettings()
 
@@ -29,13 +29,13 @@ Reflect.get(globalThis, "importScripts")?.(
         const old = await api.declarativeNetRequest.getDynamicRules()
         await api.declarativeNetRequest
             .updateDynamicRules({ removeRuleIds: old.map((r) => r.id), addRules: live })
-            .catch((e) => console.error("[cBlock] rules failed:", e, live))
+            .catch((e) => console.error("[cnBlock] rules failed:", e, live))
     }
 
     // Saves and rule updates run one at a time, so none works from a stale read
     let queue = Promise.resolve()
     const enqueue = (/** @type {() => Promise<void>} */ fn) => {
-        queue = queue.then(fn).catch((e) => console.error("[cBlock] background task failed:", e))
+        queue = queue.then(fn).catch((e) => console.error("[cnBlock] background task failed:", e))
     }
 
     /**

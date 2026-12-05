@@ -478,7 +478,7 @@ function report() {
     const items = "[data-hs]:not([data-hs] [data-hs])"
     const count = active && settings.badge ? document.querySelectorAll(items).length : 0
 
-    // A tab still open after cBlock reloaded can no longer reach the background
+    // A tab still open after cnBlock reloaded can no longer reach the background
     if (count === shown || !api.runtime?.id) return
     shown = count
     api.runtime.sendMessage({ on: active, count }).catch(() => {})
