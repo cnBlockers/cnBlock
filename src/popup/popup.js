@@ -67,13 +67,7 @@
     on.addEventListener("click", (e) => {
         if (!key) return
         if (e.shiftKey) settings.on = !settings.on
-        else if (localOn()) settings.sites[key] = false
-        else {
-            delete settings.sites[key]
-
-            // Under a turned-off parent, a mode line keeps the site on
-            if (!localOn()) settings.modes[key] = siteMode(settings, key)
-        }
+        else toggleSite(settings, key)
         save()
         render()
     })

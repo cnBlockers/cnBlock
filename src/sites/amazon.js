@@ -3,6 +3,8 @@
 // With the Amazon lookup on, seller details are read from the seller page and cached in
 // storage.local.
 ;(() => {
+    if (!onHost("www.amazon.co.jp", "www.amazon.com", "www.amazon.co.uk")) return
+
     // What to hide: a search result, a carousel, category or deals page card, or a product page.
     const CARD = [
         '[data-component-type="s-search-result"]',

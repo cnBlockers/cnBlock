@@ -1,6 +1,8 @@
 // Hides a GitHub repo, issue, pull request or discussion page whole when its own text is
 // Chinese: the repo's description or README, or the issue's title.
 ;(() => {
+    if (!onHost("github.com")) return
+
     // Page titles: "owner/repo: description" ("GitHub - " first when signed out),
     // "Title · Issue #1 · owner/repo", "Title by user · Pull Request #1 · owner/repo",
     // "Title · owner/repo · Discussion #1"

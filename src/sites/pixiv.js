@@ -2,6 +2,8 @@
 // Tags come from Pixiv's own answers (pixiv-page.js); a card shows no region, so each
 // artist's profile is fetched once and cached.
 ;(() => {
+    if (!onHost("www.pixiv.net")) return
+
     // A unit: a list item (work, novel, user or comment) with no list inside, a search or
     // home card, a suggested user, or a box this script marked around a work no other holds
     const CARD = [

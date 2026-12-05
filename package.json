@@ -12,6 +12,7 @@
         "publish:firefox": "tools/release.sh firefox",
         "publish:firefox-dev": "tools/release.sh firefox-dev",
         "companies": "node tools/list.mjs",
+        "userscript": "node tools/userscript.mjs",
         "format": "oxfmt",
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",

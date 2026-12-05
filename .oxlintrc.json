@@ -8,7 +8,8 @@
                 "src/lib/companies.js",
                 "src/lib/shop-brands.js",
                 "src/lib/match.js",
-                "src/sites/lookup.js"
+                "src/sites/lookup.js",
+                "userscript/shim.js"
             ],
             "rules": { "no-unused-vars": "off" }
         }

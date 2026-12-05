@@ -2,6 +2,8 @@
 // Steam shows no developer on its cards, so with the Steam lookup on, each game's names are
 // fetched once and cached.
 ;(() => {
+    if (!onHost("store.steampowered.com")) return
+
     // Cards: most carry the app id; the newer front page sections are a link with a picture,
     // or a linkless slot in a scroller, whose app id is only in the picture's address.
     const CARD =

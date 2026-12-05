@@ -29,7 +29,12 @@ const LOOKUPS = /** @type {const} */ (["amazon", "steam", "x", "pixiv"])
  * }} Settings
  */
 
-const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)
+// The userscript shim stands in for the extension API, ahead of a manager's own `browser`
+const api = /** @type {typeof chrome} */ (
+    typeof chrome !== "undefined" && chrome.runtime?.id === "userscript"
+        ? chrome
+        : (Reflect.get(globalThis, "browser") ?? chrome)
+)
 
 /**
  * A host and its parent domains, e.g. a.b.com -> a.b.com, b.com, com.
@@ -225,3 +230,28 @@ function siteMode(settings, host) {
     const hit = modeHost(settings, host)
     return hit === undefined ? settings.mode : settings.modes[hit]
 }
+
+/**
+ * Turns hiding on or off for one site; the master switch stays as it is.
+ *
+ * @param {Settings} settings
+ * @param {string} host
+ */
+function toggleSite(settings, host) {
+    if (siteOn({ ...settings, on: true }, host)) {
+        settings.sites[host] = false
+        return
+    }
+    delete settings.sites[host]
+
+    // Under a turned-off parent, a mode line keeps the site on
+    if (!siteOn({ ...settings, on: true }, host)) settings.modes[host] = siteMode(settings, host)
+}
+
+/**
+ * Whether the page is on one of the hosts; a site script stops at once on other pages, since a
+ * userscript loads all of them everywhere.
+ *
+ * @param {...string} hosts
+ */
+const onHost = (...hosts) => hosts.includes(location.hostname)

@@ -3,6 +3,8 @@
 // only authors of posts the text rule may have missed.
 // Each author's "About this account" comes from X's About query, once, and is cached.
 ;(() => {
+    if (!onHost("x.com")) return
+
     const POST = 'article[data-testid="tweet"]'
 
     // Accounts of the Chinese state, its diplomats and media, and its known voices; no lookup
