@@ -235,11 +235,23 @@ function watchCards({ cards, ready, near, refresh, start }) {
 const X_CHINA = /^China( App Store| Android App)?$/i
 
 /**
- * Whether X's answer about an account puts it in China, by its place or the app store it connects
- * through.
+ * Why X's answer about an account puts it in China, by its place or the app store it connects
+ * through, with X's own label for each; `x` tells an account linked from another site.
  *
  * @param {{ place: string; source?: string } | undefined} user
+ * @param {string} handle
+ * @param {boolean} [x]
+ * @returns {Why | null}
  */
-function xInChina(user) {
-    return Boolean(user && (X_CHINA.test(user.place) || X_CHINA.test(user.source ?? "")))
+function xWhy(user, handle, x = false) {
+    const [field, key] = !user
+        ? []
+        : X_CHINA.test(user.place)
+          ? [user.place, x ? "why_xPlace" : "why_place"]
+          : X_CHINA.test(user.source ?? "")
+            ? [user.source, x ? "why_xSource" : "why_source"]
+            : []
+    if (!field || !key) return null
+    const value = api.i18n.getMessage("whyWith", [field, `@${handle}`])
+    return because(key, value, { link: `https://x.com/${handle}/about` })
 }

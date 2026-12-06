@@ -39,18 +39,13 @@ function japaneseHan() {
 }
 
 /**
- * True if the text has at least min different Han chars that Japanese does not use.
+ * The different Han chars in the text that Japanese does not use.
  *
  * @param {string} t
- * @param {number} [min]
  */
-function hasChineseOnly(t, min = 1) {
-    let n = 0
+function chineseOnly(t) {
     // Each char counts once, so text repeated in an attribute does not count twice
-    for (const c of new Set(t)) {
-        if (c >= "\u3400" && HAN.test(c) && !japaneseHan().has(c) && ++n >= min) return true
-    }
-    return false
+    return [...new Set(t)].filter((c) => c >= "\u3400" && HAN.test(c) && !japaneseHan().has(c))
 }
 
 /** @type {Set<string> | undefined} */
@@ -62,13 +57,15 @@ function commonHan() {
 }
 
 /**
- * True if a text with many different Han chars has several outside the common ones, like 國.
+ * The rare Han chars of a text with many different Han chars, when it has several outside the
+ * common ones, like 國; else none.
  *
  * @param {string} t
  */
-function hasManyRare(t) {
+function manyRare(t) {
     const han = [...new Set(t)].filter((c) => HAN.test(c))
-    return han.length >= 10 && han.filter((c) => !commonHan().has(c)).length >= 2
+    const rare = han.filter((c) => !commonHan().has(c))
+    return han.length >= 10 && rare.length >= 2 ? rare : []
 }
 
 // Chars and words that lean Chinese, as Japanese hardly uses them
@@ -81,20 +78,45 @@ const TAIWAN = /^zh[-_](hant[-_])?tw$/i
 const KANA = /[\u3040-\u30ff\uff65-\uff9f]/
 
 /**
- * True if the text without kana has a Chinese-only char, a Chinese-leaning word, a full-width comma
- * or many rare kanji; or text with kana has a kana-free run with two Chinese-only chars; or a zh
- * lang.
+ * Why a text is Chinese, or null: text without kana has a Chinese-only char, a Chinese-leaning
+ * word, a full-width comma or many rare kanji; text with kana has a kana-free run with two
+ * Chinese-only chars; or the lang is zh.
+ *
+ * @param {string} t
+ * @param {string} [lang]
+ * @returns {Hit | null}
+ */
+function chineseHit(t, lang = "") {
+    if (TAIWAN.test(lang) || !HAN.test(t)) return null
+    if (/^zh/i.test(lang)) return { rule: "lang", hit: lang }
+    /** @param {Hit["rule"]} rule @param {string[]} chars */
+    const by = (rule, chars) => (chars.length ? { rule, hit: chars.slice(0, 8).join("") } : null)
+    if (KANA.test(t)) {
+        const run = t
+            .split(KANA)
+            .map(chineseOnly)
+            .find((c) => c.length >= 2)
+        return run ? by("kana", run) : null
+    }
+    const word = ZH_WORDS.exec(t)?.[0]
+
+    // Japanese writes 、 where Chinese writes ，
+    return (
+        by("chars", chineseOnly(t)) ??
+        (word ? { rule: "word", hit: word } : null) ??
+        (t.includes("，") ? { rule: "comma", hit: "，" } : null) ??
+        by("rare", manyRare(t))
+    )
+}
+
+/**
+ * Whether a text is Chinese; see `chineseHit`.
  *
  * @param {string} t
  * @param {string} [lang]
  */
 function isChinese(t, lang = "") {
-    if (TAIWAN.test(lang)) return false
-    if (!HAN.test(t)) return false
-    if (/^zh/i.test(lang)) return true
-    if (KANA.test(t)) return t.split(KANA).some((run) => hasChineseOnly(run, 2))
-    // Japanese writes 、 where Chinese writes ，
-    return hasChineseOnly(t) || ZH_WORDS.test(t) || t.includes("，") || hasManyRare(t)
+    return chineseHit(t, lang) !== null
 }
 
 // Big5 trail bytes
@@ -146,18 +168,46 @@ function isTraditional(t, lang = "") {
     return chars.some((c) => traditional.has(c)) && !chars.some((c) => simplified.has(c))
 }
 
-// Pinyin finals; ü is written u when marks are dropped, or v as in "lv"
-const FINALS =
-    "iang|iong|uang|ang|eng|ing|ong|iao|ian|uai|uan|ai|ao|an|ei|en|ia|ie|in|iu|ou|ua|ue|ui|un|uo|ve|a|e|i|o|u|v"
+// Pinyin syllables that names use, ü written v or u as in "lv" or "lue"; longest first
+const PINYIN = `a ai an ang ao ba bai ban bang bao bei ben beng bi bian biao bie bin bing bo bu ca
+cai can cang cao ce cen ceng cha chai chan chang chao che chen cheng chi chong chou chu chuai
+chuan chuang chui chun chuo ci cong cou cu cuan cui cun cuo da dai dan dang dao de dei deng di
+dian diao die ding diu dong dou du duan dui dun duo e ei en eng er fa fan fang fei fen feng fo
+fou fu ga gai gan gang gao ge gei gen geng gong gou gu gua guai guan guang gui gun guo ha hai han
+hang hao he hei hen heng hong hou hu hua huai huan huang hui hun huo ji jia jian jiang jiao jie
+jin jing jiong jiu ju juan jue jun ka kai kan kang kao ke ken keng kong kou ku kua kuai kuan
+kuang kui kun kuo la lai lan lang lao le lei leng li lia lian liang liao lie lin ling liu long
+lou lu luan lun luo lv lve lue ma mai man mang mao mei men meng mi mian miao mie min ming miu mo
+mou mu na nai nan nang nao ne nei nen neng ni nian niang niao nie nin ning niu nong nu nuan nuo
+nv nve nue o ou pa pai pan pang pao pei pen peng pi pian piao pie pin ping po pou pu qi qia qian
+qiang qiao qie qin qing qiong qiu qu quan que qun ran rang rao re ren reng ri rong rou ru ruan
+rui run ruo sa sai san sang sao se sen seng sha shai shan shang shao she shei shen sheng shi
+shou shu shua shuai shuan shuang shui shun shuo si song sou su suan sui sun suo ta tai tan tang
+tao te teng ti tian tiao tie ting tong tou tu tuan tui tun tuo wa wai wan wang wei wen weng wo
+wu xi xia xian xiang xiao xie xin xing xiong xiu xu xuan xue xun ya yan yang yao ye yi yin ying
+yong you yu yuan yue yun za zai zan zang zao ze zei zen zeng zha zhai zhan zhang zhao zhe zhen
+zheng zhi zhong zhou zhu zhua zhuai zhuan zhuang zhui zhun zhuo zi zong zou zu zuan zui zun zuo`
+    .split(/\s+/)
+    .sort((a, b) => b.length - a.length)
 
-// A word of pinyin syllables; one without an initial comes only first, like "ou" in "ouyang"
-const PINYIN_WORD = new RegExp(
-    `^(?:ang|eng|ai|ao|an|ei|en|er|ou|a|e|o)?(?:(?:[zcs]h|[bpmfdtnlgkhjqxrzcsyw])(?:${FINALS}))*$`,
+// Syllables with and without an initial; one without comes only first, like "ou" in "ouyang"
+const [INITIAL, BARE] = [
+    PINYIN.filter((p) => !/^[aeo]/.test(p)),
+    PINYIN.filter((p) => /^[aeo]/.test(p)),
+].map((l) => l.join("|"))
+
+// A word of one or two pinyin syllables, as Chinese names are, like "xiaoming" or "ouyang"
+const PINYIN_WORD = new RegExp(`^(?:(?:${BARE})(?:${INITIAL})?|(?:${INITIAL}){1,2})$`)
+
+// One mora of romaji in Hepburn, Kunrei or as typed: a syllable, a moraic n, the first of a
+// doubled consonant, or an h that lengthens an o, as in "ohno"
+const MORA =
+    "(?:[kgnhbpmr](?:y?[aueo]|i)|[sz]y?[aueo]|s(?:h[auio]|i)|j[auio]|zi|ty?[aueo]|t(?:i|su)|ch[auio]|d[aeo]|fu|y[auo]|w[ao]|[aiueo]|n(?![aiueoy])|nn|m(?=[bpm])|([kstpgzdbcfh])(?=\\1)|t(?=ch)|(?<=o)h(?![aiueoy]))"
+
+// A word of two or more morae of romaji, without vowel pairs Japanese names rarely have
+const ROMAJI_WORD = new RegExp(
+    `^(?!.*(?:ia|uan|(?<!y)ua|(?<![szrt])uo|shuo|(?<![sc])hui|[gd]ui))(?:${MORA}){2,}$`,
 )
-
-// A word of Hepburn romaji syllables, like "shingo" or "matsuyama"
-const ROMAJI_WORD =
-    /^(?:[kgnhbpmr]?[aieo]|[kgnbpmr]?u|[kgnhbpmr]y[auo]|[sz][aueo]|[td][aeo]|(?:sh|ch|j)[aiuo]|tsu|fu|y[auo]|w[ao]|n|m(?=[bpm])|([kstp])(?=\1)|t(?=ch))+$/
 
 /**
  * True if a Latin-letter person name reads as Chinese pinyin, like "YUNJING LING", and not as

@@ -4,9 +4,8 @@
 // and the names game stores show for it.
 
 /** @typedef {"electronics" | "pc" | "games" | "ai" | "social" | "shopping" | "companies"} Genre */
-/** @typedef {Record<Genre, boolean>} Genres */
 
-/** The genres, in the order the options list them. */
+/** The genres, in the order the names page lists them. */
 const GENRES = /** @type {Genre[]} */ ([
     "electronics",
     "pc",
@@ -26,6 +25,18 @@ const GENRES = /** @type {Genre[]} */ ([
  *
  * @typedef {string | { name: string; caps?: boolean; weak?: boolean }} Spelling
  */
+
+/**
+ * The text a spelling matches, without its regex parts: a lookbehind, a lookahead and escapes.
+ *
+ * @param {Spelling} s
+ */
+function spellingText(s) {
+    return (typeof s === "string" ? s : s.name)
+        .replace(/^\(\?<[=!][^)]*\)/, "")
+        .replace(/\(\?.*$/, "")
+        .replace(/\\(.)/g, "$1")
+}
 
 /**
  * A company with its sites (matched with subdomains), its names per genre, its names as game stores

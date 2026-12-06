@@ -26,8 +26,9 @@
     const db = { apps: {} }
     const cache = lookupCache("steam", db)
 
-    // Cards whose game is by a blocked studio.
-    const bad = new WeakSet()
+    // Cards whose game is by a blocked studio, with the studio
+    /** @type {WeakMap<Element, Hit>} */
+    const bad = new WeakMap()
 
     const lookupOn = () => mayLookUp("steam")
 
@@ -78,12 +79,14 @@
         for (const card of document.querySelectorAll(CARD)) {
             if (!(card instanceof HTMLElement)) continue
             const hit = fresh(db.apps[idOf(card)])
-            if (bad.has(card) || (hit && isStudio(hit.names))) hide(card.closest(ROW) ?? card)
+            const studio = bad.get(card) ?? (hit && isStudio(hit.names))
+            if (studio) hide(card.closest(ROW) ?? card, whyOf(studio))
         }
 
         const page = document.querySelector(PAGE)
         const names = [...document.querySelectorAll(PAGE_NAMES)].map((a) => a.textContent ?? "")
-        if (page && isStudio(names)) hide(page)
+        const studio = page && isStudio(names)
+        if (studio) hide(/** @type {Element} */ (page), whyOf(studio))
     }
 
     /** @param {HTMLElement} card */
@@ -92,8 +95,9 @@
         cache.save()
 
         log("card", idOf(card), names)
-        if (!isStudio(names)) return
-        bad.add(card)
+        const studio = isStudio(names)
+        if (!studio) return
+        bad.set(card, studio)
         refresh()
     }
 

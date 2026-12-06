@@ -126,45 +126,33 @@
         "message": "Hides items that mention a China-linked company or product.",
         "description": "Note under the names label."
     },
-    "optListLink": {
-        "message": "See the list",
-        "description": "Options link after the names check box: opens the company list on the website in a new tab."
-    },
-    "optListUrl": {
-        "message": "https://cnblockers.github.io/cnblock/companies",
-        "description": "Address of the company list page in this language."
-    },
     "ruleElectronics": {
         "message": "Electronics",
-        "description": "Options check box: everyday gadgets like Anker chargers and DJI drones."
+        "description": "Names page genre chip and column value: everyday gadgets like Anker chargers and DJI drones."
     },
     "rulePc": {
         "message": "PCs and peripherals",
-        "description": "Options check box: PCs, parts, keyboards and routers like Lenovo and TP-Link."
+        "description": "Names page genre chip and column value: PCs, parts, keyboards and routers like Lenovo and TP-Link."
     },
     "ruleGames": {
         "message": "Games",
-        "description": "Options check box: games like Genshin Impact."
+        "description": "Names page genre chip and column value: games like Genshin Impact."
     },
     "ruleAi": {
         "message": "AI models",
-        "description": "Options check box: models like Qwen and DeepSeek."
+        "description": "Names page genre chip and column value: models like Qwen and DeepSeek."
     },
     "ruleSocial": {
         "message": "Social and video apps",
-        "description": "Options check box: apps like TikTok and WeChat."
+        "description": "Names page genre chip and column value: apps like TikTok and WeChat."
     },
     "ruleShopping": {
         "message": "Shopping and payments",
-        "description": "Options check box: shops and payment apps like Temu and Alipay."
+        "description": "Names page genre chip and column value: shops and payment apps like Temu and Alipay."
     },
     "ruleCompanies": {
         "message": "Companies",
-        "description": "Options check box: company names like Tencent and Alibaba."
-    },
-    "optToggleAll": {
-        "message": "Toggle All",
-        "description": "Options button: turns all the genre check boxes on, or off if all are on."
+        "description": "Names page genre chip and column value: company names like Tencent and Alibaba."
     },
     "ruleDomains": {
         "message": "Block pages of China-linked websites",
@@ -290,5 +278,254 @@
         "placeholders": {
             "name": { "content": "$1", "example": "Amazon" }
         }
+    },
+    "why_lang": {
+        "message": "Language attribute",
+        "description": "Reason an item is hidden: its lang attribute, or a parent's, says Chinese. The lang tag, like zh-CN, follows."
+    },
+    "why_kana": {
+        "message": "Chinese in Japanese text",
+        "description": "Reason: Japanese text holds a run with Chinese-only characters, which follow."
+    },
+    "why_chars": {
+        "message": "Chinese-only characters",
+        "description": "Reason: the text has characters Japanese does not use, which follow."
+    },
+    "why_word": {
+        "message": "Chinese word",
+        "description": "Reason: the text has a word Japanese hardly uses, which follows."
+    },
+    "why_comma": {
+        "message": "Chinese comma",
+        "description": "Reason: the text uses the full-width comma, which Japanese seldom uses."
+    },
+    "why_rare": {
+        "message": "Many rare kanji",
+        "description": "Reason: kanji-only text with several rare kanji, which follow."
+    },
+    "why_mark": {
+        "message": "Marked as Chinese by the website",
+        "description": "Reason: the site's own label, like X's Translated from Chinese."
+    },
+    "why_name": {
+        "message": "Name",
+        "description": "Reason: the text names a China-linked company or product. The name follows, with its company in parentheses."
+    },
+    "why_brand": {
+        "message": "Brand",
+        "description": "Reason: the product title names a China-based brand, which follows."
+    },
+    "why_studio": {
+        "message": "Game studio",
+        "description": "Reason: the game's developer or publisher is a China-based studio, which follows."
+    },
+    "why_link": {
+        "message": "Link to a blocked website",
+        "description": "Reason: the item links to a China-linked site. The host follows."
+    },
+    "why_title": {
+        "message": "Chinese title",
+        "description": "Reason: a GitHub page's own title is Chinese. The page kind follows, like Issue."
+    },
+    "why_readme": {
+        "message": "Chinese README",
+        "description": "Reason: a GitHub repository's README is mostly Chinese."
+    },
+    "why_sellerAddress": {
+        "message": "Seller address",
+        "description": "Reason: the Amazon seller's address is in China. The country follows."
+    },
+    "why_sellerPhone": {
+        "message": "Seller phone",
+        "description": "Reason: the Amazon seller's phone number is Chinese, which follows."
+    },
+    "why_sellerName": {
+        "message": "Seller name",
+        "description": "Reason: the Amazon seller's name is written like a Chinese one, which follows."
+    },
+    "why_sellerCode": {
+        "message": "Seller register number",
+        "description": "Reason: the Amazon seller's register number is a Chinese one, which follows."
+    },
+    "why_account": {
+        "message": "Listed account",
+        "description": "Reason: a post by a listed China state account. The handle follows."
+    },
+    "why_place": {
+        "message": "Account based in",
+        "description": "X's own label on its About this account page. The place and the handle follow."
+    },
+    "why_source": {
+        "message": "Connected via",
+        "description": "X's own label on its About this account page. The app store and the handle follow."
+    },
+    "why_xPlace": {
+        "message": "X account based in",
+        "description": "Reason: the artist's linked X account is based in China, by X's About this account page. The place and the handle follow."
+    },
+    "why_xSource": {
+        "message": "X connected via",
+        "description": "Reason: the artist's linked X account connects via a Chinese app store, by X's About this account page. The app store and the handle follow."
+    },
+    "why_region": {
+        "message": "pixiv region",
+        "description": "Reason: the artist's pixiv profile sets the region to China. The country follows."
+    },
+    "why_profileLink": {
+        "message": "Profile link",
+        "description": "Reason: the artist's pixiv profile links to a site in China. The host follows."
+    },
+    "why_profile": {
+        "message": "Chinese profile",
+        "description": "Reason: the artist's pixiv profile text is mostly Chinese."
+    },
+    "why_works": {
+        "message": "Mostly Chinese works",
+        "description": "Reason: most of the artist's works seen on the page read as Chinese. The counts follow."
+    },
+    "why_work": {
+        "message": "Chinese work",
+        "description": "Reason: a pixiv work whose title, tags or language is Chinese."
+    },
+    "whyWorksCount": {
+        "message": "$ZH$ of $ALL$",
+        "description": "How many of the artist's works seen read as Chinese, of all seen.",
+        "placeholders": {
+            "zh": { "content": "$1", "example": "5" },
+            "all": { "content": "$2", "example": "8" }
+        }
+    },
+    "whyWith": {
+        "message": "$VALUE$ ($MORE$)",
+        "description": "A reason's value followed by more about it, like a name and its company, or an X place and the handle.",
+        "placeholders": {
+            "value": { "content": "$1", "example": "TikTok" },
+            "more": { "content": "$2", "example": "ByteDance" }
+        }
+    },
+    "whyUnknown": {
+        "message": "Hidden",
+        "description": "List window row for an item hidden with no reason recorded."
+    },
+    "hiddenList": {
+        "message": "Hidden Items ($COUNT$)",
+        "description": "List window: heading of the list of items hidden on the page. $COUNT$ is how many.",
+        "placeholders": {
+            "count": { "content": "$1", "example": "3" }
+        }
+    },
+    "hiddenPeek": {
+        "message": "Show on page",
+        "description": "List window: tooltip of a row of the hidden list; clicking scrolls to the item."
+    },
+    "allowName": {
+        "message": "Allow",
+        "description": "List window: button on a row hidden by a name; stops hiding that name everywhere."
+    },
+    "allowNameTip": {
+        "message": "Always allow “$NAME$” on all websites",
+        "description": "Tooltip of the Allow button. $NAME$ is the name.",
+        "placeholders": {
+            "name": { "content": "$1", "example": "TikTok" }
+        }
+    },
+    "optNamesLink": {
+        "message": "Choose Names",
+        "description": "Options link under the genres: opens the table of all names, each with its own check box."
+    },
+    "optNamesOff": {
+        "message": "$COUNT$ always allowed",
+        "description": "Options: after the Choose Names link, how many names are always allowed.",
+        "placeholders": {
+            "count": { "content": "$1", "example": "3" }
+        }
+    },
+    "namesTitle": {
+        "message": "Company and Product Names",
+        "description": "Title of the names table page."
+    },
+    "namesNote": {
+        "message": "Checked names are hidden",
+        "description": "Names table: small text after the Name column label, telling what the boxes do."
+    },
+    "namesFilter": {
+        "message": "Search",
+        "description": "Placeholder of the filter box on the names page."
+    },
+    "namesCount": {
+        "message": "$SHOWN$ of $ALL$",
+        "description": "Names page: how many rows show. $SHOWN$ rows of $ALL$.",
+        "placeholders": {
+            "shown": { "content": "$1", "example": "5" },
+            "all": { "content": "$2", "example": "100" }
+        }
+    },
+    "namesName": {
+        "message": "Name",
+        "description": "Names table column."
+    },
+    "namesCompany": {
+        "message": "Company",
+        "description": "Names table column."
+    },
+    "namesGenre": {
+        "message": "Genre",
+        "description": "Names table column."
+    },
+    "namesWeakTip": {
+        "message": "Has other meanings, so it hides only with a second sign nearby, like “China” or another listed name.",
+        "description": "Tooltip of an ambiguous name (dotted underline) in the names table."
+    },
+    "namesSeenOn": {
+        "message": "Seen On",
+        "description": "Names table column: sites where the name was found."
+    },
+    "namesLastSeen": {
+        "message": "Last Seen",
+        "description": "Names table column: the day the name was last found."
+    },
+    "namesToggle": {
+        "message": "Turn all shown names on or off",
+        "description": "Tooltip of the check box in the table head."
+    },
+    "genreShop": {
+        "message": "Shop Brands",
+        "description": "Names table genre: brands met in shop listings, checked in product titles only."
+    },
+    "namesDisabled": {
+        "message": "Hiding by name is turned off in Options.",
+        "description": "Names page: shown when the names switch in Options is off."
+    },
+    "namesColumns": {
+        "message": "Columns",
+        "description": "Names page: button that opens the menu to show or hide columns."
+    },
+    "namesFilterTip": {
+        "message": "Turn filters on or off",
+        "description": "Tooltip of the funnel button: turns the search and chips on or off without clearing them."
+    },
+    "namesSearchTip": {
+        "message": "Shows names that match all words. Put ! before a word to leave it out, or write /regex/ for a regular expression.",
+        "description": "Tooltip of the search box on the names page."
+    },
+    "namesAllowed": {
+        "message": "Always Allowed",
+        "description": "Names page chip: show only the names that are always allowed (never hidden). Same wording as Screen Time's Always Allowed."
+    },
+    "namesAllowedTip": {
+        "message": "Names that are never hidden",
+        "description": "Tooltip of the Always Allowed chip."
+    },
+    "loggerOpen": {
+        "message": "Open hidden items in a window",
+        "description": "Popup: tooltip of the list button at the bottom that opens the list of hidden items in its own window."
+    },
+    "loggerNone": {
+        "message": "No list for this tab",
+        "description": "List window: shown when the tab has no list, as on a browser page, while it loads or after it closed."
+    },
+    "loggerNote": {
+        "message": "Hiding decisions may not be accurate.",
+        "description": "List window: a note under the title that the hiding decisions can be wrong."
     }
 }

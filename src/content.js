@@ -3,7 +3,7 @@ let active = false
 /** @type {Mode} */
 let mode = "blur"
 
-// The genres of names to hide, from the settings
+// The genres of names to hide: all of them while names are on
 /** @type {Genre[]} */
 let genres = []
 
@@ -172,24 +172,58 @@ ${hiddenIn("blur")} {
 ${hiddenIn("mark")} {
     outline: 2px dashed red !important;
     outline-offset: 0 !important;
+}
+:root [data-hs-peek] {
+    outline: 4px solid #f5c400 !important;
+    outline-offset: 2px !important;
 }`
 document.documentElement.append(style)
+
+// Ports of open list windows
+/** @type {Set<chrome.runtime.Port>} */
+const loggers = new Set()
+let listTimer = 0
+let lastList = ""
+
+/** What list windows show: the site and its hidden items. */
+const listMessage = () => ({ host: siteOf(location.href), items: hiddenList() })
+
+/** Sends the list to open list windows when it changed, at most 4 times a second. */
+function listChanged() {
+    if (!loggers.size || listTimer) return
+    listTimer = setTimeout(() => {
+        listTimer = 0
+        const msg = listMessage()
+        const text = JSON.stringify(msg)
+        if (text === lastList) return
+        lastList = text
+        for (const port of loggers) port.postMessage(msg)
+    }, 250)
+}
+
+// Why each hidden item is hidden, kept apart so the page's markup stays as it is
+/** @type {WeakMap<Element, Why>} */
+const reasons = new WeakMap()
 
 /**
  * Mark the element hidden in the current mode and out of reach of clicks and keys, except in Mark
  * mode, where it stays usable.
  *
  * @param {Element} el
+ * @param {Why} [why]
  */
-function hide(el) {
+function hide(el, why) {
     el.setAttribute("data-hs", mode)
     el.toggleAttribute("inert", mode !== "mark")
+    if (why) reasons.set(el, why)
+    listChanged()
 }
 
 /** @param {Element} el */
 function show(el) {
     el.removeAttribute("data-hs")
     el.removeAttribute("inert")
+    listChanged()
 }
 
 // Climb from text node to nearest block, then hide the unit around it.
@@ -333,7 +367,7 @@ function scan(root) {
     // Blocks already checked in this pass, since text is often split by tags like <em>
     const judged = new Set()
     // Hide after the loops, so reading layout does not rerun after every change
-    /** @type {Element[]} */
+    /** @type {[Element, Why][]} */
     const hits = []
 
     /**
@@ -354,19 +388,23 @@ function scan(root) {
         const text = textOf(b)
         if (text.length > MAX) return
         const lang = b.closest("[lang]")?.getAttribute("lang") ?? ""
-        if (!blocked(text, attrsIn(b, text), lang) && !marked(text)) return
+        const hit = blocked(text, attrsIn(b, text), lang)
+        const why = hit ? whyOf(hit) : marked(text) ? because("why_mark") : null
+        if (!why) return
         const unit = rule && ruleUnit(el)
 
         // A block that holds units is a list; its units are judged on their own
         if (!unit && rule && b.querySelector(rule)) return
-        hits.push(unit || unitOf(b))
+        hits.push([unit || unitOf(b), why])
     }
 
     // Links to blocked sites, other than the page's own
     const links = settings.rules.links ? [root, ...root.querySelectorAll("a[href]")] : []
     for (const a of links) {
         if (!(a instanceof HTMLAnchorElement) || a.hostname === location.hostname) continue
-        if (isBlockedHost(a.hostname) && !a.closest("[data-hs]")) hits.push(linkUnit(a))
+        if (isBlockedHost(a.hostname) && !a.closest("[data-hs]")) {
+            hits.push([linkUnit(a), because("why_link", a.hostname)])
+        }
     }
 
     if (settings.rules.text || genres.length) {
@@ -386,9 +424,9 @@ function scan(root) {
         }
     }
 
-    for (const unit of hits) {
+    for (const [unit, why] of hits) {
         own.add(unit)
-        hide(unit)
+        hide(unit, why)
     }
 }
 
@@ -399,30 +437,28 @@ let settings = DEFAULTS
 let basis = ""
 
 /**
- * Whether text is Chinese that the settings hide: the text rule is on, and Traditional is not let
- * through.
+ * What makes text Chinese that the settings hide, or null: the text rule is on, and Traditional is
+ * not let through.
  *
  * @param {string} t
  * @param {string} [lang]
  */
 function hidesChinese(t, lang = "") {
-    return (
-        settings.rules.text &&
-        isChinese(t, lang) &&
-        !(settings.traditional && isTraditional(t, lang))
-    )
+    if (!settings.rules.text) return null
+    const hit = chineseHit(t, lang)
+    return hit && !(settings.traditional && isTraditional(t, lang)) ? hit : null
 }
 
 /**
- * Whether a block's text with its attributes is Chinese that the settings hide, or its text names
- * something they hide.
+ * What makes a block's text with its attributes Chinese that the settings hide, or its text names
+ * something they hide; null if neither.
  *
  * @param {string} text
  * @param {string} attrs
  * @param {string} lang
  */
 function blocked(text, attrs, lang) {
-    return hidesChinese(`${text} ${attrs}`, lang) || isName(text, genres)
+    return hidesChinese(`${text} ${attrs}`, lang) ?? isName(text, genres)
 }
 
 /**
@@ -450,11 +486,12 @@ function marked(t) {
 function apply() {
     const on = siteOn(settings, key)
     const was = mode
-    genres = settings.names.on ? GENRES.filter((g) => settings.names.genres[g]) : []
+    genres = settings.names.on ? GENRES : []
+    useNames(settings.names.off)
     const by = JSON.stringify([settings.traditional, settings.rules, settings.names])
     mode = siteMode(settings, key)
     if (on === active && by === basis) {
-        if (mode !== was) document.querySelectorAll("[data-hs]").forEach(hide)
+        if (mode !== was) document.querySelectorAll("[data-hs]").forEach((el) => hide(el))
         report()
         return
     }
@@ -472,11 +509,12 @@ function apply() {
 // The count last sent to the background
 let shown = -1
 
+// The hidden items, but not those inside another hidden one
+const ITEMS = "[data-hs]:not([data-hs] [data-hs])"
+
 /** Tell the background if hiding is on and how many items are hidden, when it changed. */
 function report() {
-    // An item hidden inside a hidden one is not counted again
-    const items = "[data-hs]:not([data-hs] [data-hs])"
-    const count = active && settings.badge ? document.querySelectorAll(items).length : 0
+    const count = active && settings.badge ? document.querySelectorAll(ITEMS).length : 0
 
     // A tab still open after cnBlock reloaded can no longer reach the background
     if (count === shown || !api.runtime?.id) return
@@ -534,7 +572,15 @@ new MutationObserver((ms) => {
             q.add(m.target.parentElement)
         }
 
-        // Text taken out of a hidden unit can leave it with nothing to hide
+        // A removed item leaves the list; a unit that lost text may have nothing to hide
+        const gone =
+            loggers.size > 0 &&
+            [...m.removedNodes].some(
+                (n) =>
+                    n instanceof Element &&
+                    (n.matches("[data-hs]") || n.querySelector("[data-hs]")),
+            )
+        if (gone) listChanged()
         if (m.removedNodes.length && m.target instanceof Element && m.target.closest("[data-hs]")) {
             q.add(m.target)
         }
@@ -551,4 +597,84 @@ new MutationObserver((ms) => {
     characterData: true,
     subtree: true,
     attributeFilter: ATTRS,
+})
+
+// Items last listed, so a row can point at its item
+/** @type {Element[]} */
+let listed = []
+
+// Timers that hide peeked items again
+/** @type {WeakMap<Element, number>} */
+const peeks = new WeakMap()
+
+/**
+ * Shows a hidden item outlined for a moment, scrolled into view.
+ *
+ * @param {Element} el
+ */
+function peek(el) {
+    el.setAttribute("data-hs", "mark")
+    el.removeAttribute("inert")
+    el.setAttribute("data-hs-peek", "")
+    el.scrollIntoView({ block: "center", behavior: "smooth" })
+    clearTimeout(peeks.get(el))
+    peeks.set(
+        el,
+        setTimeout(() => {
+            el.removeAttribute("data-hs-peek")
+            if (el.hasAttribute("data-hs")) hide(el)
+        }, 3000),
+    )
+}
+
+// Tags whose text is code, not words
+const CODE = "script,style,noscript,template"
+
+/**
+ * The start of an item's text for the list. A hidden item has no shown text, so its text nodes are
+ * read, leaving out code.
+ *
+ * @param {Element} el
+ */
+function listText(el) {
+    let text =
+        el instanceof HTMLElement && el.checkVisibility({ visibilityProperty: true })
+            ? el.innerText
+            : ""
+    if (!text) {
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+            acceptNode: (n) =>
+                n instanceof Element && n.matches(CODE)
+                    ? NodeFilter.FILTER_REJECT
+                    : NodeFilter.FILTER_ACCEPT,
+        })
+        for (let n; text.length < 300 && (n = walk.nextNode());) {
+            if (n instanceof Text) text += n.data
+        }
+    }
+    return text.replace(/\s+/g, " ").trim().slice(0, 120)
+}
+
+/** What this page hid and why. */
+function hiddenList() {
+    listed = active ? [...document.querySelectorAll(ITEMS)] : []
+    return listed.map((el) => ({ why: reasons.get(el) ?? null, text: listText(el) }))
+}
+
+// The popup asks how many items this page hid
+api.runtime.onMessage.addListener((msg, _, reply) => {
+    if (msg.count) reply(active ? document.querySelectorAll(ITEMS).length : 0)
+})
+
+// A list window gets the list now and on each change, and asks to show an item
+api.runtime.onConnect.addListener((port) => {
+    if (port.name !== "hidden") return
+    loggers.add(port)
+    port.onDisconnect.addListener(() => loggers.delete(port))
+    port.onMessage.addListener((msg) => {
+        if (listed[msg.peek]?.isConnected) peek(listed[msg.peek])
+    })
+    const msg = listMessage()
+    lastList = JSON.stringify(msg)
+    port.postMessage(msg)
 })

@@ -95,12 +95,6 @@
     "ruleNamesNote": {
         "message": "中国系の企業や製品の名前が出てくる項目を非表示にします。"
     },
-    "optListLink": {
-        "message": "一覧を見る"
-    },
-    "optListUrl": {
-        "message": "https://cnblockers.github.io/cnblock/ja/companies"
-    },
     "ruleElectronics": {
         "message": "家電・電子機器"
     },
@@ -121,9 +115,6 @@
     },
     "ruleCompanies": {
         "message": "企業"
-    },
-    "optToggleAll": {
-        "message": "すべて切り替え"
     },
     "ruleDomains": {
         "message": "中国系Webサイトのページをブロック"
@@ -220,5 +211,197 @@
         "placeholders": {
             "name": { "content": "$1", "example": "Amazon" }
         }
+    },
+    "why_lang": {
+        "message": "言語属性"
+    },
+    "why_kana": {
+        "message": "日本語の文中の中国語"
+    },
+    "why_chars": {
+        "message": "中国語にしかない文字"
+    },
+    "why_word": {
+        "message": "中国語の単語"
+    },
+    "why_comma": {
+        "message": "中国語の読点"
+    },
+    "why_rare": {
+        "message": "まれな漢字が多い"
+    },
+    "why_mark": {
+        "message": "Webサイトによる中国語の表示"
+    },
+    "why_name": {
+        "message": "名前"
+    },
+    "why_brand": {
+        "message": "ブランド"
+    },
+    "why_studio": {
+        "message": "ゲームスタジオ"
+    },
+    "why_link": {
+        "message": "ブロック対象のWebサイトへのリンク"
+    },
+    "why_title": {
+        "message": "中国語のタイトル"
+    },
+    "why_readme": {
+        "message": "中国語のREADME"
+    },
+    "why_sellerAddress": {
+        "message": "出品者の住所"
+    },
+    "why_sellerPhone": {
+        "message": "出品者の電話番号"
+    },
+    "why_sellerName": {
+        "message": "出品者名"
+    },
+    "why_sellerCode": {
+        "message": "出品者の登録番号"
+    },
+    "why_account": {
+        "message": "リストにあるアカウント"
+    },
+    "why_place": {
+        "message": "アカウントの所在地"
+    },
+    "why_source": {
+        "message": "接続元"
+    },
+    "why_xPlace": {
+        "message": "Xのアカウントの所在地"
+    },
+    "why_xSource": {
+        "message": "Xの接続元"
+    },
+    "why_region": {
+        "message": "pixivの地域"
+    },
+    "why_profileLink": {
+        "message": "プロフィールのリンク"
+    },
+    "why_profile": {
+        "message": "中国語のプロフィール"
+    },
+    "why_works": {
+        "message": "中国語の作品が多い"
+    },
+    "why_work": {
+        "message": "中国語の作品"
+    },
+    "whyWorksCount": {
+        "message": "$ALL$作品中$ZH$作品",
+        "placeholders": {
+            "zh": { "content": "$1", "example": "5" },
+            "all": { "content": "$2", "example": "8" }
+        }
+    },
+    "whyWith": {
+        "message": "$VALUE$（$MORE$）",
+        "placeholders": {
+            "value": { "content": "$1", "example": "TikTok" },
+            "more": { "content": "$2", "example": "ByteDance" }
+        }
+    },
+    "whyUnknown": {
+        "message": "非表示"
+    },
+    "hiddenList": {
+        "message": "非表示にした項目（$COUNT$）",
+        "placeholders": {
+            "count": { "content": "$1", "example": "3" }
+        }
+    },
+    "hiddenPeek": {
+        "message": "ページで表示"
+    },
+    "allowName": {
+        "message": "許可"
+    },
+    "allowNameTip": {
+        "message": "すべてのWebサイトで“$NAME$”を常に許可",
+        "placeholders": {
+            "name": { "content": "$1", "example": "TikTok" }
+        }
+    },
+    "optNamesLink": {
+        "message": "名前を選択"
+    },
+    "optNamesOff": {
+        "message": "$COUNT$件を常に許可",
+        "placeholders": {
+            "count": { "content": "$1", "example": "3" }
+        }
+    },
+    "namesTitle": {
+        "message": "企業名と製品名"
+    },
+    "namesNote": {
+        "message": "チェックした名前が非表示になります"
+    },
+    "namesFilter": {
+        "message": "検索"
+    },
+    "namesCount": {
+        "message": "$ALL$件中$SHOWN$件",
+        "placeholders": {
+            "shown": { "content": "$1", "example": "5" },
+            "all": { "content": "$2", "example": "100" }
+        }
+    },
+    "namesName": {
+        "message": "名前"
+    },
+    "namesCompany": {
+        "message": "会社"
+    },
+    "namesGenre": {
+        "message": "ジャンル"
+    },
+    "namesWeakTip": {
+        "message": "ほかの意味もあるため、“中国”などの語やほかの名前と一緒のときだけ非表示になります。"
+    },
+    "namesSeenOn": {
+        "message": "確認したサイト"
+    },
+    "namesLastSeen": {
+        "message": "最後に確認した日"
+    },
+    "namesToggle": {
+        "message": "表示中の名前をすべてオン／オフ"
+    },
+    "genreShop": {
+        "message": "ショップのブランド"
+    },
+    "namesDisabled": {
+        "message": "名前による非表示は“設定”でオフになっています。"
+    },
+    "namesColumns": {
+        "message": "列"
+    },
+    "namesFilterTip": {
+        "message": "フィルタのオン／オフ"
+    },
+    "namesSearchTip": {
+        "message": "すべての語に一致する名前を表示します。語の前に「!」を付けると除外し、/正規表現/ の形でも検索できます。"
+    },
+    "namesAllowed": {
+        "message": "常に許可"
+    },
+    "namesAllowedTip": {
+        "message": "非表示にしない名前"
+    },
+    "loggerOpen": {
+        "message": "非表示にした項目を別ウィンドウで開く"
+    },
+    "loggerNone": {
+        "message": "このタブには一覧がありません"
+    },
+    "loggerNote": {
+        "message": "非表示の判定は正確でない場合があります。"
     }
 }

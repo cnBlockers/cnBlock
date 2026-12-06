@@ -5,7 +5,7 @@
     // "Title · Issue #1 · owner/repo", "Title by user · Pull Request #1 · owner/repo",
     // "Title · owner/repo · Discussion #1"
     const REPO = /^(?:GitHub - )?[^/\s]+\/[^:\s]+(?:: (.+))?$/
-    const ISSUE = /^(.+?)(?: by \S+)? · (?:Issue|Pull Request) #\d+ · /
+    const ISSUE = /^(.+?)(?: by \S+)? · (Issue|Pull Request) #\d+ · /
     const DISCUSSION = /^(.+?) · [^/\s]+\/\S+ · Discussion #\d+$/
 
     // README lines that are prose, not code
@@ -33,23 +33,31 @@
     /** @type {{ readme?: Element; size?: number; bad?: boolean }} */
     let last = {}
 
-    /** Whether this page's own text is Chinese. */
+    /**
+     * Why this page's own text is Chinese, or null: its title (an issue, pull request or
+     * discussion, or a repository's description) or its README.
+     *
+     * @returns {Why | null}
+     */
     function badPage() {
         const title = document.title
-        const own = ISSUE.exec(title)?.[1] ?? DISCUSSION.exec(title)?.[1]
-        if (own) return hidesChinese(own)
+        const issue = ISSUE.exec(title)
+        const discussion = DISCUSSION.exec(title)
+        const own = issue?.[1] ?? discussion?.[1]
+        const kind = issue?.[2] ?? "Discussion"
+        if (own) return hidesChinese(own) ? because("why_title", kind) : null
 
         const about = REPO.exec(title)
-        if (!about) return false
-        if (about[1] && hidesChinese(about[1])) return true
+        if (!about) return null
+        if (about[1] && hidesChinese(about[1])) return because("why_title", "Repository")
         const readme = document.querySelector("article.markdown-body")
-        if (!readme) return false
+        if (!readme) return null
 
         const size = readme.textContent?.length
         if (last.readme !== readme || last.size !== size) {
             last = { readme, size, bad: chineseReadme(readme) }
         }
-        return Boolean(last.bad)
+        return last.bad ? because("why_readme") : null
     }
 
     // The page as it is now: the title changes a moment after the address on in-page moves
@@ -64,8 +72,9 @@
         if (!active || !settings.rules.text || hidden) return
 
         const main = document.querySelector("main")
-        if (!main || !badPage()) return
-        hide(main)
+        const why = main && badPage()
+        if (!main || !why) return
+        hide(main, why)
         hidden = main
         at = page()
     }

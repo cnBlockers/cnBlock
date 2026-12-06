@@ -13,8 +13,8 @@ const LOOKUPS = /** @type {const} */ (["amazon", "steam", "x", "pixiv"])
 /**
  * Saved settings: on for all sites, the sites turned off (`sites`, always false), the modes of
  * single sites, the default mode, whether Traditional Chinese shows, the rules, the site lookups,
- * the names of China-linked products to hide (a master switch and the genres under it), and whether
- * the toolbar icon shows the hidden count.
+ * the names of China-linked products to hide (a master switch and the names turned off, by
+ * lowercase spelling text), and whether the toolbar icon shows the hidden count.
  *
  * @typedef {{
  *     on: boolean
@@ -24,9 +24,28 @@ const LOOKUPS = /** @type {const} */ (["amazon", "steam", "x", "pixiv"])
  *     traditional: boolean
  *     rules: Rules
  *     lookups: Record<Lookup, boolean>
- *     names: { on: boolean; genres: Genres }
+ *     names: { on: boolean; off: Record<string, boolean> }
  *     badge: boolean
  * }} Settings
+ */
+
+/**
+ * What a text or name check found: Chinese text (by zh lang, Chinese in Japanese text, Chinese-only
+ * chars, a Chinese word, a full-width comma or rare kanji), or a listed name, shop brand or studio,
+ * with the company of a name.
+ *
+ * @typedef {{
+ *     rule: "lang" | "kana" | "chars" | "word" | "comma" | "rare" | "name" | "brand" | "studio"
+ *     hit: string
+ *     company?: string
+ * }} Hit
+ */
+
+/**
+ * Why an item is hidden, as the list window shows it: the reason and what set it off, in the UI
+ * language, a page that shows the source, and the name that Allow turns off.
+ *
+ * @typedef {{ reason: string; value?: string; link?: string; allow?: string }} Why
  */
 
 const api = /** @type {typeof chrome} */ (Reflect.get(globalThis, "browser") ?? chrome)
@@ -82,18 +101,7 @@ const DEFAULTS = {
         Object.fromEntries(LOOKUPS.map((name) => [name, false]))
     ),
     // Off until asked for, since a name hides anything that mentions it
-    names: {
-        on: false,
-        genres: {
-            electronics: true,
-            pc: true,
-            games: true,
-            ai: true,
-            social: true,
-            shopping: true,
-            companies: true,
-        },
-    },
+    names: { on: false, off: {} },
     badge: true,
 }
 
@@ -108,11 +116,7 @@ async function loadSettings() {
         ...settings,
         rules: { ...fresh.rules, ...settings?.rules },
         lookups: { ...fresh.lookups, ...settings?.lookups },
-        names: {
-            ...fresh.names,
-            ...settings?.names,
-            genres: { ...fresh.names.genres, ...settings?.names?.genres },
-        },
+        names: { ...fresh.names, ...settings?.names },
     }
 }
 
@@ -225,3 +229,34 @@ function siteMode(settings, host) {
     const hit = modeHost(settings, host)
     return hit === undefined ? settings.mode : settings.modes[hit]
 }
+
+/**
+ * A reason from its message key, with what set it off.
+ *
+ * @param {string} key
+ * @param {string} [value]
+ * @param {{ link?: string; allow?: string }} [more]
+ * @returns {Why}
+ */
+function because(key, value, more = {}) {
+    return { reason: api.i18n.getMessage(key), value, ...more }
+}
+
+/**
+ * The reason for a text or name check's hit, like "Name: TikTok (ByteDance)"; names can be allowed.
+ *
+ * @param {Hit} hit
+ */
+function whyOf({ rule, hit, company }) {
+    const named = company && company.toLowerCase() !== hit.toLowerCase()
+    const value = named ? api.i18n.getMessage("whyWith", [hit, company]) : hit
+    return because(`why_${rule}`, value, rule === "name" || rule === "brand" ? { allow: hit } : {})
+}
+
+/**
+ * A country's name in the UI language, like "China" for CN.
+ *
+ * @param {string} code
+ */
+const countryName = (code) =>
+    new Intl.DisplayNames([api.i18n.getUILanguage()], { type: "region" }).of(code) ?? code

@@ -53,15 +53,29 @@ Reflect.get(globalThis, "importScripts")?.(
         if (area === "local" && changes.settings) enqueue(syncRules)
     })
 
-    /** Turns old "on" entries into mode lines where a turned-off parent needs one. */
+    /**
+     * Turns old "on" entries into mode lines where a turned-off parent needs one, and old genres
+     * turned off into their names turned off.
+     */
     async function migrate() {
         const settings = await loadSettings()
         const old = Object.keys(settings.sites).filter((h) => settings.sites[h])
-        if (!old.length) return
+        const genres = /** @type {Partial<Record<Genre, boolean>> | undefined} */ (
+            Reflect.get(settings.names, "genres")
+        )
+        if (!old.length && !genres) return
+
         for (const h of old) delete settings.sites[h]
         for (const h of old) {
             if (!siteOn({ ...settings, on: true }, h)) settings.modes[h] ??= siteMode(settings, h)
         }
+
+        for (const g of GENRES.filter((g) => genres?.[g] === false)) {
+            for (const s of COMPANIES.flatMap((c) => c[g] ?? [])) {
+                settings.names.off[spellingText(s).toLowerCase()] = true
+            }
+        }
+        Reflect.deleteProperty(settings.names, "genres")
         await api.storage.local.set({ settings })
     }
 

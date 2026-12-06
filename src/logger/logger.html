@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>cnBlock</title>
+        <style>
+            :root {
+                color-scheme: dark;
+                --bar: #30323f;
+                --bg: #1b1c21;
+                --head: 50px;
+            }
+
+            /* Fixed head, scrolling list */
+            body {
+                display: flex;
+                flex-direction: column;
+                height: 100vh;
+                margin: 0;
+                background: var(--bg);
+                color: #e8e8ec;
+                font:
+                    13px system-ui,
+                    sans-serif;
+            }
+
+            header {
+                display: flex;
+                flex: none;
+                flex-wrap: wrap;
+                gap: 4px 12px;
+                align-items: center;
+                min-height: var(--head);
+                padding: 8px 12px;
+                box-sizing: border-box;
+                background: var(--bar);
+            }
+
+            #note {
+                flex-basis: 100%;
+                font-size: 12px;
+                opacity: 0.6;
+            }
+
+            h1 {
+                flex: 1;
+                margin: 0;
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            #host {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                opacity: 0.7;
+            }
+
+            ul {
+                flex: 1;
+                margin: 0;
+                padding: 0;
+                overflow-y: auto;
+                list-style: none;
+            }
+
+            p {
+                margin: 24px 12px;
+                text-align: center;
+                opacity: 0.6;
+            }
+
+            /* The reason lies over the top of the row's button, so its link can be clicked */
+            li {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                border-bottom: 1px solid var(--bar);
+            }
+
+            li button {
+                border: 0;
+                background: none;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            li button:hover {
+                background: var(--bar);
+            }
+
+            li button:focus-visible {
+                outline: 2px solid #8a90b0;
+                outline-offset: -2px;
+            }
+
+            .peek {
+                grid-area: 1 / 1 / 3 / 2;
+                min-width: 0;
+                padding: calc(6px + 1lh) 12px 6px;
+            }
+
+            .why,
+            .peek span {
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .why {
+                grid-area: 1 / 1;
+                z-index: 1;
+                padding: 6px 12px 0;
+                pointer-events: none;
+            }
+
+            .why b {
+                font-weight: 600;
+            }
+
+            .why a {
+                color: #8ab4f8;
+                pointer-events: auto;
+            }
+
+            .peek span {
+                opacity: 0.6;
+            }
+
+            .allow {
+                grid-area: 1 / 2 / 3 / 3;
+                padding: 0 12px;
+                border-left: 1px solid rgb(255 255 255 / 0.12);
+                color: #8ab4f8;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1></h1>
+            <div id="host"></div>
+            <div id="note" hidden></div>
+        </header>
+        <ul></ul>
+        <p hidden></p>
+
+        <script src="../lib/shared.js"></script>
+        <script src="logger.js"></script>
+    </body>
+</html>

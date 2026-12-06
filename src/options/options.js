@@ -8,12 +8,17 @@
     )
     const traditional = /** @type {HTMLInputElement} */ (document.getElementById("traditional"))
     const namesOn = /** @type {HTMLInputElement} */ (document.getElementById("namesOn"))
-    const genreChecks = /** @type {NodeListOf<HTMLInputElement>} */ (
-        document.querySelectorAll("[data-genre]")
-    )
-    const toggleGenres = /** @type {HTMLButtonElement} */ (document.getElementById("toggleGenres"))
+    const namesOff = /** @type {HTMLElement} */ (document.getElementById("namesOff"))
 
     const { settings, save: send, reload } = await pageSettings()
+
+    // Every name in the list, so names allowed but since dropped from it are not counted
+    const NAMES = new Set(
+        [
+            ...COMPANIES.flatMap((c) => GENRES.flatMap((g) => c[g] ?? [])),
+            ...SHOP_BRANDS.flatMap((b) => b.names),
+        ].map((s) => spellingText(s).toLowerCase()),
+    )
 
     /** @type {Mode[]} */
     const MODES = ["hide", "blur", "mark", "empty"]
@@ -42,9 +47,6 @@
     /** @param {HTMLInputElement} check */
     const ruleOf = (check) => /** @type {keyof Rules} */ (check.dataset.rule)
 
-    /** @param {HTMLInputElement} check */
-    const genreOf = (check) => /** @type {Genre} */ (check.dataset.genre)
-
     /** The sites turned off, sorted. */
     const offSites = () =>
         Object.keys(settings.sites)
@@ -60,8 +62,8 @@
         traditional.checked = settings.traditional
         traditional.disabled = !settings.rules.text
         namesOn.checked = settings.names.on
-        for (const c of genreChecks) c.checked = settings.names.genres[genreOf(c)]
-        for (const c of [...genreChecks, toggleGenres]) c.disabled = !settings.names.on
+        const off = Object.keys(settings.names.off).filter((k) => NAMES.has(k)).length
+        namesOff.textContent = off ? t("optNamesOff", String(off)) : ""
 
         for (const f of forms) f.render()
     }
@@ -284,10 +286,10 @@
         }
         infoButtons()
 
-        // The company list lives on the website, in the UI language; it trails the names row
-        const listLink = /** @type {HTMLAnchorElement} */ (document.getElementById("listLink"))
-        listLink.href = t("optListUrl")
-        namesOn.closest(".check")?.append(listLink)
+        // The names table and how many names are off trail the names row
+        namesOn
+            .closest(".check")
+            ?.append(/** @type {Element} */ (document.getElementById("namesLink")), namesOff)
 
         on.addEventListener("change", () => {
             settings.on = on.checked
@@ -313,20 +315,6 @@
 
         namesOn.addEventListener("change", () => {
             settings.names.on = namesOn.checked
-            save()
-        })
-
-        for (const check of genreChecks) {
-            check.addEventListener("change", () => {
-                settings.names.genres[genreOf(check)] = check.checked
-                save()
-            })
-        }
-
-        // Turn all the genres on, or all off if they already are
-        toggleGenres.addEventListener("click", () => {
-            const all = [...genreChecks].every((c) => c.checked)
-            for (const c of genreChecks) settings.names.genres[genreOf(c)] = !all
             save()
         })
 

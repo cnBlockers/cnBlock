@@ -6,6 +6,8 @@
     const status = /** @type {HTMLDivElement} */ (document.getElementById("status"))
     const options = /** @type {HTMLButtonElement} */ (document.getElementById("options"))
     const version = /** @type {HTMLDivElement} */ (document.getElementById("version"))
+    const logger = /** @type {HTMLButtonElement} */ (document.getElementById("logger"))
+    const loggerCount = /** @type {HTMLElement} */ (logger.querySelector("span"))
 
     const [tab] = await api.tabs.query({ active: true, currentWindow: true })
     const key = siteOf(tab?.url)
@@ -103,5 +105,41 @@
         render()
     })
 
+    /** Shows how many items the page hid, and turns on the list button. */
+    async function count() {
+        if (!tab?.id || !key) return
+        /** @type {number | undefined} */
+        const n = await api.tabs
+            .sendMessage(tab.id, { count: true }, { frameId: 0 })
+            .catch(() => undefined)
+        if (n === undefined) return
+        loggerCount.textContent = n ? String(n) : ""
+        logger.disabled = false
+    }
+
+    // Open the list window, or reuse an open one
+    logger.title = t("loggerOpen")
+    logger.addEventListener("click", async () => {
+        const url = api.runtime.getURL(`logger/logger.html?tab=${tab?.id}`)
+
+        // Firefox for Android has no windows
+        if (!api.windows) return api.tabs.create({ url }).then(() => window.close())
+        const open = (await api.runtime.getContexts({ contextTypes: ["TAB"] })).find((c) =>
+            c.documentUrl?.startsWith(api.runtime.getURL("logger/")),
+        )
+        if (open) {
+            await api.tabs.update(open.tabId, { url })
+            await api.windows.update(open.windowId, { focused: true })
+        } else {
+            const bounds = JSON.parse(localStorage.getItem("logger.bounds") ?? "{}")
+            const win = { url, type: /** @type {const} */ ("popup"), width: 420, height: 600 }
+
+            // The saved place may be off screen
+            await api.windows.create({ ...win, ...bounds }).catch(() => api.windows.create(win))
+        }
+        window.close()
+    })
+
     render()
+    count()
 })()

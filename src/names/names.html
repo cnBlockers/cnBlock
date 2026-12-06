@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>cnBlock</title>
+        <style>
+            :root {
+                color-scheme: dark;
+                --bar: #30323f;
+                --bg: #1b1c21;
+                --panel: #23242b;
+                --line: #3d4052;
+                --accent: #8ab4f8;
+                --row: 32px;
+                --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+                accent-color: #8a90b0;
+            }
+
+            /* The page fills the window: the head stays and the table scrolls under it */
+            body {
+                height: 100vh;
+                margin: 0;
+                background: var(--bg);
+                color: #e8e8ec;
+                font:
+                    14px system-ui,
+                    sans-serif;
+            }
+
+            main {
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            .top {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 16px;
+                border-bottom: 1px solid var(--line);
+                background: var(--panel);
+            }
+
+            h1 {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin: 0;
+                font-size: 17px;
+                white-space: nowrap;
+            }
+
+            /* What the boxes mean, after the name column's label */
+            .head small {
+                margin-left: 8px;
+                font-size: 12px;
+                font-weight: normal;
+                opacity: 0.6;
+            }
+
+            .note {
+                margin: 0;
+                padding: 8px 16px;
+                color: #e5c07b;
+                font-size: 13px;
+            }
+
+            .bar,
+            .chips {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .chips {
+                flex-wrap: wrap;
+            }
+
+            /* The search syntax shows faint at the right while the box is empty */
+            .search {
+                position: relative;
+                display: flex;
+                flex: 1;
+                min-width: 12em;
+            }
+
+            .syntax {
+                position: absolute;
+                top: 50%;
+                right: 10px;
+                max-width: calc(100% - 7em);
+                overflow: hidden;
+                font-size: 12px;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                opacity: 0.45;
+                pointer-events: none;
+                translate: 0 -50%;
+            }
+
+            .search:has(input:not(:placeholder-shown)) .syntax {
+                display: none;
+            }
+
+            input[type="search"] {
+                flex: 1;
+                min-width: 0;
+                padding: 6px 8px;
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                background: var(--bar);
+                color: inherit;
+                font: inherit;
+            }
+
+            button {
+                padding: 6px 12px;
+                border: 0;
+                border-radius: 4px;
+                background: var(--bar);
+                color: inherit;
+                font: inherit;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background: var(--line);
+            }
+
+            button:focus-visible,
+            input:focus-visible {
+                outline: 2px solid #8a90b0;
+                outline-offset: 1px;
+            }
+
+            /* A chevron in the text color that turns over while its menu is open */
+            .menu::after {
+                content: "";
+                display: inline-block;
+                width: 0.8em;
+                height: 0.8em;
+                margin-left: 6px;
+                vertical-align: -0.1em;
+                background: currentColor;
+                mask: var(--chevron) center / contain no-repeat;
+                opacity: 0.7;
+                transition: rotate 0.15s;
+            }
+
+            .menu[aria-expanded="true"]::after {
+                rotate: 180deg;
+            }
+
+            #filterOn {
+                display: grid;
+                place-items: center;
+                padding: 6px;
+            }
+
+            #filterOn svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            #filterOn[aria-pressed="true"] {
+                color: var(--accent);
+            }
+
+            main:has(#filterOn[aria-pressed="false"]) :is(#filter, .chips) {
+                opacity: 0.45;
+            }
+
+            .chips button {
+                padding: 3px 10px;
+                border: 1px solid var(--line);
+                border-radius: 999px;
+                background: none;
+                font-size: 13px;
+            }
+
+            .chips button[aria-pressed="true"] {
+                border-color: #8a90b0;
+                background: #5a5f7a;
+            }
+
+            .chips .n {
+                margin-left: 6px;
+                font-variant-numeric: tabular-nums;
+                opacity: 0.55;
+            }
+
+            .chips .group {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .chips hr {
+                height: 18px;
+                margin: 0 4px;
+                border: 0;
+                border-left: 1px solid var(--line);
+            }
+
+            output {
+                font-variant-numeric: tabular-nums;
+                text-align: right;
+                opacity: 0.6;
+                white-space: nowrap;
+            }
+
+            [popover] {
+                position: fixed;
+                inset: auto;
+                margin: 0;
+                padding: 6px 0;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                background: var(--bar);
+                color: inherit;
+                box-shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+            }
+
+            [popover] label {
+                padding: 5px 14px;
+                white-space: nowrap;
+            }
+
+            [popover] label:hover {
+                background: var(--line);
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                cursor: pointer;
+            }
+
+            input[type="checkbox"] {
+                flex: none;
+                width: 16px;
+                height: 16px;
+                margin: 0;
+            }
+
+            /* Only the rows in view exist; the space under the head gives the list its height */
+            .scroll {
+                flex: 1;
+                min-height: 0;
+                overflow: auto;
+                scrollbar-gutter: stable;
+            }
+
+            .space {
+                position: relative;
+            }
+
+            .rows {
+                position: absolute;
+                inset: 0 0 auto;
+            }
+
+            .row {
+                box-sizing: border-box;
+                display: grid;
+                align-items: center;
+                height: var(--row);
+                border-bottom: 1px dotted var(--line);
+            }
+
+            .row input {
+                display: block;
+            }
+
+            .row[hidden] {
+                display: none;
+            }
+
+            .row > * {
+                box-sizing: border-box;
+                height: 100%;
+                padding: 0 8px;
+                align-content: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .row > :first-child {
+                padding-left: 12px;
+            }
+
+            .row > * + * + * {
+                border-left: 1px dotted var(--line);
+            }
+
+            .rows .row:hover {
+                background: rgb(255 255 255 / 0.04);
+            }
+
+            .row[data-off] > :not(:first-child) {
+                opacity: 0.45;
+            }
+
+            .rows .row > :nth-child(n + 5) {
+                opacity: 0.7;
+            }
+
+            .head {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                background: #2a2c36;
+                font-weight: 600;
+            }
+
+            .head > [data-key] {
+                cursor: pointer;
+                user-select: none;
+            }
+
+            /* The sort arrow follows the label, before any small text */
+            [aria-sort="ascending"]:not(:has(small))::after,
+            [aria-sort="ascending"] > :first-child::after {
+                content: " ▲";
+            }
+
+            [aria-sort="descending"]:not(:has(small))::after,
+            [aria-sort="descending"] > :first-child::after {
+                content: " ▼";
+            }
+
+            .comma {
+                opacity: 0.4;
+            }
+
+            /* The name toggles its box; a genre presses its chip, a company or site searches */
+            .rows .row > :nth-child(2),
+            .item {
+                cursor: pointer;
+            }
+
+            .item:hover {
+                text-decoration: underline;
+            }
+
+            /* An ambiguous name, which hides only with a second sign */
+            .weak {
+                text-decoration: underline dotted;
+                text-decoration-color: rgb(255 255 255 / 0.5);
+                text-underline-offset: 3px;
+            }
+
+            mark {
+                background: none;
+                color: #e5c07b;
+                font-weight: 700;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <div class="top">
+                <div class="bar">
+                    <h1 data-i18n="namesTitle"></h1>
+                    <button id="filterOn" type="button" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <span class="search">
+                        <input id="filter" type="search" autocomplete="off" spellcheck="false" />
+                        <span class="syntax">!word · /regex/</span>
+                    </span>
+                    <output id="count"></output>
+                    <button
+                        class="menu"
+                        type="button"
+                        popovertarget="columns"
+                        data-i18n="namesColumns"
+                    ></button>
+                </div>
+                <div class="chips" id="chips"></div>
+            </div>
+            <p class="note" id="disabled" data-i18n="namesDisabled" hidden></p>
+            <div id="columns" popover></div>
+            <div class="scroll" role="table">
+                <div class="row head" role="row">
+                    <span role="columnheader"><input id="all" type="checkbox" /></span>
+                    <span role="columnheader" data-key="name"
+                        ><span data-i18n="namesName"></span><small data-i18n="namesNote"></small
+                    ></span>
+                    <span role="columnheader" data-key="company" data-i18n="namesCompany"></span>
+                    <span role="columnheader" data-key="genre" data-i18n="namesGenre"></span>
+                    <span role="columnheader" data-key="seenOn" data-i18n="namesSeenOn"></span>
+                    <span role="columnheader" data-key="lastSeen" data-i18n="namesLastSeen"></span>
+                </div>
+                <div class="space"><div class="rows" role="rowgroup"></div></div>
+            </div>
+        </main>
+
+        <script src="../lib/shared.js"></script>
+        <script src="../lib/companies.js"></script>
+        <script src="../lib/shop-brands.js"></script>
+        <script src="names.js"></script>
+    </body>
+</html>

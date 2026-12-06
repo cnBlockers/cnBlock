@@ -14,7 +14,7 @@
     ].join(",")
 
     // A phone number with the calling code of China.
-    const PHONE = /\+\s?86[\s-]?\d/
+    const PHONE = /\+\s?86[\s-]?\d[\d\s-]*\d/
 
     // A company name ending in 有限公司 written in pinyin, like "youxiangongsi".
     const PINYIN_COMPANY = /you\s*xian\s*(?:ze\s*ren\s*)?gong\s*si/i
@@ -34,7 +34,12 @@
     /** @param {unknown[]} args */
     const log = (...args) => DEBUG && console.debug("[cnBlock amazon]", ...args)
 
-    /** @typedef {{ cc: string; tel?: boolean; zh?: boolean; t: number }} Seller */
+    /**
+     * A seller page's country code, its Chinese phone number, its name written like a Chinese one
+     * and its Chinese register number; empty when the page has none.
+     *
+     * @typedef {{ cc: string; tel: string; name: string; code: string; t: number }} Seller
+     */
 
     // Sellers by id, and each product's seller id by ASIN
     /**
@@ -46,8 +51,33 @@
     const db = { sellers: {}, asins: {} }
     const cache = lookupCache("amazon", db)
 
-    // Cards whose seller is in a blocked country.
-    const bad = new WeakSet()
+    // Cards whose seller is blocked, with why
+    /** @type {WeakMap<Element, Why>} */
+    const bad = new WeakMap()
+
+    // Each card's title and the brand it names, for the name checks they were judged by
+    /** @type {WeakMap<Element, { title: string; why: Hit | null }>} */
+    let brands = new WeakMap()
+    let brandChecks = NAMES
+
+    /**
+     * Why a card's title names a listed brand, or null; judged again when its title or the names
+     * turned off change.
+     *
+     * @param {HTMLElement} card
+     */
+    function brandOf(card) {
+        if (brandChecks !== NAMES) {
+            brands = new WeakMap()
+            brandChecks = NAMES
+        }
+        const title = titleOf(card)
+        const hit = brands.get(card)
+        if (hit?.title === title) return hit.why
+        const why = isBrand(title)
+        brands.set(card, { title, why })
+        return why
+    }
 
     const lookupOn = () => mayLookUp("amazon")
 
@@ -94,7 +124,7 @@
      */
     function infoOf(id) {
         const hit = fresh(db.sellers[id])
-        return hit && hit.zh !== undefined ? hit : readInfo(id)
+        return hit && hit.code !== undefined ? hit : readInfo(id)
     }
 
     const readInfo = sharedLookup(async (id) => {
@@ -107,7 +137,7 @@
         const phones = doc.querySelectorAll(
             "#seller-contact-phone,#page-section-detail-seller-info",
         )
-        const tel = [...phones].some((e) => PHONE.test(e.textContent ?? ""))
+        const tel = [...phones].map((e) => PHONE.exec(e.textContent ?? "")?.[0]).find(Boolean)
 
         // Each detail line is a bold label, like "Business Name:", and then its value
         const rows = Object.fromEntries(
@@ -121,37 +151,51 @@
         const name = rows["運営責任者名"] ?? ""
         const company = rows["販売業者"] ?? rows["Business Name"] ?? ""
         const code = rows["Trade Register Number"] ?? ""
-        const zh =
-            isPinyinName(name) ||
-            isChinese(name) ||
-            isChinese(company) ||
-            PINYIN_COMPANY.test(company) ||
-            CREDIT_CODE.test(code)
-
-        log("seller", id, "country", cc || "(none)", "phone", tel, "zh", zh, rows, texts)
-        return (db.sellers[id] = { cc, tel, zh, t: Date.now() })
+        const zhName =
+            isPinyinName(name) || isChinese(name)
+                ? name
+                : isChinese(company) || PINYIN_COMPANY.test(company)
+                  ? company
+                  : ""
+        const seller = {
+            cc,
+            tel: tel?.trim() ?? "",
+            name: zhName,
+            code: CREDIT_CODE.test(code) ? code : "",
+            t: Date.now(),
+        }
+        log("seller", id, seller, rows, texts)
+        return (db.sellers[id] = seller)
     })
 
     // Regions where Chinese names are normal, so a name alone does not count
     const ALLOWED_REGIONS = new Set(["TW", "HK", "MO"])
 
     /**
-     * Whether a seller is registered or reachable in China, or run or named like one outside the
-     * allowed regions.
+     * Why a seller is blocked, or null: it is registered or reachable in China, or named or
+     * registered like a Chinese company outside the allowed regions.
      *
      * @param {Seller} seller
+     * @param {string} id
+     * @returns {Why | null}
      */
-    const blocked = (seller) =>
-        seller.cc === "CN" || Boolean(seller.tel || (seller.zh && !ALLOWED_REGIONS.has(seller.cc)))
+    function sellerWhy(seller, id) {
+        const link = `${location.origin}/sp?seller=${id}`
+        if (seller.cc === "CN") return because("why_sellerAddress", countryName("CN"), { link })
+        if (seller.tel) return because("why_sellerPhone", seller.tel, { link })
+        if (ALLOWED_REGIONS.has(seller.cc)) return null
+        if (seller.name) return because("why_sellerName", seller.name, { link })
+        return seller.code ? because("why_sellerCode", seller.code, { link }) : null
+    }
 
     /**
-     * Whether a seller id is already cached as blocked, so no queue or request is needed.
+     * Why a seller id is already cached as blocked, so no queue or request is needed, or null.
      *
      * @param {string} id
      */
-    function knownBlocked(id) {
+    function knownWhy(id) {
         const seller = fresh(db.sellers[id])
-        return Boolean(seller && blocked(seller))
+        return seller?.code !== undefined ? sellerWhy(seller, id) : null
     }
 
     // The sidebar filter items for sellers (id in the item id) and for brands (name only).
@@ -163,23 +207,33 @@
         for (const card of document.querySelectorAll(CARD)) {
             if (!(card instanceof HTMLElement)) continue
             const id = merchantOf(card) || (db.asins[asinOf(card)]?.id ?? "")
-            if (bad.has(card) || knownBlocked(id)) hide(card)
+            const brand = brandOf(card)
+            const why = brand ? whyOf(brand) : (bad.get(card) ?? knownWhy(id))
+            if (why) hide(card, why)
         }
 
-        // A search widget (ad banner, carousel) whose cards are all hidden is empty
+        // A search widget (a result, ad banner or carousel) whose cards are all hidden is empty,
+        // so it hides too, for its first card's reason; a result is often a card itself,
+        // already hidden for its own reason
         for (const widget of document.querySelectorAll(".s-main-slot > [data-cel-widget]")) {
             const cards = [...widget.querySelectorAll(CARD)]
-            if (cards.length && cards.every((c) => c.closest("[data-hs]"))) hide(widget)
+            if (widget.hasAttribute("data-hs") || !cards.length) continue
+            const hidden = cards.map((c) => c.closest("[data-hs]"))
+            if (!hidden.every(Boolean)) continue
+            hide(widget, hidden.map((h) => (h ? reasons.get(h) : undefined)).find(Boolean))
         }
 
         for (const item of document.querySelectorAll(FACETS)) {
             const [kind, id = ""] = item.id.split("/")
-            if (kind === "p_6" ? knownBlocked(id) : isBrand(item.textContent ?? "")) hide(item)
+            const brand = kind === "p_6" ? null : isBrand(item.textContent ?? "")
+            const why = kind === "p_6" ? knownWhy(id) : brand && whyOf(brand)
+            if (why) hide(item, why)
         }
 
         // The deals page lists its brands in a checkbox inside a wrapper per item.
         for (const item of document.querySelectorAll('[data-testid^="filter-brands-"]')) {
-            if (isBrand(item.textContent ?? "")) hide(item.parentElement ?? item)
+            const brand = isBrand(item.textContent ?? "")
+            if (brand) hide(item.parentElement ?? item, whyOf(brand))
         }
     }
 
@@ -236,11 +290,7 @@
     /** @param {HTMLElement} card */
     async function judge(card) {
         // The title may have been filled in since the card was queued.
-        if (isBrand(titleOf(card))) {
-            bad.add(card)
-            refresh()
-            return
-        }
+        if (brandOf(card)) return refresh()
 
         const asin = asinOf(card)
         const id = merchantOf(card) || (asin ? await sellerOf(asin) : "")
@@ -248,8 +298,9 @@
         cache.save()
 
         log("card", asin, "seller", id || "(none)", seller)
-        if (!seller || !blocked(seller)) return
-        bad.add(card)
+        const why = seller && sellerWhy(seller, id)
+        if (!why) return
+        bad.set(card, why)
         refresh()
     }
 
@@ -263,7 +314,7 @@
     })
 
     /**
-     * Whether a card can be judged yet; one with a brand in its title is judged bad here.
+     * Whether a card can be judged yet.
      *
      * @param {HTMLElement} card
      */
@@ -276,14 +327,7 @@
         if (card.id === "dp-container" && !card.querySelector("#productTitle")) return false
 
         // A card with no text is still loading: look again on the next change.
-        const title = titleOf(card)
-        if (!title.trim()) return false
-
-        if (isBrand(title)) {
-            log("brand in title:", title.trim().slice(0, 60))
-            bad.add(card)
-        }
-        return true
+        return Boolean(titleOf(card).trim())
     }
 
     // Judge a card by its seller only when it is about to be seen, since the pages are big
@@ -291,7 +335,7 @@
         cards: CARD,
         ready,
         near(card) {
-            if (lookupOn() && !bad.has(card)) queue.add(card)
+            if (lookupOn() && !bad.has(card) && !brandOf(card)) queue.add(card)
         },
         refresh,
         start: cache.loaded,

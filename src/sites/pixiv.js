@@ -46,7 +46,7 @@
     const X_LINK = /^https?:\/\/(?:www\.|mobile\.)?(?:twitter|x)\.com\/(\w{1,15})\b/i
 
     // Cached profiles judged by an older version of the checks are looked up again
-    const VERSION = 2
+    const VERSION = 3
 
     // Wait this long (ms) after an error.
     const PAUSE = 5 * 60 * 1000
@@ -64,15 +64,15 @@
     const log = (...args) => DEBUG && console.debug("[cnBlock pixiv]", ...args)
 
     /**
-     * `zh` and `hant` tell whether the profile text is mostly Chinese and Traditional; `link`
-     * whether the profile links to a site in China; `x` the artist's X handle, in lower case; `v`
+     * `zh` and `hant` tell whether the profile text is mostly Chinese and Traditional; `link` the
+     * site in China the profile links to, or empty; `x` the artist's X handle, in lower case; `v`
      * the version of the checks.
      *
      * @typedef {{
      *     region: string
      *     zh: boolean
      *     hant: boolean
-     *     link: boolean
+     *     link: string
      *     x?: string
      *     v: number
      *     t: number
@@ -321,7 +321,7 @@
             region: String(body?.region?.region ?? ""),
             zh: mostlyChinese(lines),
             hant: isTraditional(comment),
-            link: hosts.some(china) && !mostlyJapanese(lines),
+            link: mostlyJapanese(lines) ? "" : (hosts.find(china) ?? ""),
             x: X_LINK.exec(String(body?.social?.twitter?.url ?? ""))?.[1].toLowerCase(),
             v: VERSION,
             t: Date.now(),
@@ -385,34 +385,45 @@
     const chinese = (work) => Boolean(work?.zh && !(settings.traditional && work.hant))
 
     /**
-     * Whether most of an artist's works seen on this page read as Chinese, from at least
-     * `MIN_WORKS` of them.
+     * Why most of an artist's works seen on this page read as Chinese, from at least `MIN_WORKS` of
+     * them, or null.
      *
      * @param {string} id
      */
     function chineseWorks(id) {
         const seen = [...(worksBy.get(id) ?? [])]
         const zh = seen.filter((w) => chinese(works.get(w))).length
-        return seen.length >= MIN_WORKS && zh * 2 > seen.length
+        if (seen.length < MIN_WORKS || zh * 2 <= seen.length) return null
+        const value = api.i18n.getMessage("whyWorksCount", [String(zh), String(seen.length)])
+        return because("why_works", value, { link: userPage(id) })
     }
 
+    /** @param {string} id */
+    const userPage = (id) => `https://www.pixiv.net/users/${id}`
+
     /**
-     * Whether a unit's artist is known to be based in China: most of their works seen read as
+     * Why a unit's artist is known to be based in China, or null: most of their works seen read as
      * Chinese, or the region says so, or the profile links to a site in China, or X put the linked
      * X account in China (from x.js's cache), or its text is Chinese (Simplified only with the
      * Traditional switch on) and the region is not one left alone.
      *
      * @param {Element} el
+     * @returns {Why | null}
      */
     function badArtist(el) {
         const id = authorOf(el)
-        if (chineseWorks(id)) return true
+        const most = chineseWorks(id)
+        if (most) return most
 
         const user = known(id)
-        if (!user) return false
-        if (user.region === CHINA || user.link) return true
-        if (user.x && xInChina(fresh(xUsers[user.x]))) return true
-        return user.zh && !SPARED.has(user.region) && !(settings.traditional && user.hant)
+        if (!user) return null
+        const link = userPage(id)
+        if (user.region === CHINA) return because("why_region", countryName(CHINA), { link })
+        if (user.link) return because("why_profileLink", user.link, { link })
+        const x = user.x ? xWhy(fresh(xUsers[user.x]), user.x, true) : null
+        if (x) return x
+        const zh = user.zh && !SPARED.has(user.region) && !(settings.traditional && user.hant)
+        return zh ? because("why_profile", undefined, { link }) : null
     }
 
     /**
@@ -441,9 +452,10 @@
 
         markLoneWorks()
         for (const el of document.querySelectorAll(`${CARD},${PAGE}`)) {
-            const hit = badWork(el) || badArtist(el)
+            /** @type {Why | null} */
+            const hit = badWork(el) ? because("why_work") : badArtist(el)
             if (hit && !el.hasAttribute("data-hs")) {
-                hide(el)
+                hide(el, hit)
                 mine.add(el)
             } else if (!hit && mine.has(el)) {
                 show(el)

@@ -8,6 +8,7 @@
                 color-scheme: dark;
                 --bar: #30323f;
                 --bg: #1b1c21;
+                --head: 50px;
             }
 
             body {
@@ -22,7 +23,10 @@
             }
 
             #host {
-                padding: 14px 12px;
+                box-sizing: border-box;
+                height: var(--head);
+                padding: 0 52px;
+                line-height: var(--head);
                 background: var(--bar);
                 font-size: 18px;
                 font-weight: 600;
@@ -141,11 +145,13 @@
                 cursor: default;
             }
 
+            /* A faint line always sets the Options button apart from what is above it */
             #options {
                 align-self: stretch;
                 margin: -12px 0 0;
                 padding: 10px 0;
                 border: 0;
+                border-top: 1px solid rgb(255 255 255 / 0.12);
                 background: none;
                 color: inherit;
                 font: inherit;
@@ -167,6 +173,44 @@
                 opacity: 1;
             }
 
+            #logger {
+                position: absolute;
+                top: calc(var(--head) / 2);
+                right: 7px;
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                min-width: 48px;
+                height: 36px;
+                padding: 0 8px;
+                border: none;
+                border-radius: 6px;
+                background: none;
+                color: rgb(232 232 236 / 0.65);
+                font: inherit;
+                font-size: 12px;
+                cursor: pointer;
+                translate: 0 -50%;
+            }
+
+            #logger:hover:enabled {
+                background: rgb(138 144 176 / 0.3);
+                color: #e8e8ec;
+            }
+
+            #logger:disabled {
+                opacity: 0.35;
+                cursor: default;
+            }
+
+            #logger svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            #logger:focus-visible,
             #options:focus-visible {
                 outline: 2px solid #8a90b0;
                 outline-offset: -2px;
@@ -175,6 +219,12 @@
     </head>
     <body>
         <div id="host"></div>
+        <button id="logger" type="button" disabled>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 4h12M2 8h12M2 12h12" />
+            </svg>
+            <span></span>
+        </button>
 
         <main>
             <button id="on" type="button">

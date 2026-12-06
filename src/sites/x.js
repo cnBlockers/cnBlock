@@ -220,23 +220,26 @@
     }
 
     /**
-     * Whether a post's author is known to be based in, or connected from, China.
+     * Why a post's author is known to be based in, or connected from, China, or null.
      *
      * @param {Element} post
+     * @returns {Why | null}
      */
     function bad(post) {
         const handle = authorOf(post)
-        if (ACCOUNTS.has(handle)) return true
+        const link = `https://x.com/${handle}`
+        if (ACCOUNTS.has(handle)) return because("why_account", `@${handle}`, { link })
 
         // Saved answers count only while the lookup switch is on
-        return mayLookUp("x") && xInChina(fresh(db.users[handle]))
+        return mayLookUp("x") ? xWhy(fresh(db.users[handle]), handle) : null
     }
 
     /** Hide the posts whose author is known to be bad. */
     function refresh() {
         if (!active) return
         for (const post of document.querySelectorAll(POST)) {
-            if (!post.hasAttribute("data-hs") && bad(post)) hide(post)
+            const why = !post.hasAttribute("data-hs") && bad(post)
+            if (why) hide(post, why)
         }
     }
 
