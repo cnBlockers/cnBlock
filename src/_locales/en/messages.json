@@ -106,25 +106,13 @@
         "message": "Chinese text",
         "description": "Options check box: hide Chinese text on any site."
     },
-    "ruleTextNote": {
-        "message": "Hides posts, articles, and other items with Chinese text.",
-        "description": "Note under the Chinese text check box."
-    },
     "optTraditional": {
         "message": "Show Traditional Chinese",
         "description": "Options check box."
     },
-    "optTraditionalNote": {
-        "message": "Hides only Simplified Chinese.",
-        "description": "Note under the Show Traditional Chinese check box."
-    },
     "ruleNames": {
         "message": "Names of China-linked companies and products",
         "description": "Options label above the genre check boxes."
-    },
-    "ruleNamesNote": {
-        "message": "Hides items that mention a China-linked company or product.",
-        "description": "Note under the names label."
     },
     "ruleElectronics": {
         "message": "Electronics",
@@ -162,10 +150,6 @@
         "message": "Links to China-linked websites",
         "description": "Options check box."
     },
-    "ruleLinksNote": {
-        "message": "China-linked websites are websites of companies founded or based in China, and websites whose domain ends in `.cn`, `.中国`, or `.中國`.",
-        "description": "Note under the links check box, for both rules above."
-    },
     "optLookups": {
         "message": "Website lookups",
         "description": "Options heading of the switches that ask a site about items on its pages."
@@ -182,10 +166,6 @@
         "message": "Seller’s address, phone, and name",
         "description": "What the check box asks the site for, after its name."
     },
-    "lookup_amazonNote": {
-        "message": "Hides products by sellers based in China.",
-        "description": "Note behind the info button: what the check box hides."
-    },
     "lookup_steam": {
         "message": "Steam",
         "description": "Options check box: the site name."
@@ -193,10 +173,6 @@
     "lookup_steamAsks": {
         "message": "Game’s developer and publisher",
         "description": "What the check box asks the site for, after its name."
-    },
-    "lookup_steamNote": {
-        "message": "Hides games by studios based in China.",
-        "description": "Note behind the info button: what the check box hides."
     },
     "lookup_x": {
         "message": "X",
@@ -206,14 +182,6 @@
         "message": "Author’s account location and connection source",
         "description": "What the check box asks the site for, after its name."
     },
-    "lookup_xNote": {
-        "message": "Hides posts by accounts based in China.",
-        "description": "Note behind the info button: what the check box hides."
-    },
-    "lookupRisk": {
-        "message": "This uses a private API, so the website may restrict your account. Use it at your own risk.",
-        "description": "Warning added to the notes of lookups that use a site's private API (X, pixiv)."
-    },
     "lookup_pixiv": {
         "message": "pixiv",
         "description": "Options check box: the site name."
@@ -221,10 +189,6 @@
     "lookup_pixivAsks": {
         "message": "Artist’s profile",
         "description": "What the check box asks the site for, after its name."
-    },
-    "lookup_pixivNote": {
-        "message": "Hides works by artists based in China.",
-        "description": "Note behind the info button: what the check box hides."
     },
     "optModes": {
         "message": "Mode per website",
@@ -272,12 +236,28 @@
             "line": { "content": "$1", "example": "3" }
         }
     },
-    "optInfo": {
-        "message": "About $NAME$",
-        "description": "Screen reader label of the round info button that shows a check box's note. $NAME$ is the check box label.",
+    "docsUrl": {
+        "message": "https://cnblockers.github.io/cnblock/",
+        "description": "The docs site in this language."
+    },
+    "optDocsLink": {
+        "message": "Learn more",
+        "description": "Tooltip of the docs link next to a check box."
+    },
+    "optDocsLabel": {
+        "message": "Learn more about $NAME$",
+        "description": "Screen reader label of the docs link next to a check box. $NAME$ is its label.",
         "placeholders": {
             "name": { "content": "$1", "example": "Amazon" }
         }
+    },
+    "optHome": {
+        "message": "cnBlock website",
+        "description": "Tooltip of the house icon in the Options title."
+    },
+    "optReleases": {
+        "message": "Release notes",
+        "description": "Tooltip of the notes icon in the Options title."
     },
     "why_lang": {
         "message": "Language attribute",

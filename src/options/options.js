@@ -73,10 +73,6 @@
         render()
     }
 
-    // Lookups that call a site's private API, so their note warns about the account
-    /** @type {Set<Lookup>} */
-    const PRIVATE_APIS = new Set(["x", "pixiv"])
-
     const lookupList = /** @type {HTMLElement} */ (document.getElementById("lookups"))
     const lookupRow = /** @type {HTMLTemplateElement} */ (document.getElementById("lookup"))
 
@@ -90,14 +86,9 @@
         const check = /** @type {HTMLInputElement} */ (row.querySelector("input"))
         fill(/** @type {Element} */ (row.querySelector("span")), t(`lookup_${name}`))
         fill(/** @type {Element} */ (row.querySelector("small")), t(`lookup_${name}Asks`))
-        const note = /** @type {Element} */ (row.querySelector("p"))
-        fill(note, t(`lookup_${name}Note`))
-        if (PRIVATE_APIS.has(name)) {
-            const risk = document.createElement("span")
-            risk.className = "risk"
-            fill(risk, t("lookupRisk"))
-            note.append(risk)
-        }
+        const info = /** @type {HTMLAnchorElement} */ (row.querySelector(".info"))
+        info.hash = name
+
         check.addEventListener("change", () => {
             settings.lookups[name] = check.checked
             save()
@@ -107,36 +98,6 @@
     }
 
     const lookups = LOOKUPS.map(lookupSwitch)
-
-    /** Hides each check box's note behind an info button, in one row with its label. */
-    function infoButtons() {
-        const notes = /** @type {NodeListOf<HTMLElement>} */ (
-            document.querySelectorAll("label + .note")
-        )
-        for (const note of notes) {
-            const label = /** @type {HTMLLabelElement} */ (note.previousElementSibling)
-            const button = document.createElement("button")
-            button.type = "button"
-            button.className = "info"
-            button.textContent = "i"
-            button.ariaLabel = t("optInfo", label.querySelector("span")?.textContent ?? "")
-            button.ariaExpanded = "false"
-
-            // The note also shows as a tooltip; read it while shown to keep its line breaks
-            button.title = note.innerText
-            button.addEventListener("click", () => {
-                note.hidden = !note.hidden
-                button.ariaExpanded = String(!note.hidden)
-            })
-            note.hidden = true
-
-            // A button may not sit inside a label, so both go in a row
-            const row = document.createElement("div")
-            row.className = "check"
-            label.before(row)
-            row.append(label, button)
-        }
-    }
 
     /**
      * The host of a line, which takes a host or a URL; "" for a blank line, null if bad.
@@ -284,12 +245,23 @@
         for (const e of document.querySelectorAll("[data-i18n]")) {
             fill(e, t(/** @type {string} */ (e.getAttribute("data-i18n"))))
         }
-        infoButtons()
+        for (const e of document.querySelectorAll("[data-i18n-title]")) {
+            e.setAttribute("title", t(/** @type {string} */ (e.getAttribute("data-i18n-title"))))
+        }
 
-        // The names table and how many names are off trail the names row
-        namesOn
-            .closest(".check")
-            ?.append(/** @type {Element} */ (document.getElementById("namesLink")), namesOff)
+        // Screen readers name each docs link after its check box
+        for (const a of document.querySelectorAll("a.info")) {
+            const name = a.previousElementSibling?.querySelector("span")?.textContent ?? ""
+            a.setAttribute("aria-label", t("optDocsLabel", name))
+        }
+
+        // Docs links go to the docs in the extension's language
+        const DOCS = "https://cnblockers.github.io/cnblock/"
+        for (const a of /** @type {NodeListOf<HTMLAnchorElement>} */ (
+            document.querySelectorAll(`a[href^="${DOCS}"]`)
+        )) {
+            a.href = a.href.replace(DOCS, t("docsUrl"))
+        }
 
         on.addEventListener("change", () => {
             settings.on = on.checked

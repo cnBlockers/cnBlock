@@ -80,20 +80,11 @@
     "ruleText": {
         "message": "中国語のテキスト"
     },
-    "ruleTextNote": {
-        "message": "中国語のテキストを含む投稿や記事などを非表示にします。"
-    },
     "optTraditional": {
         "message": "繁体字の中国語を表示"
     },
-    "optTraditionalNote": {
-        "message": "簡体字だけを非表示にします。"
-    },
     "ruleNames": {
         "message": "中国系の企業や製品の名前"
-    },
-    "ruleNamesNote": {
-        "message": "中国系の企業や製品の名前が出てくる項目を非表示にします。"
     },
     "ruleElectronics": {
         "message": "家電・電子機器"
@@ -122,9 +113,6 @@
     "ruleLinks": {
         "message": "中国系Webサイトへのリンク"
     },
-    "ruleLinksNote": {
-        "message": "中国系Webサイトとは、中国で創業した企業や中国を拠点とする企業のWebサイトと `.cn`、`.中国`、または `.中國` ドメインのWebサイトです。"
-    },
     "optLookups": {
         "message": "Webサイトへの問い合わせ"
     },
@@ -137,17 +125,11 @@
     "lookup_amazonAsks": {
         "message": "出品者の住所、電話番号、および名前"
     },
-    "lookup_amazonNote": {
-        "message": "中国を拠点とする出品者の商品を非表示にします。"
-    },
     "lookup_steam": {
         "message": "Steam"
     },
     "lookup_steamAsks": {
         "message": "ゲームの開発元とパブリッシャー"
-    },
-    "lookup_steamNote": {
-        "message": "中国を拠点とするスタジオのゲームを非表示にします。"
     },
     "lookup_x": {
         "message": "X"
@@ -155,20 +137,11 @@
     "lookup_xAsks": {
         "message": "投稿者のアカウントの所在地と接続元"
     },
-    "lookup_xNote": {
-        "message": "中国を拠点とするアカウントのポストを非表示にします。"
-    },
-    "lookupRisk": {
-        "message": "非公開のAPIを使用するため、アカウントが制限される場合があります。自己責任でご利用ください。"
-    },
     "lookup_pixiv": {
         "message": "pixiv"
     },
     "lookup_pixivAsks": {
         "message": "作者のプロフィール"
-    },
-    "lookup_pixivNote": {
-        "message": "中国を拠点とする作者の作品を非表示にします。"
     },
     "optModes": {
         "message": "Webサイトごとの表示方法"
@@ -206,11 +179,23 @@
             "line": { "content": "$1", "example": "3" }
         }
     },
-    "optInfo": {
-        "message": "$NAME$の説明",
+    "docsUrl": {
+        "message": "https://cnblockers.github.io/cnblock/ja/"
+    },
+    "optDocsLink": {
+        "message": "詳しく見る"
+    },
+    "optDocsLabel": {
+        "message": "$NAME$について詳しく見る",
         "placeholders": {
             "name": { "content": "$1", "example": "Amazon" }
         }
+    },
+    "optHome": {
+        "message": "cnBlockのWebサイト"
+    },
+    "optReleases": {
+        "message": "リリースノート"
     },
     "why_lang": {
         "message": "言語属性"

@@ -29,8 +29,39 @@
             }
 
             h1 {
+                display: flex;
+                align-items: center;
+                gap: 8px;
                 margin: 0 0 24px;
                 font-size: 24px;
+            }
+
+            /* The icon links at the far right of the title */
+            .icon {
+                display: flex;
+                padding: 4px;
+                border-radius: 4px;
+                color: inherit;
+                opacity: 0.6;
+            }
+
+            #home {
+                margin-left: auto;
+            }
+
+            .icon:hover {
+                background: var(--bar);
+                opacity: 1;
+            }
+
+            .icon svg {
+                width: 20px;
+                height: 20px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
             }
 
             #version {
@@ -219,7 +250,7 @@
                 margin-left: 24px;
             }
 
-            /* A check box with a note shares a row with a round info button for the note */
+            /* A check box and its docs link */
             .check {
                 display: flex;
                 align-items: center;
@@ -227,29 +258,26 @@
             }
 
             .info {
+                display: flex;
                 flex: none;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
                 width: 16px;
                 height: 16px;
-                padding: 0;
+                padding-top: 1px;
                 border: 1px solid currentColor;
                 border-radius: 50%;
-                background: none;
+                color: inherit;
                 font-size: 11px;
                 font-weight: 600;
-                line-height: 14px;
+                line-height: 1;
+                text-decoration: none;
                 opacity: 0.6;
             }
 
-            .info:hover:enabled,
-            .info[aria-expanded="true"] {
-                background: none;
+            .info:hover {
                 opacity: 1;
-            }
-
-            /* The account warning of a lookup, on its own line in the note */
-            .risk {
-                display: block;
-                margin-top: 4px;
             }
 
             /* What a lookup asks the site for, after its site name */
@@ -259,7 +287,7 @@
             }
 
             /* A link that opens a new tab */
-            a[target="_blank"]::after {
+            a[target="_blank"]:not(.info, .icon)::after {
                 content: " ↗";
             }
 
@@ -280,7 +308,31 @@
     </head>
     <body>
         <main>
-            <h1>cnBlock <small id="version"></small></h1>
+            <h1>
+                cnBlock <small id="version"></small>
+                <a
+                    id="home"
+                    class="icon"
+                    href="https://cnblockers.github.io/cnblock/"
+                    target="_blank"
+                    data-i18n-title="optHome"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 10.5 12 3l9 7.5M5 9v12h5v-6h4v6h5V9" />
+                    </svg>
+                </a>
+                <a
+                    id="releases"
+                    class="icon"
+                    href="https://github.com/cnBlockers/cnBlock/releases"
+                    target="_blank"
+                    data-i18n-title="optReleases"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" />
+                    </svg>
+                </a>
+            </h1>
 
             <section class="rules">
                 <label>
@@ -318,26 +370,44 @@
             <section>
                 <h2 data-i18n="optRules"></h2>
                 <div class="rules">
-                    <div>
+                    <div class="check">
                         <label>
                             <input type="checkbox" data-rule="text" />
                             <span data-i18n="ruleText"></span>
                         </label>
-                        <p class="note" data-i18n="ruleTextNote"></p>
+                        <a
+                            class="info"
+                            href="https://cnblockers.github.io/cnblock/how-it-works#text-filter"
+                            target="_blank"
+                            data-i18n-title="optDocsLink"
+                            >?</a
+                        >
                     </div>
-                    <div class="sub">
+                    <div class="check sub">
                         <label>
                             <input id="traditional" type="checkbox" />
                             <span data-i18n="optTraditional"></span>
                         </label>
-                        <p class="note" data-i18n="optTraditionalNote"></p>
+                        <a
+                            class="info"
+                            href="https://cnblockers.github.io/cnblock/how-it-works#telling-traditional-apart"
+                            target="_blank"
+                            data-i18n-title="optDocsLink"
+                            >?</a
+                        >
                     </div>
-                    <div id="names">
+                    <div class="check">
                         <label>
                             <input id="namesOn" type="checkbox" />
                             <span data-i18n="ruleNames"></span>
                         </label>
-                        <p class="note" data-i18n="ruleNamesNote"></p>
+                        <a
+                            class="info"
+                            href="https://cnblockers.github.io/cnblock/how-it-works#name-filter"
+                            target="_blank"
+                            data-i18n-title="optDocsLink"
+                            >?</a
+                        >
                         <a
                             id="namesLink"
                             href="../names/names.html"
@@ -346,16 +416,31 @@
                         ></a>
                         <small id="namesOff"></small>
                     </div>
-                    <label>
-                        <input type="checkbox" data-rule="domains" />
-                        <span data-i18n="ruleDomains"></span>
-                    </label>
-                    <div>
+                    <div class="check">
+                        <label>
+                            <input type="checkbox" data-rule="domains" />
+                            <span data-i18n="ruleDomains"></span>
+                        </label>
+                        <a
+                            class="info"
+                            href="https://cnblockers.github.io/cnblock/how-it-works#domain-block"
+                            target="_blank"
+                            data-i18n-title="optDocsLink"
+                            >?</a
+                        >
+                    </div>
+                    <div class="check">
                         <label>
                             <input type="checkbox" data-rule="links" />
                             <span data-i18n="ruleLinks"></span>
                         </label>
-                        <p class="note" data-i18n="ruleLinksNote"></p>
+                        <a
+                            class="info"
+                            href="https://cnblockers.github.io/cnblock/how-it-works#links-to-china-linked-websites"
+                            target="_blank"
+                            data-i18n-title="optDocsLink"
+                            >?</a
+                        >
                     </div>
                 </div>
             </section>
@@ -365,13 +450,19 @@
                 <p class="note" data-i18n="optLookupsNote"></p>
                 <div id="lookups" class="rules"></div>
                 <template id="lookup">
-                    <div>
+                    <div class="check">
                         <label class="lookup">
                             <input type="checkbox" />
                             <span></span>
                             <small></small>
                         </label>
-                        <p class="note"></p>
+                        <a
+                            class="info"
+                            href="https://cnblockers.github.io/cnblock/how-it-works"
+                            target="_blank"
+                            data-i18n-title="optDocsLink"
+                            >?</a
+                        >
                     </div>
                 </template>
             </section>
