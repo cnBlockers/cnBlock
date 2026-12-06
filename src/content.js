@@ -607,24 +607,47 @@ let listed = []
 /** @type {WeakMap<Element, number>} */
 const peeks = new WeakMap()
 
+// The item whose row the pointer is over in a list window
+/** @type {Element | undefined} */
+let hovered
+
 /**
- * Shows a hidden item outlined for a moment, scrolled into view.
+ * Shows a hidden item outlined: for a moment and scrolled into view on a click, or while the
+ * pointer is over its row.
  *
  * @param {Element} el
+ * @param {boolean} [scroll]
  */
-function peek(el) {
+function peek(el, scroll = true) {
     el.setAttribute("data-hs", "mark")
     el.removeAttribute("inert")
     el.setAttribute("data-hs-peek", "")
+    if (!scroll) return
     el.scrollIntoView({ block: "center", behavior: "smooth" })
     clearTimeout(peeks.get(el))
     peeks.set(
         el,
         setTimeout(() => {
-            el.removeAttribute("data-hs-peek")
-            if (el.hasAttribute("data-hs")) hide(el)
+            peeks.delete(el)
+            if (el !== hovered) unpeek(el)
         }, 3000),
     )
+}
+
+/**
+ * Hides a peeked item again.
+ *
+ * @param {Element} el
+ */
+function unpeek(el) {
+    el.removeAttribute("data-hs-peek")
+    if (el.hasAttribute("data-hs")) hide(el)
+}
+
+/** Ends the peek of the hovered row's item, unless a click still shows it. */
+function leave() {
+    if (hovered && !peeks.has(hovered)) unpeek(hovered)
+    hovered = undefined
 }
 
 // Tags whose text is code, not words
@@ -670,9 +693,19 @@ api.runtime.onMessage.addListener((msg, _, reply) => {
 api.runtime.onConnect.addListener((port) => {
     if (port.name !== "hidden") return
     loggers.add(port)
-    port.onDisconnect.addListener(() => loggers.delete(port))
+    port.onDisconnect.addListener(() => {
+        loggers.delete(port)
+        leave()
+    })
     port.onMessage.addListener((msg) => {
-        if (listed[msg.peek]?.isConnected) peek(listed[msg.peek])
+        if (msg.leave) return leave()
+        const el = listed[msg.peek ?? msg.hover]
+        if (!el?.isConnected) return
+        if (msg.hover !== undefined) {
+            leave()
+            hovered = el
+        }
+        peek(el, msg.peek !== undefined)
     })
     const msg = listMessage()
     lastList = JSON.stringify(msg)

@@ -21,8 +21,9 @@
     let port
 
     /**
-     * A list row: click to show the item on the page. The reason sits over the row, so its value
-     * can link to the page that shows it; names get an Allow button.
+     * A list row: hover or focus to outline the item on the page, click to also scroll to it. The
+     * reason sits over the row, so its value can link to the page that shows it; names get an Allow
+     * button.
      *
      * @param {Hidden} item
      * @param {number} i
@@ -55,6 +56,10 @@
             port?.postMessage({ peek: i })
             api.tabs.update(tabId, { active: true })
         })
+        for (const type of ["mouseenter", "focus"])
+            peek.addEventListener(type, () => port?.postMessage({ hover: i }))
+        for (const type of ["mouseleave", "blur"])
+            peek.addEventListener(type, () => port?.postMessage({ leave: true }))
         li.append(peek, reason)
 
         const name = why?.allow
@@ -86,6 +91,9 @@
         head.textContent = t("hiddenList", String(items.length))
         host.textContent = data?.host ?? ""
         document.title = data?.host ? `cnBlock – ${data.host}` : "cnBlock"
+
+        // Rows going away get no mouseleave or blur
+        if (list.querySelector(".peek:is(:hover, :focus)")) port?.postMessage({ leave: true })
         list.replaceChildren(...items.map(row))
         list.hidden = !data
         none.hidden = !!data
