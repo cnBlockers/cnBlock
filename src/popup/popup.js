@@ -10,7 +10,7 @@
     const loggerCount = /** @type {HTMLElement} */ (logger.querySelector("span"))
 
     const [tab] = await api.tabs.query({ active: true, currentWindow: true })
-    const key = siteOf(tab?.url)
+    const key = ourPage(tab?.url) ? null : siteOf(tab?.url)
     // Read once: the popup closes when the user goes elsewhere to change settings
     const { settings, save } = await pageSettings()
 

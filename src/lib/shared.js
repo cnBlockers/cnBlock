@@ -198,6 +198,16 @@ function siteOn(settings, host) {
     return settings.on && (hit === undefined || settings.sites[hit] !== false)
 }
 
+// cnBlock's own pages, where it never hides anything
+const OUR_PAGES = /^https:\/\/(cnblockers\.github\.io\/|github\.com\/cnblockers(\/|$))/i
+
+/**
+ * Whether a URL is one of cnBlock's own pages.
+ *
+ * @param {string} [href]
+ */
+const ourPage = (href = "") => OUR_PAGES.test(href)
+
 /**
  * The site key of a URL, its host without "www.", or null for pages that are not web pages.
  *

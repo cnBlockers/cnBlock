@@ -1,5 +1,9 @@
 // Whether to hide Chinese on this site right now, and how.
 let active = false
+
+// Whether the page was one of cnBlock's own when last applied
+let ours = false
+
 /** @type {Mode} */
 let mode = "blur"
 
@@ -484,7 +488,8 @@ function marked(t) {
  * mode changed.
  */
 function apply() {
-    const on = siteOn(settings, key)
+    ours = ourPage(location.href)
+    const on = siteOn(settings, key) && !ours
     const was = mode
     genres = settings.names.on ? GENRES : []
     useNames(settings.names.off)
@@ -562,6 +567,8 @@ const rescan = perFrame(() => {
 })
 
 new MutationObserver((ms) => {
+    // Pages like GitHub move in and out of cnBlock's own pages without a load
+    if (ourPage(location.href) !== ours) apply()
     if (!active) return
 
     // Added or edited text is checked through its parent element
