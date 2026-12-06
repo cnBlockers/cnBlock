@@ -24,7 +24,7 @@
         if (!b.dataset.mode) continue
         b.textContent = t(`mode${cap(/** @type {string} */ (b.dataset.mode))}`)
     }
-    options.textContent = t("options")
+    options.title = options.ariaLabel = t("options")
     version.textContent = `v${api.runtime.getManifest().version}`
 
     /** Whether the site's own switch is on, whatever the master switch says. */
